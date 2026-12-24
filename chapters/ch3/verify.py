@@ -56,7 +56,7 @@ P,d,_,_=fig(r'f31_pair\(([\d.,]+),\'50',T); chk('Ex two signals cycle',P,'0.8 = 
 a,_,b,_=fig(r'f31_echo\(\[\(([\d.]+),([\d.]+)\),\(([\d.]+),([\d.]+)\)\],\'2 ms',T); t=(b-a)*2e-3; chk('Ex lake divisions',b-a,'1.0 = «6.4» divisions',T); chk('Ex lake time',t*1e3,'= «12.8»&nbsp;ms',T); chk('Ex lake distance',1480*t,'= «18.9»&nbsp;m',T); chk('Ex lake depth',740*t,'= «9.5»&nbsp;m',T)
 chk('Ex settings volts',60/8,'= «7.5», so',T); yes('Ex settings y-gain 10',min(g for g in (5,10,20,50) if 60/g<=8)==10); chk('Ex settings T',1e3/1250,'= «0.80»&nbsp;ms',T); yes('Ex settings time-base 0.2 only',[b for b in (.1,.2,.5,1) if 2<=10*b/.8<=3]==[.2])
 chk('Ex settings before',pc(.1,60/50),'= «8.3»%',T); chk('Ex settings after',pc(.1,60/10),'= «1.67»%',T)
-yes('Settings figures show 30 mV, 1.25 kHz','f31_s(.6,.8,0)' in T and 'f31_s(3,4,0),C)],u=26' in T and .6*50==3*10==30 and math.isclose(.8*1,4*.2))
+chk('Text cycle at 1 ms',.8/1,'covers «0.8» divisions',T); chk('Text cycle at 0.2 ms',.8/.2,'and «4.0» divisions at 0.2',T); chk('Text cycles at 0.2 ms',10*.2/.8,'shows «2.5» cycles instead',T); chk('Text cycles at 1 ms',10*1/.8,'instead of «12.5»',T); yes('Settings figures show 30 mV, 1.25 kHz','f31_s(.6,.8,0)' in T and 'f31_s(3,4,0),C)],u=26' in T and .6*50==3*10==30 and math.isclose(.8*1,4*.2))
 
 f=6.0/2.4; one('Q1',{k:(A,F)==(4.0,f) for k,A,F in (('A',8,.4),('B',8,2.5),('C',4,2.5),('D',4,5))},'C'); chk('Q1 f',f,'2.4 = «2.5»&nbsp;Hz'); yes('Q1 slips: period 0.40, half wavelength 5.0',math.isclose(1/f,.4) and 6/1.2==5)
 y=lambda x,t:math.cos(2*pi*(x/1.2+t)); vel=lambda x:(y(x,1e-6)-y(x,-1e-6))/2e-6
@@ -82,7 +82,7 @@ chk('Q11b divisions',2*A,'point = «4.8» divisions'); chk('Q11b',A*5,'5 = «12�
 yes('Q11d only 2 cycles fit at 0.5 ms',int(10/(2*P))==2); chk('Q11d one cycle',2*P,'about «4.2» divisions'); chk('Q11d before',pc(.1,4*P),'is «1.2»% as before'); chk('Q11d after',pc(.1,2*2*P),'is «1.2»% as before')
 A,P,_,o=fig(r'f31_s\((\.6,\.7,0,1)\)'); one('Q12',{k:s=='y' and dv<0 and dt<0 for k,s,dv,dt in (('A','x',-1,-1),('B','y',-1,-1),('C','y',-1,1),('D','y',1,-1))},'B'); yes('Q12 waveform is above centre, short, with many cycles',o>0 and 2*A<2 and 10/P>3)
 chk('Q13a',3/8,'8 = «0.375»&nbsp;V'); yes('Q13a 0.5 V',min(q for q in (.2,.5,1,2) if 3/q<=8)==.5); chk('Q13a 0.2 V',3/.2,'need «15» divisions'); chk('Q13b T',1e6/125e3,'= «8.0»&nbsp;μs'); yes('Q13b 2 μs only',[b for b in (1,2,5,10) if 2<=10*b/8<=3]==[2]); chk('Q13b cycles',10*2/8,'shows «2.5» cycles')
-chk('Q13c amplitude',1.5/.5,'amplitude of «3.0» divisions'); chk('Q13c cycle',8/2,'every «4.0» divisions'); chk('Q13d amplitude',1/.5,'Amplitude «2.0» divisions'); chk('Q13d shift',3/8*4,'it is «1.5» divisions'); chk('Q13d first peak',4/4+1.5,'peak at «2.5» divisions'); yes('Q13 answer figure','f31_s(3,4,0),C),(f31_s(2,4,1.5)' in D)
+chk('Q13c amplitude',1.5/.5,'amplitude of «3.0» divisions'); chk('Q13c cycle',8/2,'every «4.0» divisions'); chk('Q13d amplitude',1/.5,'Amplitude «2.0» divisions'); chk('Q13d shift',3/8*4,'it is «1.5» divisions'); chk('Q13d first peak',4/4+1.5,'peak at «2.5» divisions'); chk('Q13e cycles',30/8,'has «3.75» cycles'); chk('Q13e cycles before',16/8,'instead of «2», and'); chk('Q13e divisions',30/2,'needs «15» divisions instead'); chk('Q13e divisions before',16/2,'instead of «8» {M}'); chk('Q13e cycles on the screen',min(30,10*2)/8,'the first «2.5» cycles'); chk('Q13e one cycle at 5 μs',8/5,'covers «1.6» divisions instead of 4.0'); chk('Q13e burst at 5 μs',30/5,'in «6.0» divisions'); yes('Q13 answer figure','f31_s(3,4,0),C),(f31_s(2,4,1.5)' in D)
 X,_,Y,_,Z,_=fig(r'f31_echo\(\[\(([\d.]+),([\d.]+)\),\(([\d.]+),([\d.]+)\),\(([\d.]+),([\d.]+)\)\]'); t=(Y-X)*.2e-3; s=(Z-Y)*.2e-3
 chk('Q14a divisions',Y-X,'0.4 = «3.6» divisions'); chk('Q14a time',t*1e3,'= «0.72»&nbsp;ms'); chk('Q14a there and back',1480*t,'= «1.07»&nbsp;m'); chk('Q14a',740*t,'= «0.53»&nbsp;m'); chk('Q14b divisions',Z-Y,'4.0 = «4.2» divisions'); chk('Q14b time',s*1e3,'= «0.84»&nbsp;ms'); chk('Q14b',675*s,'= «0.57»&nbsp;m'); chk('Q14c',pc(.2,Z-Y),'= «4.8»%'); chk('Q14d',2*(Z-Y),'covers «8.4» divisions')
 yes('Q14 ranges hold for readings 0.2 div out',all(.505<=740*q*.2e-3<=.555 for q in (3.5,3.6,3.7)) and all(.535<=675*q*.2e-3<=.605 for q in (4,4.2,4.4))); yes('Q14d Z is off the screen at 0.1 ms, but Y to Z fits',2*Z>10>2*(Z-Y)); yes('Q14d only 0.1 ms halves it',[b for b in (.1,.2,.5,1) if math.isclose(b/.2,.5)]==[.1])
@@ -121,7 +121,10 @@ one('Q1',{'A':only('diffract'),'B':only('polarise'),'C':only('interfere'),'D':Fa
 f={'infrared':3e13,'gamma':3e20}; t={k:1/3e8 for k in f}
 one('Q2',{'A':t['gamma']<t['infrared'],'B':3e8/f['gamma']==3e8/f['infrared'],'C':t['gamma']==t['infrared'] and f['gamma']>f['infrared'],'D':t['infrared']<t['gamma']},'C')
 d=36/(1/3.4-1/5.8); chk('Q3b',d,'= «296»&nbsp;km'); chk('Q3b 2 sf',d*1e3,'; «3.0»{x10(5)}',scale=1e5); yes('Q3b check: arrival times differ by 36 s',math.isclose(d/3.4-d/5.8,36)); chk('Q3c',3.4e3/1.6,'1.6 = «2.1»{x10(3)}',scale=1e3)
-l=340/40e3; chk('Q4 wavelength',l*1e3,'= «8.5»&nbsp;mm. A'); one('Q4',{'A':False,'B':2*40e3==80000,'C':math.isclose((8.5e-3/l)%1,.5),'D':False},'B')
+s=lambda x,t:math.sin(2*math.pi*(x-250*t)); vP=lambda t:(s(.5,t+1e-7)-s(.5,t-1e-7))/2e-7; dens=lambda t:-(s(.5+1e-4,t)-s(.5-1e-4,t))/2e-4; top=2*math.pi*250
+yes('Q4 set-up: x = 0.5 is the centre of a compression at t = 0',math.isclose(dens(0),2*math.pi,rel_tol=1e-3))
+one('Q4',{'A':abs(s(.5,0))>.99,'B':math.isclose(vP(0),top,rel_tol=1e-3),'C':abs(vP(0))<.01*top,'D':math.isclose(dens(4e-3),-2*math.pi,rel_tol=1e-3)},'B')
+chk('Q4 period',1e3/250,'D: «4.0»&nbsp;ms'); chk('Q4 rarefaction',next(k for k in range(1,400) if dens(k*1e-5)<-6.283)*1e-2,'after «2.0»&nbsp;ms')
 lam,A,xm,st=[float(q) for q in re.search(r"f32_long\((\.8),(5),(1\.2),(\.1),6,420,False\)",D).groups()]
 chk('Q5a',2.4/lam,'0.80 = «3.0»&nbsp;Hz'); s=[A*math.sin(2*math.pi*i*st/lam) for i in range(13)]
 yes('Q5b coils that have not moved',[i for i in range(13) if abs(s[i])<1e-9]==[0,4,8,12]); yes('Q5b 5 cm right at 0.2, 1.0; left at 0.6',all(math.isclose(s[i],v) for i,v in ((2,5),(10,5),(6,-5)))); chk('Q5b others',abs(s[1]),'are «3.5»&nbsp;cm'); yes('Q5b directions of the others',[i for i in (1,3,5,7,9,11) if s[i]>0]==[1,3,9,11])
@@ -220,20 +223,20 @@ D=[(.1,20.5),(.2,28.5),(.3,35.5),(.4,40.5),(.5,46.0),(.6,49.5)]; s=sum(m*g*f*f f
 G=(2320-210)/(5.5-.5); chk('Ex gradient',G,'= |422 Hz'); chk('Ex mu /1e-4',1e4/(4*.8**2*G),'= |9.3e-4'); chk('Ex line at 5.5 N',round(422*5.5,-1),'"|2320 − 210"'); chk('Ex line at 0.5 N',round(422*.5,-1),'2320 − |210"')
 # exercise 3D
 l=.90; o={'A':(.225,4),'B':(.225,5),'C':(.45,4),'D':(.45,5)}; one('Q1',{k:v==(round(2*l/4,3),5) for k,v in o.items()},'D')
-v=2*l/3/4.0e-3; o={'A':75,'B':150,'C':225,'D':300}; one('Q2',{k:abs(x-v)<1 for k,x in o.items()},'B'); print('   wrong options:',.30/4e-3,.90/4e-3,.60/2e-3)
+lam=180*4.0e-3; o={'A':.36,'B':.90,'C':1.80,'D':3.60}; one('Q2',{k:abs(x-5*lam/2)<.005 for k,x in o.items()},'C'); print('   wrong options:',lam/2,5*180*2e-3/2,5*lam); chk('Q2 wavelength',lam,'= |0.72 m')
 k=(1.5*.75); o={'A':.79,'B':1.06,'C':1.13,'D':1.27}; one('Q3',{a:abs(x-k*k)<.005 for a,x in o.items()},'D'); print('   wrong options:',1/k**2,k**.5,k)
-o={'A':1,'B':2,'C':4,'D':8}; one('Q4',{a:abs(x-2/math.sqrt(.25))<1e-9 for a,x in o.items()},'C')
+o={'A':.40,'B':.60,'C':1.35,'D':2.03}; same=lambda m:3*f1(1,m*g,1e-3)/(2*f1(1,.90*g,1e-3)); one('Q4',{a:abs(same(x)-1)<.005 for a,x in o.items()},'A'); print('   wrong options:',.9*2/3,.9*3/2,.9*2.25)
 rho=[2700,7800,8900,19300]; fs=[f1(1,50,r*1e-7) for r in rho]; gr={'A':lambda r:r**-.5,'B':lambda r:1/r,'C':lambda r:r**-2,'D':lambda r:r**.5}
 one('Q5',{a:max(f/h(r) for f,r in zip(fs,rho))/min(f/h(r) for f,r in zip(fs,rho))<1.0001 for a,h in gr.items()},'A')
-mu=650/(2*.62*262)**2; chk('Q6b mu',mu*1e3,'= |6.2e-3'); chk('Q6b mu 3 sf',mu*1e3,'(|6.16e-3)'); chk('Q6c',262*1.24,'262 × 1.24 = |325 m'); A=mu/7.80e3; chk('Q6d area',A*1e7,'= |7.9e-7'); chk('Q6d diameter mm',math.sqrt(4*A/math.pi)*1e3,'(|1.0 mm)'); chk('Q6e f',3*262,'3 × 262 = |786 Hz'); chk('Q6e wavelength',2*.62/3,'÷ 3 = |0.413 m')
+v=262*1.24; chk('Q6a',v,'262 × 1.24 = |325 m'); mu=650/v**2; chk('Q6b mu',mu*1e3,'= |6.16e-3 kg'); bad+=abs(f1(.62,650,mu)-262)>1e-6; A=mu/7.80e3; chk('Q6b area',A*1e7,'= |7.9e-7'); chk('Q6b diameter mm',math.sqrt(4*A/math.pi)*1e3,'(|1.00 mm)')
+n=next(n for n in range(1,9) if abs(n*.155/.62-round(n*.155/.62))<1e-9); bad+=n!=4; chk('Q6c',n*262,'(|1048 Hz)'); chk('Q6d factor',(277/262)**2,'= |1.118, which'); chk('Q6d %',((277/262)**2-1)*100,'an increase of |11.8%'); chk('Q6d % to 2 sf',((277/262)**2-1)*100,'(accept |12%)')
 R=[(.42e-3,59.5),(.95e-3,40.1),(1.70e-3,29.6)]; r=[f*math.sqrt(m) for m,f in R]; chk('Q7a 1',r[0],'it is |1.22 and'); chk('Q7a 2',r[1],'1.22 and |1.24'); chk('Q7a 3',r[2],'and |1.22 for the third'); print('   spread %',(max(r)-min(r))/min(r)*100); bad+=(max(r)-min(r))/min(r)>.0155
 chk('Q7b 1',59.5*.42,'59.5 × 0.42 = |25'); chk('Q7b 2',40.1*.95,'40.1 × 0.95 = |38'); m=[4*.7**2*f*f*u/g for u,f in R]; chk('Q7c tension',m[0]*g,'= |2.91 N'); chk('Q7c mass',m[0],'÷ 9.81 = |0.30 kg'); chk('Q7c low',min(m),'(accept |0.297'); chk('Q7c high',max(m),'0.297 to |0.305')
 chk('Q7d expected',math.sqrt(2.5),'√2.5 = |1.58'); chk('Q7d measured',63.0/40.1,'63.0 ÷ 40.1 = |1.57'); chk('Q7d expected f',40.1*math.sqrt(2.5),'40.1 × 1.58 = |63.4 Hz')
-mu=1.78e3*math.pi*.175e-3**2; chk('Q8a mu',mu*1e4,'= |1.71e-4'); chk('Q8a T',1.2*g,'1.20 × 9.81 = |11.8 N'); chk('Q8a l',math.sqrt(1.2*g/mu)/330,'= |0.79 m'); chk('Q8c',(1/.97-1)*100,'the frequency is |3.1% higher')
+chk('Q8a expected',151*math.sqrt(4.00/1.00),'which is |302 Hz'); chk('Q8a difference',312-302,'is |10 Hz higher'); bad+=not 2<311/152<313/150; chk('Q8a spread of the prediction and the reading',2*1+1,'only about |3 Hz'); chk('Q8b ratio',302/312,'302 ÷ 312 = |0.968'); chk('Q8b %',(1-302/312)*100,'diameter is |3.2% smaller'); bad+=not 3.2<=(1-math.sqrt(4/2.07**2))*100<=3.45; chk('Q8c tension',4*g,'= |39.2 N'); mu=4*g/(4*.795**2*312**2); chk('Q8c mu',mu*1e4,'= |1.59e-4 kg'); chk('Q8c mu from 39.2 N',39.2/(4*.795**2*312**2)*1e4,'= |1.59e-4 kg')
 x0=36/9; x=x0+2.5*.6; chk('Q9a extension',x,'new extension is |5.5 mm'); chk('Q9a tension',9*x,'New tension = |49.5 N'); chk('Q9a f',294*math.sqrt(9*x/36),'= |345 Hz'); chk('Q9a low',294*math.sqrt(49/36),'(accept |343'); chk('Q9a high',294*math.sqrt(50/36),'343 to |346'); T=36*(330/294)**2; chk('Q9b T',T,'= |45.4 N'); chk('Q9b extension',T/9,'from the graph = |5.0 mm'); chk('Q9b turns',(T/9-x0)/.6,'= |1.7 turns')
-mu=3.10e-3/2.5; chk('Q10 mu',mu*1e3,'÷ 2.50 = |1.24e-3'); F={n/10:f1(1.2,n/10*g,mu) for n in range(1,6)}
-for n,b in ((.1,'0.100 kg gives |11.7'),(.2,'0.200 kg gives |16.6'),(.3,'0.300 kg gives |20.3'),(.4,'0.400 kg gives |23.4'),(.5,'0.500 kg gives |26.2')): chk(f'Q10 {n} kg',F[n],b)
-ok=[n for n,f in F.items() if f>=15 and 4*f<=90]; bad+=ok!=[.2,.3]; print('Q10 suitable masses',ok); chk('Q10 low',4*1.44*225*mu/g,'between |0.164 kg'); chk('Q10 high',4*1.44*22.5**2*mu/g,'and |0.369 kg'); chk('Q10 T low',4*1.44*225*mu,'gives |1.61 N'); chk('Q10 T high',4*1.44*22.5**2*mu,'and |3.62 N')
+mu=7.80e3*math.pi*.125e-3**2; chk('Q10 mu',mu*1e4,'= |3.83e-4 kg'); T=.3*g; chk('Q10 T',T,'0.300 × 9.81 = |2.94 N'); v=math.sqrt(T/mu); chk('Q10 v',v,'= |87.7 m'); chk('Q10 fifth wavelength',v/200,'87.7 ÷ 200 = |0.438 m'); ok=[i/1000 for i in range(300,3000) if 2*f1(i/1000,T,mu)>=60 and 5*f1(i/1000,T,mu)<=200]; chk('Q10 longest',max(ok),'87.7 ÷ 60 = |1.46 m'); chk('Q10 shortest',min(ok),'is at least |1.10 m'); bad+=(60/2,200/5)!=(30,40)
+tot=sorted({200+a+b+c for a in (0,100) for b in (0,100) for c in (0,500)}); ok=tot==[200,300,400,700,800,900] and tot[-1]-tot[0]==700 and max(b-a for a,b in zip(tot,tot[1:]))==300 and all(t in S for t in ('200, 300, 400, 700, 800 and 900 g','(700 g)','between 400 g and 700 g','two of 100 g and one of 500 g','hanger has a mass of 200 g')); bad+=not ok; print('ok  ' if ok else 'DIFF','Q11e',tot)
 L=[(1.2,15),(1.0,19),(.8,23),(.6,32),(.5,37),(.4,47)]; X=[1/l for l,_ in L]; Y=[f for _,f in L]
 for l,b in ((1.2,"'1.200','|0.833'"),(1.0,"'1.000','|1.00'"),(.8,"'0.800','|1.25'"),(.6,"'0.600','|1.67'"),(.5,"'0.500','|2.00'"),(.4,'<i>l</i> = |2.50 m')): chk(f'Q12 1/l for {l}',1/l,b)
 chk('Q12b mean',(46+49+47)/3,'142 ÷ 3 = |47 Hz'); mx,my=sum(X)/6,sum(Y)/6; ls=sum((a-mx)*(b-my) for a,b in zip(X,Y))/sum((a-mx)**2 for a in X); print('Q12d least squares',round(ls,2),'accept 18.0 to 19.8'); bad+=not 18<=ls<=19.8
@@ -293,14 +296,14 @@ fr_=lambda lam=1,D=1,s=1:lam*D/s
 one('Q2',{'A':fr_(lam=1.2),'B':fr_(D=1.2),'C':fr_(s=1.2),'D':fr_()},lambda v:v<1,'C')
 one('Q3',{'A':.64,'B':1.0,'C':1.25,'D':1.56},lambda v:near(fr_(.80,v,1.25),1),'D')
 true('Q3 traps',near(.80/1.25,.64) and near(1.25*.80,1.0))
-lam,Dd,s=5e-7,2.0,4e-4; Y=.03; M=Y/(lam*Dd/s)
-one('Q4',{'A':M*lam*Dd/Y,'B':lam*Dd/(M*Y),'C':Y*lam*Dd/M,'D':M*Y/(lam*Dd)},lambda v:near(v,s),'A')
+L4={'A':450,'B':480,'C':514,'D':720}; k4={k:6*600/v for k,v in L4.items()}
+one('Q4',k4,lambda v:near(v%1,.5),'B'); true('Q4 other options are bright fringes, as printed',[round(k4[k],1) for k in 'ACD']==[8,7,5] and k4['B']==7.5 and 'A gives 8, C gives 7.0 and D gives 5' in T and '480&nbsp;nm gives 7.5' in T)
 p=83.2-71.2; one('Q5',{'A':3.4,'B':4.0,'C':4.8,'D':12.0},lambda v:near(p/v,3),'B'); true('Q5 traps',near(p/3.5,3.4,.01) and near(p/2.5,4.8))
 # Q7 to Q14
 l=2*31.1/4; see('Q7 wavelength',l,2,'62.2 ÷ 4 = @&nbsp;cm'); see('Q7 speed',2.20e3*l/100,0,'× 0.1555 = @&nbsp;m'); see('Q7 trap',2.20e3*l/200,0,'(@&nbsp;m&nbsp;s<sup>−1</sup> comes from')
 l=3e8/1.20e6; see('Q8 wavelength',l,0,'1.20{x10(6)} = @&nbsp;m'); true('Q8 path difference is 2 wavelengths',near(500/l,2)); see('Q8 max 3',3*3e8/500/1e6,2,'maxima are at @&nbsp;MHz (3<i>λ</i>)'); see('Q8 max 4',4*3e8/500/1e6,2,'and @&nbsp;MHz (4<i>λ</i>)'); see('Q8 min 1',2.5*3e8/500/1e6,2,'minima are at @&nbsp;MHz'); see('Q8 min 2',3.5*3e8/500/1e6,2,'and @&nbsp;MHz.)')
-P=pyth(.25,.12); see('Q9 S2P',P,5,'0.120<sup>2</sup>) = @&nbsp;m {M}; path'); see('Q9 path difference',(P-.25)*1e3,1,'0.0273&nbsp;m = @&nbsp;mm'); n=(P-.25)/8.5e-3; see('Q9 in wavelengths',n,1,'8.50 = @, so'); see('Q9 number of maxima',int(n),0,'so there are @ maxima')
-see('Q9 S2P at 0.84',pyth(.84,.12),5,'(0.84<sup>2</sup> + 0.120<sup>2</sup>) = @'); see('Q9 path at 0.84',(pyth(.84,.12)-.84)*1e3,2,'path difference is @&nbsp;mm'); see('Q9 exact position',(.12**2-.0085**2)/(2*.0085),3,'to get <i>x</i> = @&nbsp;m')
+P=pyth(.21,.11); see('Q9 S2P',P,5,'0.110<sup>2</sup>) = @&nbsp;m {M}; path'); see('Q9 path difference',(P-.21)*1e3,1,'0.0271&nbsp;m = @&nbsp;mm'); n=(P-.21)/8.5e-3; see('Q9 in wavelengths',n,1,'8.50 = @, so'); see('Q9 number of maxima',int(n),0,'so there are @ maxima')
+see('Q9 S2P at 0.71',pyth(.71,.11),5,'(0.71<sup>2</sup> + 0.110<sup>2</sup>) = @'); see('Q9 path at 0.71',(pyth(.71,.11)-.71)*1e3,2,'path difference is @&nbsp;mm'); see('Q9 exact position',(.11**2-.0085**2)/(2*.0085),3,'to get <i>x</i> = @&nbsp;m')
 f=[5.6+3.6*i for i in range(9)]; w=(f[-1]-f[0])/8
 see('Q10 last fringe',f[-1],1,'5.6&nbsp;mm and @&nbsp;mm'); see('Q10 w',w,1,'28.8 ÷ 8 = @&nbsp;mm'); see('Q10 trap',28.8/9,1,'28.8 ÷ 9 = @&nbsp;mm'); see('Q10 s',633e-9*2.5/(w*1e-3)/1e-4,1,'{M} = @{x10(-4)}&nbsp;m {M}')
 see('Q10 s low',633e-9*2.5/3.7e-3/1e-4,1,'accept @ to'); see('Q10 s high',633e-9*2.5/3.5e-3/1e-4,1,'to @{x10(-4)}&nbsp;m)')
@@ -340,7 +343,8 @@ ang=lambda n,l,d:math.degrees(math.asin(n*l*1e-9/d))
 top=lambda l,d:int(d/(l*1e-9))
 # worked examples and text
 d=sp(400); see('Text d',d*1e6,2,'"400")} = @{x10(-6)}&nbsp;m. A grating'); see('Ex sin',2*546e-9/d,4,'10<sup>−6</sup>")} = @<br>'); t=ang(2,546,d); see('Ex angle',t,1,'<i>θ</i> = @°\''); see('Ex both sides',2*t,1,'25.9° = @°'); see('Ex d/lambda',d/546e-9,2,'= @<br>highest order'); see('Ex highest',top(546,d),0,'highest order = @'); see('Ex total',2*top(546,d)+1,0,'2 × 4 + 1 = @')
-true('Text overlap 690 and 460',2*690==3*460 and '2 × 690 = 3 × 460' in T)
+true('Text overlap 640 and 480',3*640==4*480 and '3 × 640 = 4 × 480' in T)
+true('Text finer grating: same angles, and first order clear of the second',all(near(ang(1,l,sp(500)),ang(5,l,sp(100))) for l in (400,550,700)) and 1*700<2*400)
 true('White-light figure: orders 2 and 3 overlap from 1200 to 1400 nm',near(1200e-9/sp(300),.36) and near(1400e-9/sp(300),.42) and 'X(.36)' in T and 'X(.42)' in T)
 h=1.271/2; t=math.atan(h/1.50); see('Ex h',h,4,'"2")} = @&nbsp;m'); see('Ex theta',math.degrees(t),2,'so <i>θ</i> = @°'); see('Ex wavelength /1e-7',sp(200)*math.sin(t)/3/1e-7,2,'(f\'&emsp;= @{x10(-7)}&nbsp;m')
 G=[.131,.259,.390,.522,.648]; mx=3; my=sum(G)/5; g=sum((i+1-mx)*(y-my) for i,y in enumerate(G))/10; g0=sum((i+1)*y for i,y in enumerate(G))/55
@@ -358,6 +362,7 @@ co=[(a,b) for a in range(1,7) for b in range(1,9) if a*630==b*472.5]; true(f'Q7 
 true('Q8',1*700<2*400 and 3*400<2*700)
 d=sp(800); a,b=ang(1,540,d),ang(1,580,d); see('Q9 low',a,1,'540 ÷ 1250 gives @°'); see('Q9 high',b,1,'580 ÷ 1250 gives @°'); see('Q9 range',b-a,2,'range is @° (accept'); a,b=ang(2,540,d),ang(2,580,d); see('Q9 low 2',a,1,'1250 give @°'); see('Q9 high 2',b,1,'and @°, a range'); see('Q9 range 2',b-a,1,'a range of @°'); see('Q9 limit',sp(1800)*1e9,0,'&nbsp;m = @&nbsp;nm')
 d=sp(300); t1,t3=ang(1,633,d),ang(3,633,d); see('Q10 theta 1',t1,2,'0.190 and <i>θ</i> = @°'); see('Q10 theta 3',t3,2,'0.570 and <i>θ</i> = @°'); h1=2*math.tan(math.radians(t1)); h3=math.tan(math.radians(t3)); see('Q10 h1',h1,3,'10.95° = @&nbsp;m'); see('Q10 h3',h3,3,'34.73° = @&nbsp;m'); dr=3.33e-6; see('Q10 h1 rounded angle',2*math.tan(math.radians(round(t1,1))),3,'0.387&nbsp;m (accept @ to 0.389&nbsp;m)'); see('Q10 h1 angle 11',2*math.tan(math.radians(11)),3,'(accept 0.385 to @&nbsp;m)'); see('Q10 h3 rounded angle',math.tan(math.radians(round(t3,1))),3,'0.693&nbsp;m (accept @ to 0.695&nbsp;m)'); true('Q10 h3 from rounded d is inside the range',.692<=math.tan(math.asin(3*633e-9/dr))<=.695); see('Q10 % 1',.2/h1,2,'387 × 100 = @%'); see('Q10 % 3',.7/h3,1,'693 × 100 = @%'); see('Q10 h doubled',2*h3,2,'doubles, to @&nbsp;m')
+sep=lambda n,g:ang(n,634,sp(g))-ang(n,632,sp(g)); true('Q10 e same separation, and the first order exists',near(sep(1,900),sep(3,300)) and 3*300==1*900 and top(633,sp(900))==1)
 H=[212,436,712,1076,1724]; true('Q11 data','H36='+str(H).replace(' ','') in T.replace(' ','')); s=[math.sin(math.atan(x/2/650)) for x in H]
 for i in (0,1,3): see(f'Q11 table n={i+1}',s[i],3,"'@'")
 see('Q11 n=3 angle',math.degrees(math.asin(s[2])),1,'<i>θ</i> = @°, sin&nbsp;<i>θ</i> = 0.480'); see('Q11 n=3',s[2],3,'28.7°, sin&nbsp;<i>θ</i> = @'); see('Q11 n=5 angle',math.degrees(math.asin(s[4])),1,'<i>θ</i> = @°, sin&nbsp;<i>θ</i> = 0.798'); see('Q11 n=5',s[4],3,'53.0°, sin&nbsp;<i>θ</i> = @')
@@ -392,8 +397,8 @@ def given(name,text,*phrases):
     for p in phrases: true(f'{name} data: {p}',p in text)
 given('Ex',B,'wavelength of 589&nbsp;nm in air','refractive index of 1.47','at an angle of 52° to the surface of the glass','1.33 for water and 1.52 for glass','angles of 30°, 60° and 90°, and a refractive index of 1.50','angle of incidence of 45°','1.511 for red light and 1.528 for blue light','angle of incidence of 41.2°')
 given('Q1-4',D,'Light of wavelength 590&nbsp;nm in air enters ethanol, which has a refractive index of 1.36','travel 4.0&nbsp;m in a glass of refractive index 1.53, it travels 4.6&nbsp;m','an angle of 32° with the surface','from a glass to water is 61.0°','2.26{x10(8)}','travel 30&nbsp;mm through the glass')
-given('Q5-8',D,'The refractive index of the plastic is 1.49','prism of refractive index 1.680','suddenly bright at 62.4°','1.494 when its water content is 17.0%. It falls by 0.0025 for each extra 1.0%','0.10% less than 1.680','refractive index 1.74','refractive index 1.51 and thickness 4.0&nbsp;mm','angle of incidence of 52°','refractive index 1.34','one that is 2.0&nbsp;mm thick',"['red','1.470','1.464'],['green','1.474','1.474'],['blue','1.481','1.489']",'angle of incidence of 85.0°')
-given('Q9-13',D,'The refractive index of the glass is 1.52','angle between the two faces is 65°, and the refractive index of the glass is 1.58','<i>i</i> = 10° and <i>i</i> = 50°','glass of refractive index 1.66','critical angle for the plastic–air boundary is 40.0°','water of refractive index 1.33','uncertainty of ±0.02','f37_D=[(20,14.5),(30,21.0),(40,28.0),(50,33.5),(60,39.0),(70,42.5)]')
+given('Q5-8',D,'The refractive index of the plastic is 1.49','prism of refractive index 1.680','suddenly bright at 62.4°','1.494 when its water content is 17.0%. It falls by 0.0025 for each extra 1.0%','0.10% less than 1.680','refractive index 1.74','for green light falls to 1.470','angle of incidence of 40.0°','acrylic plate of refractive index 1.49 and thickness 4.0&nbsp;mm','angle of incidence of 55°','skin oil of refractive index 1.46','plastic sheet of refractive index 1.40',"['red','1.470','1.464'],['green','1.474','1.474'],['blue','1.481','1.489']",'angle of incidence of 85.0°')
+given('Q9-13',D,'The refractive index of the glass is 1.52','each sloping face at 65° to its horizontal base','angle between the two faces is 65°, and the refractive index of the glass is 1.58','<i>i</i> = 10° and <i>i</i> = 50°','glass of refractive index 1.66','drops of water of refractive index 1.33 on the second face','The refractive index of the plastic is 1.56','water of refractive index 1.33','uncertainty of ±0.02','f37_D=[(20,14.5),(30,21.0),(40,28.0),(50,33.5),(60,39.0),(70,42.5)]')
 # worked examples and text
 chk('Ex glycerol speed',c/1.47/1e8,2.04,2,B); chk('Ex glycerol wavelength',589/1.47,401,0,B); chk('Ex glycerol f',c/589e-9/1e14,5.09,2,B)
 g=I(1.33*S(90-52)/1.52); chk('Ex tank glass',g,32.6,1,B); chk('Ex tank air',I(1.52*S(g)),55.0,1,B); chk('Text n sin',1.33*S(38),0.819,3,B)
@@ -417,20 +422,21 @@ chk('Q5b',I(S(50)/1.49),30.9,1); chk('Q5 low',I(S(49)/1.49),30,0); chk('Q5 high'
 # Q6 refractometer
 n=1.680*S(62.4); chk('Q6b',n,1.489,3); W=lambda n:17+(1.494-n)/.0025; chk('Q6c water',W(n),19.1,1); chk('Q6c from 1.489',W(1.489),19.0,1); chk('Q6d index',n*.999,1.4873,4); chk('Q6d water',W(n*.999),19.7,1); true('Q6 under 20',W(n*.999)<20); true('Q6e no critical angle',1.74>1.680)
 # Q7 touch screen
-chk('Q7a one crossing',4*T(52),5.12,2); chk('Q7a',2*4*T(52),10.2,1); chk('Q7b',1.51*S(52),1.19,2); chk('Q7c',I(1.34/1.51),62.6,1); true('Q7 reflected with air, not with moisture',I(1/1.51)<52<I(1.34/1.51)); P=lambda t:(t/S(38))/(t*T(52)); true('Q7d same path in the glass per mm of plate',abs(P(4)-P(2))<1e-9)
+chk('Q7a one crossing',4*T(55),5.71,2); chk('Q7a',2*4*T(55),11.4,1); chk('Q7b',1.49*S(55),1.22,2); chk('Q7c',I(1.49*S(55)/1.46),56.7,1); true('Q7 reflected with air outside',55>I(1/1.49))
+k=I(1.40/1.49); r=I(1.49*S(55)/1.40); chk('Q7d plate to sheet critical',k,70.0,1); true('Q7d light enters the sheet',55<k); chk('Q7d angle in sheet',r,60.7,1); chk('Q7d sheet to air critical',I(1/1.40),45.6,1); true('Q7d reflected with no finger',r>I(1/1.40)); true('Q7d no critical angle from sheet to oil',1.46>1.40); true('Q7d comparison with b gives the same result',1<1.49*S(55)<1.40)
 # Q8 rod
-chk('Q8c blue critical',I(1.481/1.489),84.1,1); true('Q8c blue reflects',85>I(1.481/1.489)); chk('Q8c red refracted',I(1.464*S(85)/1.470),82.8,1); chk('Q8d blue-air',I(1/1.481),42.5,1); chk('Q8d red-air',I(1/1.470),42.9,1); chk('Q8d red-oil',I(1.464/1.470),84.8,1); true('Q8d blue has none',1.489>1.481)
+chk('Q8c blue critical',I(1.481/1.489),84.1,1); true('Q8c blue reflects',85>I(1.481/1.489)); chk('Q8c red refracted',I(1.464*S(85)/1.470),82.8,1); chk('Q8d blue-air',I(1/1.481),42.5,1); chk('Q8d red-air',I(1/1.470),42.9,1); chk('Q8d red-oil',I(1.464/1.470),84.8,1); true('Q8d blue has none',1.489>1.481); chk('Q8e',I(1.470*S(40)/1.474),39.9,1); chk('Q8e change',40-I(1.470*S(40)/1.474),.1,1,shown='only 0.1°'); chk('Q8e % change of index',(1.474-1.470)/1.474*100,.3,1,shown='only 0.3%')
 # Q9 prism, by tracing directions instead of triangles
 r=I(S(35)/1.52); d=-(35-r)            # direction of the ray above the horizontal; the normal at P points 35 degrees below it
 chk('Q9b',r,22.2,1); j=35-d; chk('Q9c incidence at Q',j,47.8,1); k=I(1/1.52); chk('Q9c critical',k,41.1,1); true('Q9c reflects',j>k)
-d2=2*(35+90)-d; b=abs(270-d2); chk('Q9d incidence at base',b,7.2,1); chk('Q9d leaves',I(1.52*S(b)),10.9,1); chk('Q9d from 7.0, using 22 degrees at P',I(1.52*S(7.0)),10.7,1); chk('Q9d from 7.4',I(1.52*S(7.4)),11.3,1)
+d2=2*(35+90)-d; b=abs(270-d2); chk('Q9d incidence at base',b,7.2,1); chk('Q9d leaves',I(1.52*S(b)),10.9,1); chk('Q9d from 7.0, using 22 degrees at P',I(1.52*S(7.0)),10.7,1); chk('Q9d from 7.4',I(1.52*S(7.4)),11.3,1); r2=I(S(25)/1.52); chk('Q9f refraction',r2,16.1,1); chk('Q9f ray to face',90-r2,73.9,1); j2=90-(180-50-(90-r2)); chk('Q9f incidence at the other face',j2,33.9,1); true('Q9f no total internal reflection',j2<k)
 # Q10 scanner
 for m,crit,imax in ((1.58,39.3,43.3),(1.66,37.0,51.1)):
     k=I(1/m); chk(f'Q10 critical {m}',k,crit,1); lim=max(x/1000 for x in range(0,90000) if 65-I(S(x/1000)/m)>=k); chk(f'Q10 greatest i {m}',lim,imax,1)
-chk('Q10b r',65-I(1/1.58),25.7,1); chk('Q10c r',65-I(1/1.66),28.0,1); chk('Q10c r at 50',I(S(50)/1.66),27.5,1); chk('Q10c second face',65-I(S(50)/1.66),37.5,1)
-true('Q10d smaller apex, smaller limit',I(1.58*S(55-I(1/1.58)))<I(1.58*S(65-I(1/1.58))))
+chk('Q10b r',65-I(1/1.58),25.7,1); chk('Q10d r',65-I(1/1.66),28.0,1); chk('Q10d r at 50',I(S(50)/1.66),27.5,1); chk('Q10d second face',65-I(S(50)/1.66),37.5,1)
+k=I(1.33/1.58); chk('Q10c critical with water',k,57.3,1); chk('Q10c r with water',65-k,7.7,1); lim=max(x/1000 for x in range(0,90000) if 65-I(S(x/1000)/1.58)>=k); chk('Q10c greatest i with water',lim,12.2,1); chk('Q10c from 7.7',I(1.58*S(7.7)),12.2,1)
 # Q11 sloping block, Q12 liquids
-chk('Q11a',1/S(40),1.56,2); chk('Q11b',90-(90-52),52,0); true('Q11 reflects',52>40)
+chk('Q11a',I(1/1.56),39.9,1); chk('Q11b',90-(90-52),52,0); true('Q11 reflects',52>I(1/1.56))
 r=I(1.33*S(55)/1.63); chk('Q12a refraction',r,42,0); chk('Q12c',1.33*S(55)/S(r),1.63,2); lo,hi=1.33*S(54)/S(43),1.33*S(56)/S(41); print('Q12c range from 1 degree errors',round(lo,3),round(hi,3)); true('Q12c accepted range','accept 1.58 to 1.68' in D and round(lo,2)==1.58 and round(hi,2)==1.68); chk('Q12d',1.33*S(55),1.09,2)
 # Q13 data
 a=[20,30,40,50,60,70]; b=[14.5,21.0,28.0,33.5,39.0,42.5]; y=[round(S(v),3) for v in a]; x=[round(S(v),3) for v in b]
@@ -487,7 +493,7 @@ while p/2>=1/64: p/=2; km+=14
 chk('Q9b',km,84,0); chk('Q9c',(1.0-.40)/8e-3,75,0); true('Q9d dispersion is the limit',75<84); chk('Q9e',(.5-.40)/8e-3,12.5,1)
 # Q10 plastic: least squares on the plotted points
 P=eval(D.split('f38_P=')[1].split('\n')[0]); x=[1/l**2 for l,_ in P]; y=[n for _,n in P]; mx,my=sum(x)/5,sum(y)/5; b=sum((p-mx)*(q-my) for p,q in zip(x,y))/sum((p-mx)**2 for p in x); a=my-b*mx
-chk('Q10b a',a,1.479,3); chk('Q10c b /1e-3',b*1e3,4.5,1); chk('Q10c triangle',(1.5012-1.4787)/5*1e3,4.5,1)
+chk('Q10b a',a,1.479,3); true('Q10b claim is right for any reading in the accepted range',1.478>1.477 and b>0 and 'greater than 1.477 for every wavelength' in D); chk('Q10c b /1e-3',b*1e3,4.5,1); chk('Q10c triangle',(1.5012-1.4787)/5*1e3,4.5,1)
 for q in (4.2,4.5,4.8): print(f'Q10d with b = {q}e-3: dt = {50*q*1e-3*(1/.64**2-1/.66**2)/c*1e10:.3f}e-10 s')
 dn=4.5e-3*(1/.64**2-1/.66**2); chk('Q10d dn /1e-4',dn*1e4,6.6,1); chk('Q10d /1e-10',50*dn/c*1e10,1.1,1); true('Q10d range',all(.95<50*q*1e-3*(1/.64**2-1/.66**2)/c*1e10<1.25 for q in (4.2,4.8)))
 # challenge
@@ -528,7 +534,7 @@ one('Q4',{'A':3.3,'B':4.0,'C':4.8,'D':5.8},4*math.sqrt(1.44),'C',.05); true('Q4 
 hi=lambda r:max(n for n in range(50) if n*r<1); r=S(17.0); one('Q5',{'A':4,'B':5,'C':7,'D':9},2*hi(r/1.4)+1,'D',.1); true('Q5 traps',hi(r/1.4)==4 and 2*hi(r*1.4)+1==5 and 2*hi(r)+1==7)
 # Q6
 given('Q6',"['empty (air)','128'],['full of paraffin','86']",'±2&nbsp;mm','first minimum to the ninth minimum')
-l=2*128/8; chk('Q6b',l,32.0,1,'32.0&nbsp;mm'); chk('Q6b f',c/l*1e3/1e9,9.4,1,'9.4{x10(9)}'); n=128/86; chk('Q6c',n,1.49,2,'= 1.49'); chk('Q6c l',2*86/8,21.5,1,'21.5&nbsp;mm'); u=2/128*100+2/86*100; chk('Q6d',u,3.9,1,'3.9%'); m=n*(1-u/100); chk('Q6e n',m,1.43,2,'= 1.43'); chk('Q6e',I(1/round(m,2)),44.4,1,'44.4°'); rng('Q6e unrounded',I(1/m),44,44.5,'44° to 44.5°'); chk('Q6e mean',I(1/n),42,0,'critical angle is 42°'); true('Q6e extreme values',I(88/126)<45)
+l=2*128/8; chk('Q6b',l,32.0,1,'32.0&nbsp;mm'); chk('Q6b f',c/l*1e3/1e9,9.4,1,'9.4{x10(9)}'); n=128/86; chk('Q6c',n,1.49,2,'= 1.49'); chk('Q6c l',2*86/8,21.5,1,'21.5&nbsp;mm'); u=2/128*100+2/86*100; chk('Q6d',u,3.9,1,'3.9%'); m=n*(1-u/100); chk('Q6e n',m,1.43,2,'= 1.43'); chk('Q6e',I(1/round(m,2)),44.4,1,'44.4°'); rng('Q6e unrounded',I(1/m),43.9,44.5,'43.9° to 44.5°'); rng('Q6e from 1.5',I(1/(1.5*(1-u/100))),43.9,44.5,'43.9° to 44.5°'); true('Q6e shorter route',1/math.sin(math.radians(45))<1.43 and '1 ÷ sin 45° = 1.41' in B); chk('Q6e mean',I(1/n),42,0,'critical angle is 42°'); true('Q6e extreme values',I(88/126)<45)
 # Q7: follow the ray with vectors
 given('Q7','600 lines per mm','at 20.7°','refractive index 2.42','each at 40° to it','refractive index 1.52')
 chk('Q7a',1e-3/600*S(20.7)*1e7,5.89,2,'5.89{x10(-7)}'); chk('Q7b',589/2.42,243,0,'243&nbsp;nm'); k1=I(1/2.42); chk('Q7c',k1,24.4,1,'24.4°')
@@ -541,7 +547,7 @@ y=-(1-.4)*math.tan(R(40)); t=(-(1+.4)*math.tan(R(40))-y)/(d1[1]-d1[0]*math.tan(R
 yx,yy=-.4+t*d1[0],y+t*d1[1]; zx=yx+(-yy/d2[1])*d2[0]; true(f'Q7 Y is on the right-hand face and Z is on the top face (x = {yx:.2f}, {zx:.2f})',0<yx<1 and yx<zx<1)
 # Q8
 given('Q8','1.20&nbsp;m further on','f31_s(1.6,2.8,.6)','2 ms div⁻¹','0.5 V div⁻¹','2.8&nbsp;ms later')
-T=2.8*2e-3; chk('Q8a f',1/T,179,0,'179&nbsp;Hz'); true('Q8a range covers a reading error of 0.1 division',176<=3/(8.5*2e-3)<3/(8.3*2e-3)<=182); chk('Q8a V',1.6*.5,.80,2,'0.80&nbsp;V'); l=V*T; chk('Q8c l',l,1.90,2,'1.90&nbsp;m'); p=2*math.pi*1.2/l; chk('Q8c',p,4.0,1,'4.0&nbsp;rad'); chk('Q8c other',2*math.pi-p,2.3,1,'2.3&nbsp;rad')
+T=2.8*2e-3; chk('Q8a f',1/T,179,0,'179&nbsp;Hz'); true('Q8a range covers a reading error of 0.1 division',176<=3/(8.5*2e-3)<3/(8.3*2e-3)<=182); chk('Q8a V',1.6*.5,.80,2,'0.80&nbsp;V'); l=V*T; chk('Q8c l',l,1.90,2,'1.90&nbsp;m'); p=2*math.pi*1.2/l; chk('Q8c',p,4.0,1,'4.0&nbsp;rad'); rng('Q8c over the accepted frequencies',2*math.pi*1.2*176/V,3.9,4.1,'3.9 to 4.1&nbsp;rad'); rng('Q8c over the accepted frequencies, top',2*math.pi*1.2*182/V,3.9,4.1,'3.9 to 4.1&nbsp;rad'); rng('Q8c other',2*math.pi-p,2.2,2.4,'2.2 to 2.4&nbsp;rad')
 s=lambda f,dt:max(math.sin(2*math.pi*f*x/1e5)+math.sin(2*math.pi*f*(x/1e5-dt)) for x in range(1200)); true('Q8e cancels, then doubles',s(1/T,2.8e-3)<1e-6 and abs(s(2/T,2.8e-3)-2)<.001)
 # Q9
 given('Q9','(62.5 ± 0.5)&nbsp;Hz','(1.500 ± 0.003)&nbsp;m',"'0.405','0.185','0.104','0.065','0.046'",'gradient is 2.5%')
@@ -550,7 +556,7 @@ for k,a,b in ((2,3.97,.502),(4,1.02,.990),(5,.638,1.25)): true(f'Q9 table n={k}:
 chk('Q9a T3',W[3],1.81,2,'1.81 and 0.742'); chk('Q9a x3',X[3],.742,3,'1.81 and 0.742'); chk('Q9a T6',W[6],.451,3,'0.451 and 1.49'); chk('Q9a x6',X[6],1.49,2,'0.451 and 1.49')
 mx=sum(X.values())/5; g=sum((X[k]-mx)*(k-4) for k in X)/sum((X[k]-mx)**2 for k in X); rng('Q9d gradient, free fit',g,3.9,4.1,'accept 3.9 to 4.1'); g0=sum(k*X[k] for k in X)/sum(v*v for v in X.values()); chk('Q9d through origin',g0,4.02,2,'4.02'); rng('Q9 intercept',4-g*mx,-.1,.1,'near the origin')
 mu=lambda g:(g/(2*1.5*62.5))**2; chk('Q9d root',math.sqrt(mu(4.02)),.0214,4,'0.0214'); chk('Q9d',mu(4.02)*1e4,4.6,1,'4.6{x10(-4)}'); chk('Q9d low',mu(3.9)*1e4,4.3,1,'4.3{x10(-4)}'); chk('Q9d high',mu(4.1)*1e4,4.8,1,'4.8{x10(-4)}')
-true('Q9c equation gives n',abs(2*1.5*62.5*math.sqrt(mu(g0))*X[4]-4)<.05); chk('Q9e',2*(2.5+.003/1.5*100+.5/62.5*100),7.0,1,'7.0%'); chk('Q9f',4*.405,1.62,2,'1.62&nbsp;kg'); rng('Q9f from the line',g0**2/9.81,1.6,1.7,'1.6 to 1.7')
+true('Q9c equation gives n',abs(2*1.5*62.5*math.sqrt(mu(g0))*X[4]-4)<.05); chk('Q9e',2*(2.5+.003/1.5*100+.5/62.5*100),7.0,1,'7.0%'); chk('Q9f',4*.405,1.62,2,'1.62&nbsp;kg'); rng('Q9f from the line',g0**2/9.81,1.54,1.72,'1.54 to 1.72'); rng('Q9f lowest accepted gradient',3.9**2/9.81,1.54,1.72,'1.54 to 1.72'); rng('Q9f highest accepted gradient',4.1**2/9.81,1.54,1.72,'1.54 to 1.72'); chk('Q9a from rounded tension',1/math.sqrt(1.81),0.743,3,'accept 0.743')
 # Q10
 given('Q10','(0.25 ± 0.01)&nbsp;mm','(2.000 ± 0.005)&nbsp;m','(51 ± 1)&nbsp;mm','(300 ± 3) lines per mm','is 388&nbsp;mm','sin&nbsp;<i>θ</i> is 0.7%')
 a=51/10*1e-3*.25e-3/2*1e9; chk('Q10a',a,637.5,1,'638&nbsp;nm'); u=1/51*100+.01/.25*100+.005/2*100; chk('Q10a %',u,6.2,1,'6.2%'); chk('Q10a nm',round(a*u/100,-1),40,0,'±40&nbsp;nm')
@@ -577,7 +583,8 @@ def codes(t):
             for it in items.split(', '): y,*qs=it.split(' '); out+=[(pa,y,x) for x in qs]
     return out
 Z=B[B.index('Past paper questions: progressive'):]; i=Z.index('Past paper questions: oscilloscope'); t1,t2=codes(Z[:i]),codes(Z[i:])
-print(len(main),'questions in the main list,',len(t1),'in the topic tables,',len(t2),'in the oscilloscope table'); true('119 in the main list',len(main)==119); true('no question listed twice',len(set(t1+t2))==len(t1+t2)); true(f'missing from the tables: {sorted(main-set(t1+t2))}',main<=set(t1+t2)); true(f'not in the main list: {sorted(set(t1)-main)}',set(t1)<=main); true('oscilloscope table',set(t2)==want)
+# Paper 3A June 2025 1.2 is in papers.md as a general skill that Chapter 1 left for this chapter, so it has a table row without being in the main list
+print(len(main),'questions in the main list,',len(t1),'in the topic tables,',len(t2),'in the oscilloscope table'); true('119 in the main list',len(main)==119); true('no question listed twice',len(set(t1+t2))==len(t1+t2)); true(f'missing from the tables: {sorted(main-set(t1+t2))}',main<=set(t1+t2)); skill={('3A','25','1.2')}; true(f'not in the main list: {sorted(set(t1)-main-skill)}',set(t1)<=main|skill and 'Paper 3A June 2025 1.2 |' in P); true('oscilloscope table',set(t2)==want)
 size=dict(A=14,B=11,C=12,D=13,E=14,F=13,G=13,H=10); C=B[B.index("AQA specification requirement: waves"):]; refs=re.findall(r'(?:3([A-H])|(Mixed)): ([0-9, ]+)',' ; '.join(re.findall(r"'([^'\n]*)'\](?=[,\]])",C))); true(f'{len(refs)} exercise references exist',all(1<=int(x)<=(size[a] if a else 13) for a,m,z in refs for x in z.split(',') if x.strip()))
 print('differences in this section:', bad); total += bad
 

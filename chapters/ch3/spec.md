@@ -102,7 +102,7 @@ On the data sheet, under "Waves":
 Constant on the data sheet that this chapter uses: speed of light in vacuo, c = 3.00 × 10⁸ m s⁻¹.
 
 Not on the data sheet, so recalled or worked out:
-- the meaning of every symbol in the equations above (the data sheet does not define l, T, μ, w, D, s, d, n or the angles);
+- the meaning of most symbols in the equations above (the data sheet labels each equation, for example "fringe spacing" for w and "critical angle" for θ_c, and says that n = c/c_s is the refractive index of a substance s and that n₁ and n₂ are the refractive indices of two substances; it does not define l, T, μ, D, s, d, the order n or the other angles);
 - phase difference = 2π × (separation ÷ λ) = 2π × (time difference ÷ T), and the conversions 2π rad = 360° = one cycle;
 - the distance between adjacent nodes is λ/2, and the frequency of the nth harmonic is n times that of the first;
 - path difference = nλ for a maximum and (n + ½)λ for a minimum, for sources in phase;
