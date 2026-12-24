@@ -9,7 +9,7 @@
 | 5 Electricity | 3 Jan | see "Chapter 5 notes" below | done 24 Dec (v1) |
 | 6 Further mechanics and thermal physics | 5 Jan | | |
 | 7 Fields and their consequences | 8 Jan | | |
-| 8 Nuclear physics | 16 Jan | | |
+| 8 Nuclear physics | 16 Jan | see "Chapter 8 notes" below | done 24 Dec (v1) |
 | 9 Astrophysics | 20 Jan | | |
 
 ## Chapters 3 to 9: being written at the same time (started 24 December)
@@ -95,11 +95,30 @@ Uncertain points:
 - Five rows of the past paper tables are weaker matches: Paper 3A June 2025 4.1, Paper 1 June 2019 7.2, Paper 3A June 2024 1.8, Paper 1 June 2023 Q29 and Paper 1 June 2024 6.2.
 - Chapter 5's tables promise that natural log graphs and log-log graphs are taught in Chapter 7. Check this when Chapter 7 is finished.
 
+## Chapter 8 notes
+198 pages, 122 questions, 840 marks, 78 worked examples. Nine sections (8.1 Rutherford scattering, 8.2 Alpha, beta and gamma radiation, 8.3 The inverse-square law for gamma radiation, 8.4 Radioactive decay, 8.5 Decay graphs, models and uses, 8.6 Nuclear instability, 8.7 Nuclear radius, 8.8 Mass and energy, 8.9 Induced fission and safety) and a mixed exercise of 15. Required practical 12 is in 8.3. `python chapters/ch8/verify.py` recalculates every answer and checks that every question in `papers.md` is in a past paper table. The full record is in `chapters/ch8/notes.md`.
+
+Main points:
+- Checked by blind solving of every question by six checkers, two fact checks, a re-check of everything that changed, and two more checks of only what had changed since the one before. No checker found a wrong final answer, unit or mark count at any stage.
+- Closeness: two worked examples were near copies of unseen questions and eleven questions were too close in one part. All were rewritten. Two whole questions (8C 9 and Mixed 13) share a setting and order of ideas with an unseen question, with different data and demands; the last checker judged both acceptable.
+- Changed after the last independent check: five small wording changes (the accept range in 8C 9b, one sentence on page 41, one reason in the answer to Mixed 13e, a note in the answer to 8H 4b, one table label), and two notes in `papers.md` that the main session paraphrased because they repeated an examiner report's wording.
+- A mass difference is always worked in u and converted once with 931.5 MeV. The chapter tells the student that 1.67 × 10⁻²⁷ kg per nucleon is safe for a density or a total mass and not for a mass difference.
+- The uncertainty in a count, ±√N, is taught once and labelled as from AQA's practical handbook. No mark scheme uses it, so a question that needs it states it.
+
+Uncertain points:
+- Facts from memory, not checked against a published source because there was no network access: the nuclear masses, the table of measured radii, half-lives, decay modes, the carbon-14 activity of living things and the reactor facts in 8.9. Two checkers agreed with them, and the main session checked five of the masses and six of the half-lives from its own knowledge.
+- Some question data are invented to give clean physics, for example the radii in 8G 9 and the caesium ratio in the 8.4 challenge. The list is in `notes.md`.
+- Paper 2 June 2022 6.2: the mark scheme prints two accepted ranges far apart, one marked as still to be confirmed. The chapter never prints the lower one. `AGENTS.md` rule 1 should say that 1.67 × 10⁻²⁷ kg is for specific charge, density and total mass, not for a mass difference. `AGENTS.md` has not been changed.
+- Weaker table matches: Paper 2 June 2023 7.2, Paper 3A June 2025 3.4 and Paper 2 June 2023 4.3.
+- Choosing the scales for a log-log graph on a blank grid rests on Chapter 7. References to Chapters 4, 6 and 7 were written before those chapters were finished: check them in the whole-book pass.
+- Nineteen pages are less than two-thirds full, because a worked example or a graph question would not split.
+- The Chapter 8 lead wrote a script that finds worked examples where two pointer lines run together (it found five in Chapter 8, all fixed). It has not been run on the other chapters.
+
 ## Saved for later chapters (found while writing Chapter 1)
 - **Chapter 5 or 7:** settled. Paper 3A Specimen 2.2 and 2.3 need only Chapter 5 physics and are practised in 5A question 7. Paper 2 June 2025 4.3 is a gravitational fields question and belongs to Chapter 7. Chapter 1 still tells the student to leave both until after Chapter 7, which is safe but later than needed for the specimen question.
 - **Chapter 6:** the printed key for Paper 2 Specimen Q21 looks wrong (see `chapters/ch1/papers.md`, "Mark scheme errors and oddities").
-- **Chapter 8:** Paper 2 June 2023 6.1 is listed in Chapter 1's tables because one of its marks is for resolution, but it is a nuclear radius question. Chapter 1 tells the student to leave it until after Chapter 8. Match it to an exercise question there.
-- **Chapter 8:** AGENTS.md rule 1 says mark schemes accept 1.67 × 10⁻²⁷ kg per nucleon. That is not safe for a mass defect: Paper 2 June 2022 6.2 does not accept it for the final marks.
+- **Chapter 8:** settled. Paper 2 June 2023 6.1 is in Chapter 8's tables, matched to 8G question 6.
+- **Chapter 8:** AGENTS.md rule 1 says mark schemes accept 1.67 × 10⁻²⁷ kg per nucleon. That is not safe for a mass defect: Paper 2 June 2022 6.2 does not accept it for the final marks. Chapter 8 teaches this. AGENTS.md itself still needs the owner to change it.
 - **All chapters:** the build needs the Fira Sans and Liberation Serif fonts installed on the computer (README step 2). Chapter 1's build prints `FONT MISSING` if one is absent. Chapter 2's build does not check.
 
 ## Chapter 2 notes
@@ -130,7 +149,7 @@ Uncertain points:
 - Chapter 2's build still does not print `FONT MISSING`.
 
 ## Saved for Chapter 8 (nuclear)
-Absorption of alpha, beta and gamma; safe handling; background count; half-life. Past paper questions: Paper 2 June 2019 Q18, Paper 3A June 2019 1.1.
+Done. Absorption of alpha, beta and gamma, safe handling and the background count are in 8.2, and half-life is in 8.4. Paper 2 June 2019 Q18 and Paper 3A June 2019 1.1 are in Chapter 8's tables.
 
 ## Whole book
 - [ ] Review exercise after Chapter 5
