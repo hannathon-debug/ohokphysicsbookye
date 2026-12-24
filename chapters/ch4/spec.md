@@ -204,6 +204,7 @@ Constants given: g = 9.81 N kg⁻¹ (gravitational field strength) and g = 9.81 
 | ATc | Methods to increase accuracy: set square, plumb line, fiducial marker | both practicals |
 | ATd | Stopwatch or light gates for timing | required practical 3; verifying the second law |
 | ATe | Calipers and micrometers for small distances, using digital or vernier scales | **reading both scales is taught here** (4.13) |
+| ATf | Correctly construct circuits from circuit diagrams using DC power supplies, cells and a range of circuit components | motor efficiency: supply, motor, ammeter and voltmeter (circuits are taught in Chapter 5) |
 | ATk | ICT: data logger with sensors, software to process data | required practical 3 |
 
 ## Required practicals

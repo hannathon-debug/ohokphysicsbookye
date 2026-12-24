@@ -98,6 +98,7 @@ rng('Q7b measured', [(math.hypot(x, y)+.5*l)*q/(mq+.5*j) for x, y, j in dr for l
 asin = lambda x: math.degrees(math.asin(x))
 mc('Q8', {'12.9°': asin(190/850), '17.1°': asin((310+190)/2/850), '21.4°': asin(310/850), '36.0°': asin(500/850)}, next(d/1000 for d in range(0, 90000) if 850*sin(d/1000)-190 >= 310-850*sin(d/1000)), 'B', 'A crate of weight 850')
 ck('Q9a component', 190*cos(64), '83.3', '(= 83.3 N)'); ck('Q9a', 2*190*cos(64), '167', '= 167 N')
+ck('Q9b, found by trying every angle', min((abs(math.hypot(1+cos(2*d/100), sin(2*d/100))-1), d/100) for d in range(1, 9000))[1], '60', '= 1 ÷ 2, so <i>θ</i> = 60°')
 ck('Q9c', (cos(58)/cos(64)-1)*100, '21', '× 100 = 21%'); ck('Q9c forces', 2*190*cos(58), '201.4', '201.4 N and 166.6 N'); ck('Q9c forces', 2*190*cos(64), '166.6', '201.4 N and 166.6 N'); T = 260/(2*cos(55)); ck('Q9d', T, '227', '<i>T</i> = 227 N'); ck('Q9d %', (T/190-1)*100, '19', 'about 19% greater'); ck('Q9d other route', 2*190*cos(55), '218', '2 × 190 cos 55° = 218 N'); yes('Q9d both routes say the tension is not constant', T > 190 and 2*190*cos(55) < 260)
 w = eval(re.search(r'^f41_wt=(.*)$', S, re.M).group(1)); mm = w['px']*MM
 def tri(m, a, b):
@@ -501,8 +502,8 @@ for n, c, b, sh in (('Q3 A', 24 - 2 * g, '4.4', "'4.4 m'"), ('Q3 B', H, '7.3', "
 gap = lambda t: .5 * g * (t * t - (t - .5) ** 2); dv = lambda t: g * t - g * (t - .5); yes('Q4 gap grows, speed difference constant', gap(1) < gap(2) < gap(3) and abs(dv(1) - dv(3)) < 1e-9, "f'<b>B</b> {M} Both speeds"); ck('Q4', dv(2), '4.9', 'si("4.9 m s^-1")')
 lo, hi = quad(4.905, -4, -30); ck('Q5b', hi, '2.91', '= 2.91 s'); ck('Q5c', lo, '-2.10', '−2.10 s'); ck('Q5d', abs(4 - g * hi), '24.6', 'si("24.6 m s^-1")'); ck('Q5d other route', math.sqrt(16 + 60 * g), '24.6', 'si("24.6 m s^-1")'); ck('Q5b rise time', 4 / g, '0.408', '0.408 s to rise'); ck('Q5b rise', 16 / 2 / g, '0.815', '0.815 m'); ck('Q5b fall', math.sqrt(2 * (30 + 8 / g) / g), '2.506', '2.506 s to fall 30.815 m'); ck('Q5e', 4 / g, '0.41', 'at 0.41 s')
 v = math.sqrt(2 * .36 * 9); th = math.sqrt(18 / .36); tr = 2 * math.sqrt(18 / 1.2); cyc = 2 * th + tr + 14; ck('Q6a', v, '2.55', 'si("2.55 m s^-1")'); ck('Q6b half', th, '7.07', '7.07 s for one half'); ck('Q6b', 2 * th, '14.1', '= 14.1 s'); ck('Q6c return', tr, '7.75', '= 7.75 s'); ck('Q6c cycle', cyc, '35.89', '= 35.89 s'); ck('Q6c count', 3600 / cyc, '100.3', '3600/35.89 = 100.3'); ck('Q6c count from rounded time', 3600 / 35.89, '100.3', '= 100.3'); ck('Q6c left', 3600 - 100 * cyc, '11', 'is 11 s'); yes('Q6c 101st delivery does not finish', 3600 - 100 * cyc < 14.1, '100 crates')
-ck('Q7a', 25 * .5, '12.5', '= 12.5 m'); ck('Q7c stop', .5 + 25 / 4.2, '6.45', '= 6.45 s'); f = 625 / 10; r = 12.5 + 625 / 8.4; ck('Q7d front', f, '62.5', '= 62.5 m'); ck('Q7d rear', r, '86.9', '= 86.9 m'); ck('Q7d', r - f, '24.4', '= 24.4 m')
-vf = lambda t: max(0, 25 - 5 * t); vr = lambda t: 25 if t < .5 else max(0, 25 - 4.2 * (t - .5)); yes('Q7d rear never slower than front', all(vr(k / 100) >= vf(k / 100) for k in range(800)), 'never slower')
+ck('Q7a rear', 25 * .5, '12.5', '25.0 × 0.50 = 12.5 m'); ck('Q7a front', 25 * .5 - 2.5 * .25, '11.875', '= 11.875 m'); ck('Q7a', simpson(lambda t: 5 * t, 0, .5), '0.625', '= 0.625 m'); ck('Q7b', 25 - 4.2 * (25 / 5 - .5), '6.1', 'si("6.1 m s^-1")'); ck('Q7c stop', .5 + 25 / 4.2, '6.45', '= 6.45 s'); f = 625 / 10; r = 12.5 + 625 / 8.4; ck('Q7d front', f, '62.5', '= 62.5 m'); ck('Q7d rear', r, '86.9', '= 86.9 m'); ck('Q7d', r - f, '24.4', '= 24.4 m')
+vf = lambda t: max(0, 25 - 5 * t); vr = lambda t: 25 if t < .5 else max(0, 25 - 4.2 * (t - .5)); ck('Q7d as the area between the lines', simpson(vr, 0, 8, 8000) - simpson(vf, 0, 8, 8000), '24.4', '= 24.4 m'); yes('Q7d rear never slower than front', all(vr(k / 100) >= vf(k / 100) for k in range(800)), 'never slower')
 a = (72 ** 2 - 12 ** 2) / 2400; ck('Q8a', a, '2.1', 'si("2.1 m s^-2")'); rng('Q8a reading edges', [(73 ** 2 - 11 ** 2) / 2300, (71 ** 2 - 13 ** 2) / 2500], 1.9, 2.3, 'accept 1.9 to 2.3'); ck('Q8b', 2400 / 84, '29', '= 29 s'); ck('Q8b other route', 60 / 2.1, '29', '= 29 s'); rng('Q8b edges', [2300 / 84, 2500 / 84], 27, 30, 'accept 27 to 30 s'); ck('Q8c a', .6 * 2.1, '1.26', 'si("1.26 m s^-2")'); ck('Q8c km', (72 ** 2 - 12 ** 2) / 2 / 1.26 / 1000, '2.00', '1.20/0.60 = 2.00 km'); ck('Q8c place', .7 + 1.2 / .6, '2.7', '= 2.7 km')
 vd = lambda x: 72 if x < .7 else math.sqrt(max(144, 5184 - 4200 * (x - .7))); yes('Q8 curve reaches 12 at 1.90 km', abs(vd(1.8999) - 12) < .1 and vd(1.85) > 13, '5184-4200*(x-.7)')
 t = math.sqrt(7.2 / g); ck('Q9a t', t, '0.857', '= 0.857 s'); ck('Q9a', t / 3, '0.286', '= 0.286 s'); ck('Q9b 2nd', .5 * g * (2 * t / 3) ** 2, '1.60', '= 1.60 m'); ck('Q9b 3rd', .5 * g * (t / 3) ** 2, '0.40', '= 0.40 m'); ck('Q9c', g * t / 3, '2.8', 'si("2.8 m s^-1")'); ck('Q9c v2', g * 2 * t / 3, '5.6', 'finds 5.6 and'); ck('Q9c v3', g * t / 3, '2.8', 'finds 5.6 and {si("2.8 m s^-1")}')
@@ -533,7 +534,7 @@ printed([
  ('12.0/9.81 = 1.223 s', 12 / 9.81, '1.223'), ('12.0<sup>2</sup>/(2 × 9.81) = 7.34 m', 144 / 19.62, '7.34'), ('the remaining 0.777 s', 2 - 1.223, '0.777'), ('½ × 9.81 × 0.777<sup>2</sup> = 2.96 m', .5 * 9.81 * .777 ** 2, '2.96'), ('Total = 10.3 m', 7.34 + 2.96, '10.3'), ('9.81 × 0.50 = {si("4.9', 9.81 * .5, '4.9'),
  ('/(2 × 4.905) {M} = 2.91 s', (4 + math.sqrt(16 + 4 * 4.905 * 30)) / 9.81, '2.91'), ('0.408 s to rise 0.815 m, then 2.506 s', .408 + 2.506, '2.914'), ('2.506 s to fall 30.815 m', math.sqrt(2 * 30.815 / 9.81), '2.506'), ('4.0 − 9.81 × 2.914', 9.81 * 2.914 - 4, '24.6'), ('4.0<sup>2</sup> + 2 × 9.81 × 30.0 {M} = {si("24.6', math.sqrt(16 + 19.62 * 30), '24.6'), ('2.9 s from part b gives 24.4', 9.81 * 2.9 - 4, '24.4'),
  ('√(2 × 0.360 × 9.0) = {si("2.55', math.sqrt(6.48), '2.55'), ('9.0 = ½ × 0.360 × <i>t</i><sup>2</sup>, so <i>t</i> = 7.07 s', math.sqrt(50), '7.07'), ('9.0 = ½ × 2.546 × <i>t</i>', 18 / 2.546, '7.07'), ('2 × 7.07 = 14.1 s', 14.14, '14.1'), ('2√(2 × 9.0/1.20) = 7.75 s', 2 * math.sqrt(15), '7.75'), ('14.14 + 7.75 + 14.0 = 35.89 s', 14.14 + 7.75 + 14, '35.89'), ('3600/35.89 = 100.3', 3600 / 35.89, '100.3'), ('after 100 crates is 11 s', 3600 - 3589, '11'),
- ('25.0 × 0.50 = 12.5 m', 12.5, '12.5'), ('0.50 + 25.0/4.20 = 6.45 s', .5 + 25 / 4.2, '6.45'), ('/(2 × 5.00) = 62.5 m', 62.5, '62.5'), ('/(2 × 4.20) = 86.9 m', 12.5 + 625 / 8.4, '86.9'), ('86.9 − 62.5 = 24.4 m', 86.9 - 62.5, '24.4'),
+ ('25.0 × 0.50 = 12.5 m', 25 * .5, '12.5'), ('25.0 × 0.50 − ½ × 5.00 × 0.50<sup>2</sup> = 11.875 m', 25 * .5 - .5 * 5 * .25, '11.875'), ('12.5 − 11.875 = 0.625 m', 12.5 - 11.875, '0.625'), ('½ × 0.50 × 2.5', .5 * .5 * 2.5, '0.625'), ('5.0 − 0.50 = 4.5 s', 5 - .5, '4.5'), ('25.0 − 4.20 × 4.5 = {si("6.1', 25 - 4.2 * 4.5, '6.1'), ('0.50 + 25.0/4.20 = 6.45 s', .5 + 25 / 4.2, '6.45'), ('/(2 × 5.00) = 62.5 m', 62.5, '62.5'), ('/(2 × 4.20) = 86.9 m', 12.5 + 625 / 8.4, '86.9'), ('86.9 − 62.5 = 24.4 m', 86.9 - 62.5, '24.4'),
  ('12<sup>2</sup> = 72<sup>2</sup> + 2<i>a</i> × 1200', (72 ** 2 - 144) / 2400, '2.1'), ('2 × 1200/(72 + 12)', 2400 / 84, '29'), ('or (72 − 12)/2.1 {M} = 29 s', 60 / 2.1, '29'), ('0.60 × 2.1 = {si("1.26', .6 * 2.1, '1.26'), ('/(2 × 1.26) = 2000 m', 5040 / 2.52, '2000'), ('0.70 + 2.00 = 2.7 km', 2.7, '2.7'), ('1.20/0.60 = 2.00 km', 2, '2.00'),
  ('√(2 × 3.60/9.81) {M} = 0.857 s', math.sqrt(7.2 / 9.81), '0.857'), ('0.857/3 = 0.286 s', .857 / 3, '0.286'), ('× 3.60 = 1.60 m', 4 / 9 * 3.6, '1.60'), ('× 3.60 = 0.40 m', 3.6 / 9, '0.40'), ('with 0.571 s and 0.286 s', .5 * 9.81 * .571 ** 2, '1.60'), ('with 0.571 s and 0.286 s', .5 * 9.81 * .286 ** 2, '0.40'), ('finds 5.6 and {si("2.8', 9.81 * .571, '5.6'), ('finds 5.6 and {si("2.8', 5.6 - 2.8, '2.8'), ('9.81 × 0.286 = {si("2.8', 9.81 * .286, '2.8'),
  ('0.002/0.419 × 100 = 0.48%', .2 / .419, '0.48'), ('2 × 0.477 = 0.95%', 2 * .477, '0.95'), ('accept 0.96%, from 2 × 0.48', 2 * .48, '0.96'), ('0.002/0.419 × 100', .2 / .419, '0.477'), ('(1.27 − 0.14)/(0.250 − 0.020) = {si("4.9', 1.13 / .23, '4.9'), ('<i>g</i> = 2 × gradient = {si("9.8', 2 * 4.9, '9.8'),
@@ -585,7 +586,8 @@ ck('ramp time', t, '0.989', '<i>t</i> = 0.989 s'); ck('ramp distance', x, '21.8'
 t, x, h, v, a = fly(31, 38)
 ck('ball uy', 31*sin(38), '19.1', '31.0 sin 38.0° = 19.1'); ck('ball uy 2dp', 31*sin(38), '19.09', '19.09<sup>2</sup>'); ck('ball ux', 31*cos(38), '24.4', '31.0 cos 38.0° = 24.4')
 ck('ball height', h, '18.6', '= 18.6 m'); ck('ball time', t, '3.89', '= 3.89 s'); ck('ball range', x, '95.1', '24.43 × 3.891 = 95.1 m')
-ck('half range', x/2, '47.5', 'is 47.5 m away'); ck('displacement at top', math.hypot(x/2, h), '51.0', '= 51.0 m, at 21°'); ck('angle at top', deg(math.atan2(h, x/2)), '21', 'at 21° above'); ck('time to top', t/2, '1.95', 'zero at 1.95 s')
+X, Y = 31*cos(38), 31*sin(38)-g/2
+ck('distance at 1.00 s', X, '24.4', '= 24.4 m away'); ck('height at 1.00 s', Y, '14.2', '= 14.2 m. Its displacement'); ck('displacement at 1.00 s', math.hypot(X, Y), '28.2', '= 28.2 m, at 30°'); ck('angle at 1.00 s', deg(math.atan2(Y, X)), '30', 'at 30° above'); ck('time to top', t/2, '1.95', 'zero at 1.95 s')
 t, x, _, v, a = fly(16, 40, 14)
 r = quad(4.905, -16*sin(40), -14)
 ck('balcony uy', 16*sin(40), '10.28', '16.0 sin 40.0° = 10.28'); ck('balcony ux', 16*cos(40), '12.26', '16.0 cos 40.0° = 12.26')
@@ -597,6 +599,8 @@ yes('2u sin 30 = u', math.isclose(2*sin(30), 1), '2<i>u</i> sin 30° = <i>u</i>'
 yes('double speed: time x2, range x4, height x4', all(math.isclose(p, q, rel_tol=1e-3) for p, q in zip([b/a for a, b in zip(fly(10, 35)[:3], fly(20, 35)[:3])], (2, 4, 4))), 'it is 4 times as large')
 yes('small upward angle increases the range from a height', all(fly(u, 5, h)[1] > fly(u, 0, h)[1] for u, h in ((3, 1), (15, 6), (20, 2))), 'the range increases')
 print('Exercise 4E')
+top = 14*sin(35)/g; dot = [-g*(14*sin(35)-g*i*top/50) for i in range(150)]
+yes('Q1 force and momentum at right angles only at the highest point', [i for i, d in enumerate(dot) if abs(d) < 1e-9] == [50], "'only at the highest point','only as it passes"); yes('Q1 answer', True, 'f\'<b>C</b> {M} The resultant force is the weight')
 mc('Q2', dict(A=deg(math.atan(15/25)), B=deg(math.asin(15/25)), C=deg(math.acos(15/25)), D=deg(math.atan(25/15))), deg(math.asin(15/25)), 'B', "['31°','37°','53°','59°']")
 for k, d, n in (('A', deg(math.atan(.6)), '31'), ('B', deg(math.asin(.6)), '37'), ('C', deg(math.acos(.6)), '53'), ('D', deg(math.atan(5/3)), '59')): ck('Q2 '+k, d, n, f"'{n}°'")
 x, y = 8*1.5, 14*1.5-.5*g*1.5**2
@@ -656,7 +660,7 @@ def pr(shown, expr=None, book=None):
     d = len(n.split('.')[1]) if '.' in n else 0
     yes(f'printed line gives {v:.6g}, book {n}', abs(v-float(n)) <= .5*10**-d*(1+1e-6), shown)
 print('Printed lines, from the printed figures')
-for s in ('22.0 × 0.989 = 21.8', '9.81 × 0.989 = 9.70', '√(22.0<sup>2</sup> + 9.70<sup>2</sup>) = 24.0', '31.0 sin 38.0° = 19.1', '31.0 cos 38.0° = 24.4', '24.43 × 3.891 = 95.1', '√(47.5<sup>2</sup> + 18.6<sup>2</sup>) = 51.0',
+for s in ('22.0 × 0.989 = 21.8', '9.81 × 0.989 = 9.70', '√(22.0<sup>2</sup> + 9.70<sup>2</sup>) = 24.0', '31.0 sin 38.0° = 19.1', '31.0 cos 38.0° = 24.4', '24.43 × 3.891 = 95.1', '24.43 × 1.00 = 24.4', '19.09 × 1.00 − ½ × 9.81 × 1.00<sup>2</sup> = 14.2', '√(24.4<sup>2</sup> + 14.2<sup>2</sup>) = 28.2',
           '16.0 sin 40.0° = 10.28', '16.0 cos 40.0° = 12.26', '12.26 × 3.037 = 37.2', '10.28 − 9.81 × 3.037 = −19.5', '√(12.26<sup>2</sup> + 19.5<sup>2</sup>) = 23.0', '½ × 3.5{x10(15)} × (2.5{x10(-9)})<sup>2</sup><br>= 0.011', '3.5{x10(15)} × 2.5{x10(-9)}<br>= 8.75{x10(6)}',
           '8.0 × 1.50 = 12.0', '14.0 × 1.50 − ½ × 9.81 × 1.50<sup>2</sup> = 9.96', '√(12.0<sup>2</sup> + 9.96<sup>2</sup>) = 15.6',
           '12.5 sin 62° = {si("11.0 m s^-1")}', '2 × 11.04/9.81 = 2.25', '12.5 cos 62° = {si("5.87 m s^-1")}', '5.87 × 2.25 = 13.2',
@@ -667,7 +671,7 @@ for s in ('22.0 × 0.989 = 21.8', '9.81 × 0.989 = 9.70', '√(22.0<sup>2</sup> 
           '√(2 × 0.900/9.81) = 0.428', '2.80 × 0.428 = 1.20', '2.80 sin 10.0° = {si("0.486 m s^-1")}', '2.80 cos 10.0° = {si("2.76 m s^-1")}', '2.76 × 0.481 = 1.33', 'cos 10.0° = 0.985',
           '0.554/(6 × 0.0500) {M} = {si("1.85 m s^-1")}', '0.35/9.8 = 0.036', '½ × 9.81 × 0.62 × 2.34 = 7.1', '½ × 9.81 × 2.96 = {si("14.52 m s^-1")}', '2.34 − 0.62 = 1.72', '√(14.52<sup>2</sup> + 9.88<sup>2</sup>) = {si("17.6 m s^-1")}'): pr(s)
 pr('4.80 = ½ × 9.81<i>t</i><sup>2</sup><br><i>t</i> = 0.989 s', '√(2*4.80/9.81)', '0.989'); pr('{fr("9.70","22.0")}<br><i>θ</i> = 23.8°', 'atan(9.70/22.0)', '23.8')
-pr('<i>h</i> = {fr("19.09<sup>2</sup>","2 × 9.81")} = 18.6'); pr('<i>t</i> = 2 × {fr("19.09","9.81")} = 3.89'); pr('√(47.5<sup>2</sup> + 18.6<sup>2</sup>) = 51.0 m, at 21°', 'atan(18.6/47.5)', '21')
+pr('<i>h</i> = {fr("19.09<sup>2</sup>","2 × 9.81")} = 18.6'); pr('<i>t</i> = 2 × {fr("19.09","9.81")} = 3.89'); pr('√(24.4<sup>2</sup> + 14.2<sup>2</sup>) = 28.2 m, at 30°', 'atan(14.2/24.4)', '30')
 pr('{fr("10.28 ± √(10.28<sup>2</sup> + 4 × 4.905 × 14.0)","2 × 4.905")}<br>= 3.04 s or −0.94 s', '(10.28+√(10.28**2+4*4.905*14.0))/(2*4.905)', '3.04'); pr('{fr("10.28 ± √(10.28<sup>2</sup> + 4 × 4.905 × 14.0)","2 × 4.905")}<br>= 3.04 s or −0.94 s', '(10.28-√(10.28**2+4*4.905*14.0))/(2*4.905)', '−0.94')
 pr('<i>t</i> = {fr("0.060","2.4"+x10(7))} = 2.5{x10(-9)} s', '0.060/(2.4*10**7)', '2.5{x10(-9)}'); pr('{fr("8.75"+x10(6),"2.4"+x10(7))}, so <i>θ</i> = 20°', 'atan(8.75*10**6/(2.4*10**7))', '20')
 pr('25 sin <i>θ</i> = 15 and <i>θ</i> = 37°', 'math.degrees(math.asin(15/25))', '37'); pr('6.0{x10(6)}/9.0{x10(13)} = 6.67{x10(-8)}'); pr('6.0{x10(6)}/9.0{x10(13)} = 6.67{x10(-8)} s. Horizontal distance = <i>ut</i> = 0.40', '6.0*10**6*6.67*10**-8', '0.40')
@@ -726,10 +730,14 @@ ck('spring force', k, '4.25', '= 4.25 N'); ck('spring weight', .25*g, '2.45', '4
 print('Exercise 4F')
 m, a = 5, 1.7; W = m*g; N = m*(g+a)
 yes('Q1 N = P, W = G, N > W', N > W, 'but <i>N</i> is greater than <i>W</i>.')
-mc('Q2', dict(A=62*1.5, B=62*(g-1.5), C=62*g, D=62*(g+1.5)), 62*g+62*-1.5, 'B', "['93 N','515 N','608 N','701 N']")
-for n, v in (('93', 93), ('515', 62*(g-1.5)), ('608', 62*g), ('701', 62*(g+1.5))): ck('Q2 option', v, n, f"'{n} N'")
-M, a, F = 400, 1.3, 250
-mc('Q3', dict(A=M*(g+a)-F, B=M*(g+a)+F, C=M*(g-a)-F, D=M*(g-a)+F), M*a+M*g-F, 'A', "mcq(['<i>M</i>(<i>g</i> + <i>a</i>) − <i>F</i>'")
+up, m = 27, 2.5; a = (up-m*g)/m
+mc('Q2', dict(A=-a, B=a, C=-g, D=up/m), up/m-g, 'B', "mcq([si('0.99 m s^-2')+' downwards',si('0.99 m s^-2')+' upwards',si('9.81 m s^-2')+' downwards',si('10.8 m s^-2')+' upwards'])")
+ck('Q2 a', a, '0.99', "si('0.99 m s^-2')+' upwards'"); ck('Q2 D', up/m, '10.8', "si('10.8 m s^-2')+' upwards'"); yes('Q2 letter', True, "f'<b>B</b> {M} Weight = 2.50")
+m, F, a = 420, 350, 2*9/6**2; W = m*g*sin(8)
+T = m*a+W+F; yes('Q3 this tension moves it 9.0 m in 6.0 s', math.isclose(.5*(T-W-F)/m*6**2, 9))
+mc('Q3', dict(A=m*a+W-F, B=m*a+W, C=W+F, D=m*a+W+F), T, 'D', "mcq(['433 N','783 N','923 N','1130 N'])")
+for n, v in (('433', m*a+W-F), ('783', m*a+W), ('923', W+F), ('1130', sf(T, 3))): ck('Q3 option', v, n, f"'{n} N'")
+ck('Q3 T', T, '1133', '= 1133 N'); yes('Q3 letter', True, "f'<b>D</b> {M} From <i>s</i>")
 mc('Q4 balloon', dict(A=0, B=20*g/320, C=20*g/300, D=g), (320*g-300*g)/300, 'C', "['<b>C</b>',si('9.81 m s^-2')+' down',si('0.65 m s^-2')+' up']")
 ck('Q4 C', 20*g/300, '0.65', "0.65 m s^-2')+' up'"); ck('Q4 B', 20*g/320, '0.61', "0.61 m s^-2')+' up'"); ck('Q4 force', 20*g, '196', '= 196 N')
 m, t, F = 3, 25, 40
@@ -778,10 +786,11 @@ def pr(shown, expr=None, book=None):
 print('Printed lines, from the printed figures')
 for s in ('920 − 120 − 80 = 720', '{fr("720","310 + 140")} = 1.60', '920 − 120 − 304 = 496', '310 × 1.60 = 496', '0.120 × 9.81 = 1.18', '{fr("1.177","0.500 + 0.120")} = 1.898',
           '140 cos 25° = 126.88', '24.0 × 9.81 sin 18° = 72.75', '{fr("126.88 − 72.75","24.0")} = 2.26', '223.9 − 59.2 = 165', '(0.250 × 9.81) + 1.80<br>= 4.25', '4.25 − 2.45 = 1.80', '{fr("1.80","0.250")} = 7.2',
-          '62.0 × (9.81 − 1.50) = 515', '20 × 9.81 = 196', '196/300 = {si("0.65 m s^-2")}', '75 cos 20° = 70.5', '70.5 − 18.0 × 9.81 × sin 12° = 33.8', '33.8/18.0 = {si("1.88 m s^-2")}', '172.7 + 25.7 = 198',
+          '2.50 × 9.81 = 24.53', '27.0 − 24.53 = 2.47', '2.47/2.50 = {si("0.99 m s^-2")}', '2 × 9.0/6.0<sup>2</sup> = {si("0.50 m s^-2")}', '210 + 573 + 350 = 1133', '20 × 9.81 = 196', '196/300 = {si("0.65 m s^-2")}', '75 cos 20° = 70.5', '70.5 − 18.0 × 9.81 × sin 12° = 33.8', '33.8/18.0 = {si("1.88 m s^-2")}', '172.7 + 25.7 = 198',
           '5.20{x10(5)} × 9.81 = 5.101{x10(6)}', '7.10{x10(6)} − 5.101{x10(6)} = 1.999{x10(6)}', '70.0 × (9.81 + 3.84) = 956', '90/350 = {si("0.26 m s^-2")}', '9.81/7.00 = {si("1.40 m s^-2")}', '3.00 × (9.81 − 1.40) {M} = 25.2',
           '2.90{x10(4)} × 1.508 = 4.37{x10(4)}', '4.37{x10(4)}/3.70{x10(4)} = {si("1.18 m s^-2")}', '14.0<sup>2</sup>/(2 × 1.18) = 83', '4.6{x10(-3)} × 9.81 = 0.045', '0.0250/0.0440 = {si("0.568 m s^-1")}', '0.0250/0.0212 = {si("1.18 m s^-1")}',
           '(1.60 − 0)/(1.40 − 0.12) {M} = {si("1.25 kg^-1")}', '2 × 480 − 90.0 × 9.81 = 960 − 882.9 = 77.1', '77.1/90.0 = {si("0.857 m s^-2")}', '480 − 288 − 176.6 = 15.4', '18.0 × 0.857 = 15.4'): pr(s)
+pr('420 × 0.50 + 420 × 9.81 sin 8.0° + 350 = 210 + 573 + 350 = 1133', '420*0.50+420*9.81*sin(8.0)+350', '1133'); ck('Q3 weight component', 420*9.81*sin(8), '573', '210 + 573 + 350')
 ck('lift line to 3 sf', sf(8338.5+400-1020, 3), '7720', '8338.5 + 400 − 1020 = 7720 N')
 pr("<i>T</i> − 80 = 140 × 1.60','1 mark: don\\'t leave out the resistive force on the sledge.'),\n ('<i>T</i> = 304 N", '140*1.60+80', '304')
 pr('0.500 × 1.898\',\'1 mark: the tension is the only horizontal force on the trolley.\'),\n (\'<i>T</i> = 0.949 N', '0.500*1.898', '0.949')
@@ -842,13 +851,9 @@ def path(u, deg, vt, dt=1e-4, stop=None):
     return out
 
 print('Teaching pages')
-up = path(20, 90, 20)
-top = max(r[2] for r in up)
-ck('throw: maximum height with air resistance', top, '14', 'is lower: 14 m, not 20 m')
-ck('throw: maximum height without', 20**2 / 2 / g, '20', 'is lower: 14 m, not 20 m')
-ttop = next(r[0] for r in up if r[4] <= 0)
-yes(f'throw: time up {ttop:.2f} s is less than time down {up[-1][0]-ttop:.2f} s', ttop < up[-1][0] - ttop)
-yes(f'throw: returns at {abs(up[-1][4]):.1f} m/s, less than 20', abs(up[-1][4]) < 20)
+for u, w in ((20, 20), (9, 6), (30, 12)):
+    f = path(u, 90, w); up = next(r[0] for r in f if r[4] <= 0); fast = [abs(r[4]) for r in f if r[4] > 0]
+    yes(f'thrown up at {u}, terminal speed {w}: up {up:.2f} s, down {f[-1][0]-up:.2f} s, returns at {-f[-1][4]:.1f} m/s, height {max(r[2] for r in f):.1f} m', up < f[-1][0] - up and -f[-1][4] < u and max(r[2] for r in f) < u * u / 2 / g and 'it rises for less time than it falls' in S)
 P = path(21, 45, 20); pk = max(P, key=lambda r: r[2])
 yes(f'projectile: highest point {pk[1]:.1f} m, lands at {P[-1][1]:.1f} m: nearer the landing point', pk[1] > P[-1][1] / 2)
 yes('projectile: steeper at landing than at launch', abs(P[-1][4] / P[-1][3]) > 1)
@@ -880,6 +885,7 @@ yes(f'Q5e within 1 m/s of 23.1 at t = {30+t:.2f} s', 32.5 <= 30 + t <= 33.5 and 
 vt = 14.; T1 = math.sqrt(2 * 30 / g); s = v = t = 0.0
 while s < 30: v += g * (1 - v * v / vt**2) * 1e-4; s += v * 1e-4; t += 1e-4
 yes(f'Q6 equal areas (30 m): steel {T1:.2f} s, plastic {t:.2f} s at {v:.1f} m/s, still accelerating at {g*(1-v*v/vt**2):.2f}', t > T1 and v < .98 * vt)
+ck('Q6b steel ball', T1, '2.47', 'ground 2.47 s after'); ck('Q6b area', g * 2.47**2 / 2, '29.9', '2.47<sup>2</sup> = 29.9 m (accept 30 m) {M}'); ck('Q6b area under the plastic line', s, '30', '(accept 30 m)')
 ck('Q7a drag/weight', (9 / 6)**2, '2.25', '2.25<i>mg</i>'); ck('Q7a a', g * (1 + (9 / 6)**2), '31.9', 'si("31.9 m s^-2")')
 f = path(9, 90, 6); tt = next(r[0] for r in f if r[4] <= 0)
 yes(f'Q7c up {tt:.2f} s, down {f[-1][0]-tt:.2f} s; Q7d returns at {-f[-1][4]:.2f} m/s', f[-1][0] - tt > tt and -f[-1][4] < 6)
@@ -907,7 +913,7 @@ print('Printed lines, recalculated from the printed figures')
 for s_ in ('12.0 × 9.81 = 118 N', '9.0 × 9.81 = 88 N', '{fr("117.7 − 88.3","9.0")} = 3.3 m', '36 × √0.75 = 31 m', '84 × 9.81 × sin 3.0° = 43 N', '43.1 + 43.1 = 86 N',
     '(9.0/6.0)<sup>2</sup> <i>mg</i> = 2.25', '3.25 × 9.81 = {si("31.9 m s^-2")}', '14 sin 45° = {si("9.90 m s^-1")}', '9.90<sup>2</sup> ÷ (2 × 9.81) = 5.0 m', '2 × 9.90 ÷ 9.81 = 2.02 s', '9.90 × 2.02 = 20 m',
     '√(4620/2.5) = {si("43 m s^-1")}', '5000 − 380 = 4620 N', '4620/3100 = {si("1.5 m s^-2")}', '4620/2200 = {si("2.1 m s^-2")}', '60.0/26.1 = 2.30', '60.0/9.7 = 6.19', '9.2 ÷ 36 = 0.256', '0.1 ÷ 7.0 × 100 = 1.4%',
-    '0.256 × 36.0 = {si("9.2 cm s^-1")}', '(9.2 − 8.57) ÷ 9.2 × 100 = 7%', '0.50 × 3.06 = {si("1.5 N s m^-1")}', '1.53 × 0.60 = 0.92 N', '2.45 − (3.06 × 0.60) = {si("0.61 m s^-2")}', '−2.45/0.80 = {si("−3.06 s^-1")}', '40/√3 = {si("23 m s^-1")}'): line(s_)
+    '½ × 9.81 × 2.47<sup>2</sup> = 29.9 m', '0.256 × 36.0 = {si("9.2 cm s^-1")}', '(9.2 − 8.57) ÷ 9.2 × 100 = 7%', '0.50 × 3.06 = {si("1.5 N s m^-1")}', '1.53 × 0.60 = 0.92 N', '2.45 − (3.06 × 0.60) = {si("0.61 m s^-2")}', '−2.45/0.80 = {si("−3.06 s^-1")}', '40/√3 = {si("23 m s^-1")}'): line(s_)
 line('140 × (9.81 − 4.25) = 780 N', 2); line('3100 × 9.81 × sin 4.0° = 2120 N', 3)
 ck('Q5a printed line', (50 - 13) / (8.7 - 0), '4.3', '(50 − 13) ÷ (8.7 − 0) {M} = {si("4.3 m s^-2")}'); ck('Q8a printed line', 1.79 / .20, '8.95', '0 to 0.20 s, 1.79 m'); ck('Q8a printed line', .80 / .20, '4.00', '1.40 s to 1.60 s, 0.80 m')
 ck('Q9c printed line', math.sqrt((5000 - 380 - 2120) / 2.5), '31.6', '5000 = 380 + 2.5<i>v</i><sup>2</sup> + 2120'); ck('Q9b printed line', 5000 - 380, '4620', '5000 = 380 + 2.5<i>v</i><sup>2</sup> {M}'); ck('Challenge angle, printed line', math.degrees(math.asin(2.45 / 9.81)), '14.5', '2.45/9.81 and <i>θ</i> = 14.5°')
@@ -987,9 +993,9 @@ ck('Q7b', 850 * 2 - 1100 * 2, '-500', 'si("−500 kg m s^-1")'); ck('Q7c, 3 sf',
 P = 260 * 2.4 - 340 * 1.5; vb = (P + 260 * 1.1) / 340
 ck('Q8a p', P + 260 * 1.1, '400', '400/340'); ck('Q8a', vb, '1.18', 'si("1.18 m s^-1")'); ck('Q8b', 260 * (-1.1 - 2.4), '-910', '= −910 {M}'); ck('Q8b on B', 340 * (vb + 1.5), '910', 'N s for B, which agrees')
 ck('Q8c', 260 * 3.5 / .35, '2600', '910/0.35 = 2600 N'); ck('Q8d before, 3 sf', sf(.5 * 260 * 2.4**2 + .5 * 340 * 1.5**2, 3), '1130', '= 1130 J'); ck('Q8d after', .5 * 260 * 1.1**2 + .5 * 340 * vb**2, '393', '= 394 J (accept 390 to 402&nbsp;J)'); ck('Q8d after with 1.2', .5 * 260 * 1.1**2 + .5 * 340 * 1.2**2, '402', 'gives 402 J'); ck('Q8e', P, '114', 'si("114 kg m s^-1")')
-a, b = math.sqrt(2 * g * 1.4), math.sqrt(2 * g * .9); dp = .6 * (a + b)
-ck('Q9a', .6 * g, '5.9', '= 5.9 N {M}'); ck('Q9b u', a, '5.24', 'si("5.24 m s^-1")'); ck('Q9b v', b, '4.20', 'si("4.20 m s^-1")'); ck('Q9b dv', a + b, '9.44', 'si("9.44 m s^-1")'); ck('Q9b', dp, '5.7', 'accept 5.7)'); inside('Q9b printed and unrounded', [5.66, dp], 5.65, 5.67, 'si("5.66 kg m s^-1")'); ck('Q9b wrong', .6 * (a - b), '0.62', 'gives 0.62')
-ck('Q9c', dp / .045, '126', '= 126 N (accept 127 N'); ck('Q9d', dp / .045 + .6 * g, '132', '= 132 N upwards'); ck('Q9c and d, 2 sf', sf(dp / .045, 2), '130', 'or 130 N) {M}')
+a, b = 5.2, g * .86 / 2; dp = .6 * (a + b)
+ck('Q9a', .6 * g, '5.9', '= 5.9 N {M}'); ck('Q9b rise', .86 / 2, '0.43', '0.86/2 = 0.43 s'); ck('Q9b v', b, '4.22', 'si("4.22 m s^-1")'); ck('Q9b dv', a + b, '9.42', 'si("9.42 m s^-1")'); ck('Q9b', dp, '5.65', 'si("5.65 kg m s^-1")'); inside('Q9b from speeds to 2 or 3 sf', [sf(.6 * (5.2 + 4.2), 2), sf(dp, 2)], 5.6, 5.7, 'accept 5.6 to 5.7)'); ck('Q9b wrong', .6 * (a - b), '0.59', 'gives 0.59')
+ck('Q9c', dp / .044, '128', '= 128 N (accept 127 to 130 N)'); inside('Q9c from rounded values', [round(5.6 / .044), round(5.64 / .044), round(5.7 / .044)], 127, 130, 'accept 127 to 130 N'); ck('Q9d', dp / .044 + .6 * g, '134', '= 134 N upwards'); inside('Q9d from rounded values', [dp / .044 + .6 * g, 5.7 / .044 + 5.9, 127 + 5.9, 130 + 5.9], 130, 136, 'accept 130 to 136 N')
 x, y = elastic(1, 1, 2, 0); yes(f'Q10b,c elastic result {x:.4f}u and {y:.4f}u', abs(x + 1 / 3) < 1e-9 and abs(y - 2 / 3) < 1e-9 and '<i>v</i> = 2<i>u</i>/3 {M}' in S)
 ck('Q10d', (1 - x * x) * 100, '89', '8/9 = 89%'); ck('Q10d speed', (1 - abs(x)) * 100, '67', 'Not 67%')
 yes('Q10e larger fraction for similar mass', 1 - elastic(1, 1, 1.2, 0)[0]**2 > 1 - elastic(1, 1, 50, 0)[0]**2)
@@ -1004,8 +1010,8 @@ lift = next(t / 1e4 for t in range(1, 3000) if fig['f48_thrust'](t / 1e4) > .18 
 ck('Q13a p', 70 * 13, '910', 'si("910 kg m s^-1")'); ck('Q13a (e4)', 910 / .085 / 1e4, '1.1', '910/0.085 = 1.1{x10(4)} N'); v = (2400 - 900) * 13 / 3300
 ck('Q13c v', v, '5.9', 'si("5.9 m s^-1")'); ck('Q13c light', 13 + v, '18.9', '(18.9)'); ck('Q13c light', 13 + v, '19', 'si("19 m s^-1")'); ck('Q13c heavy', 13 - v, '7.1', 'si("7.1 m s^-1")'); yes('Q13c ratio', abs((13 + v) / (13 - v) - 2400 / 900) < 1e-9)
 N = area(fig['f48_ham'], 0, 6); ck('Q14a', .5 * 3.6, '1.8', '0.50 × 3.6 = 1.8 N s'); ck('Q14b squares', N, '9', 'Area = 9 large squares'); ck('Q14b small', N * 25, '225', '225 small squares'); ck('Q14b square', 1.8 / N, '0.20', '1.8/9 = 0.20 N s'); ck('Q14b height', 1.8 / N / 1e-3, '200', '= 200 N')
-ck('Q14b low', 1.8 / 9.5 / 1e-3, '189', '189 to 212 N'); ck('Q14b high', 1.8 / 8.5 / 1e-3, '212', '189 to 212 N'); yes('Q14b small-square range', math.floor(8.5 * 25) == 212 and round(9.5 * 25 + 1e-9) == 238 and 'accept 212 to 238' in S)
-pk = max(fig['f48_ham'](t / 100) for t in range(601)); inside('Q14c peak, read to half a small square', [200 * pk, 200 * (pk - .1), 200 * (pk + .1)], 510, 560, 'accept 510 to 560 N'); ck('Q14c, 2 sf', sf(200 * 2.65, 2), '530', '530 N (accept')
+yes('Q14b small-square range', math.floor(8.5 * 25) == 212 and round(9.5 * 25 + 1e-9) == 238 and 'accept 212 to 238' in S)
+pk = max(fig['f48_ham'](t / 100) for t in range(601)); yes(f'Q14b peak {pk:.3f} squares lies between 2.6 and 2.7', 2.6 < pk < 2.7); inside('Q14b greatest force from the edges of the count and the peak', [1.8 / n / 1e-3 * h for n in (8.5, N, 9.5) for h in (2.6, pk, 2.7)], 490, 575, 'accept 490 to 575 N'); ck('Q14b triangle area in squares', .5 * 6 * pk, '8', 'the area of the triangle is smaller'); ck('Q14b triangle force', 2 * 1.8 / 6e-3, '600', 'as a triangle gives 600 N'); ck('Q14b, 2 sf', sf(200 * pk, 2), '530', '530 N (accept')
 T = {1: (.125, .315), 2: (.098, .247), 3: (.081, .205)}; q = {k: (.2 * .1 / a, .5 * .1 / b) for k, (a, b) in T.items()}
 for k, i, bk, sh in ((1, 0, '0.160', "'0.160','0.159'"), (1, 1, '0.159', "'0.160','0.159'"), (3, 0, '0.247', "'0.247','0.244'"), (3, 1, '0.244', "'0.247','0.244'"), (2, 0, '0.204', '= 0.204 {M}'), (2, 1, '0.202', '= 0.202 (accept 0.203) {M}')): ck(f'Q15b run {k}', q[k][i], bk, sh)
 ck('Q15b v', .1 / .098, '1.020', 'si("1.020 m s^-1")'); ck('Q15b v', .1 / .247, '0.4049', 'si("0.4049 m s^-1")'); ck('Q15c', .1 / .098, '1.0', '= 1.0% {M}'); ck('Q15c', .1 / .247, '0.40', '= 0.40% {M}')
@@ -1018,15 +1024,15 @@ for s_ in ('(0.25 × 1.80) − (0.40 × 0.60)<br>&nbsp; = +0.21 kg', '{fr("0.21 
     '{fr("1.50","0.60")} = 2.5', '{fr("2.5","2.5 + 1")} = 0.71', '0.714 × 4.2 = 3.0 J', '{fr("8.0 − 3.52","0.160")} = 28 m', '½ × 0.160 × 28<sup>2</sup> = 63 J', '2 kN × 0.5 ms = 1 N s', '0.045 × 12 × cos 35° = 0.442 kg', '−0.442 − 0.442 = −0.88 kg',
     '1000 × 0.0288<br>&nbsp; = 28.8 kg', '(18 − 6.0)/3.0 = 4.0 N', '½(6.0 + 18) × 3.0 = 36 {si("kg m")}', '36/4.0 = 9.0 m', '(0.75 × 0.64) − (0.30 × 0.40) = 0.36', '(6 × 2.0) − (4 × 1.5) = +6.0 N s', '6.0/3.0 = {si("+2.0 m s^-1")}', '2.0 + 2.0 = {si("4.0 m s^-1")}',
     '45/60 = {si("0.75 kg s^-1")}', '0.75 × 1.6 = 1.2 N', '(850 × 2.0) − (1100 × 2.0) {M} = {si("−500 kg m s^-1")}', '400/340 = {si("1.18 m s^-1")}', '260 × (−1.1 − 2.4) = −910', '340 × (1.18 + 1.5) = 911 N s', '910/0.35 = 2600 N', '½ × 260 × 1.1<sup>2</sup> + ½ × 340 × 1.18<sup>2</sup> = 394 J',
-    '0.60 × 9.81 = 5.9 N', '√(2 × 9.81 × 1.40) = {si("5.24 m s^-1")}', '√(2 × 9.81 × 0.90) = {si("4.20 m s^-1")}', '4.20 − (−5.24) = {si("9.44 m s^-1")}', '0.60 × 9.44 = {si("5.66 kg m s^-1")}', '5.66/0.045 = 126 N', '126 + 5.9 = 132 N', '0.20 × 7.5 = 1.5 {M}', '1.5 cos 53° = 0.90', '0.80 + 1.2 = {si("2.0 kg m s^-1")}', '2.0/0.016 = 125 N',
+    '0.60 × 9.81 = 5.9 N', '0.86/2 = 0.43 s', '9.81 × 0.43 = {si("4.22 m s^-1")}', '4.22 − (−5.2) = {si("9.42 m s^-1")}', '0.60 × 9.42 = {si("5.65 kg m s^-1")}', '5.65/0.044 = 128 N', '128 + 5.9 = 134 N', '2.65 × 200 = 530 N', '0.20 × 7.5 = 1.5 {M}', '1.5 cos 53° = 0.90', '0.80 + 1.2 = {si("2.0 kg m s^-1")}', '2.0/0.016 = 125 N',
     '√(0.80<sup>2</sup> + 0.90<sup>2</sup>) = {si("1.2 kg m s^-1")}', '1.2/0.20 = {si("6.0 m s^-1")}', '½ × 0.20 × 7.5<sup>2</sup> = 5.6 J', '½ × 0.20 × 6.0<sup>2</sup> = 3.6 J', '5.6 − 3.6 = 2.0 J', '½ × 0.20 × (6.0<sup>2</sup> − 4.0<sup>2</sup>) = 2.0 J', '2 N × 0.2 s = 0.40 N s', '31 × 0.40 = 12.4 N s', '0.180 × 9.81 × 1.8 = 3.18 N s', '12.4 − 3.18 = 9.2 N s', '9.22/0.180 = {si("51 m s^-1")}',
     '70 × 13 = {si("910 kg m s^-1")}', '910/0.085 = 1.1{x10(4)} N', '13 + 5.9 = {si("19 m s^-1")}', '13 − 5.9 = {si("7.1 m s^-1")}', '0.50 × 3.6 = 1.8 N s', '1.8/9 = 0.20 N s', '0.20/(1{x10(-3)}) = 200 N', '0.200 × 1.020 = 0.204', '(0.200 + 0.300) × 0.4049 = 0.202', '0.001/0.098 × 100 = 1.0%', '0.001/0.247 × 100 = 0.40%', '1.0 + 0.4 = 1.4%',
     '√109 = {si("10.4 m s^-1")}', '1.2 × 0.12 × 10.44 = {si("1.50 kg s^-1")}', '½ × 1.50 × 10.44<sup>2</sup> = 82 J', '√(2.5/1.6) = 1.25', '1.25<sup>3</sup> = 1.95'): line(s_)
 line('28.8 × 24 = 690 N', 2); line('(850 × 2.0)/1.6 = 1060 N', 3); line('½ × 260 × 2.4<sup>2</sup> + ½ × 340 × 1.5<sup>2</sup> = 1130 J', 3); line('½ × 0.180 × 51<sup>2</sup> = 230 J', 2)
 ck('Challenge, printed line', 1.6 * 9.81 / (1.2 * .12), '109', '√(1.6 × 9.81 ÷ (1.2 × 0.12)) = √109'); ck('docking, printed line', 7500 * .42 + 19000 * .15, '6000', "'(7500 × 0.42) + (19&nbsp;000 × 0.15)<br>&nbsp; = (7500 + 19&nbsp;000)<i>v</i>'"); ck('docking, printed line', 6000 / 26500, '0.23', "'6000 = 26&nbsp;500<i>v</i>, so <i>v</i> = 0.23 m"); ck('hose, printed line', 1.2e-3 * 24, '0.0288', "'Volume each second = 1.2'+x10(-3)+' × 24 = 0.0288 m")
 ck('spring, printed line', math.sqrt(3.0 / (.5 * .6)), '3.2', '= 3.0 J<br><i>v</i> = 3.2 m'); ck('spring check, printed line', .6 * 3.16, '1.9', '0.60 × 3.16 = 1.50 × 1.26 ='); ck('spring check, printed line', 1.5 * 1.26, '1.9', '0.60 × 3.16 = 1.50 × 1.26 ='); ck('bat, printed line', .160 * 22, '3.52', '8.0 = 0.160<i>v</i> − 0.160 × (−22)')
-ck('Q8a printed line', 260 * 2.4 - 340 * 1.5 + 260 * 1.1, '400', '(260 × 2.4) − (340 × 1.5) = −(260 × 1.1) + 340<i>v</i>'); ck('Q13c printed line', (2400 * 13 - 900 * 13) / (2400 + 900), '5.9', '(2400 × 13) − (900 × 13) = (2400 + 900)<i>v</i>'); ck('Q14c printed line, 2 sf', sf(2.65 * 200, 2), '530', 'at 2.65 large squares: 530 N')
-ck('Q9b wrong subtraction', .6 * (5.24 - 4.20), '0.62', 'gives 0.62'); ck('Q9c from 5.7', 5.7 / .045, '127', 'accept 127 N'); ck('Q9d from 127', 127 + 5.9, '133', 'accept 133&nbsp;N')
+ck('Q8a printed line', 260 * 2.4 - 340 * 1.5 + 260 * 1.1, '400', '(260 × 2.4) − (340 × 1.5) = −(260 × 1.1) + 340<i>v</i>'); ck('Q13c printed line', (2400 * 13 - 900 * 13) / (2400 + 900), '5.9', '(2400 × 13) − (900 × 13) = (2400 + 900)<i>v</i>')
+ck('Q9b wrong subtraction', .6 * (5.2 - 4.22), '0.59', 'gives 0.59')
 ck('Q8d with 1.176', .5 * 260 * 1.1**2 + .5 * 340 * (400 / 340)**2, '393', 'accept 390 to 402&nbsp;J'); yes('Q8d inelastic across the accepted range', 402 < 1130)
 yes('Q12 thrust impulse without the weight gives a different speed', f'{12.4 / .18:.0f}' == '69')
 yes('Q15b 0.500 × 0.405 = 0.2025 rounds up to 0.203', abs(.5 * .405 - .2025) < 1e-12 and '(accept 0.203)' in S)
@@ -1133,9 +1139,10 @@ ck('Q8b force', F0, '240', '<i>F</i> = 240 N'); ck('Q8b power', F0 * .25, '60', 
 b = curve('f49_bike'); a = (b(5.001) - b(4.999)) / .002; v = b(5)
 ck('Q9a', a, '3.0', '<i>a</i> = 3.0'); ck('Q9a example triangle', (33 - 9) / (8.5 - .5), '3.0', '(33.0 − 9.0)/(8.5 − 0.5)')
 rng('Q9a triangle corners lie on the tangent', [v + a * (8.5 - 5), 24 + v + a * (.5 - 5)], 32.999, 33.001, '(33.0 − 9.0)')
-ck('Q9b force', 260 * a, '780', '= 780 N'); ck('Q9b speed', v, '22.5', '= 22.5 {si'); ck('Q9b power e4', 260 * a * v / 1e4, '1.76', '780 × 22.5 = 1.76'); ck('Q9b %', 260 * a * v / 260, '68', '= 68% {M}')
-rng('Q9b range', [260 * x * y / 26e3 * 100 for x in (2.8, 3.2) for y in (22.25, 22.75)], 61, 74, 'Accept 61% to 74%')
-ck('Q9c force', 260 * a + 170, '950', '= 950 N'); ck('Q9c eff', (260 * a + 170) * v / 26e3, '0.82', '= 0.82, or 82%')
+ck('Q9b force', 260 * a, '780', '= 780 N'); ck('Q9b speed', v, '22.5', '= 22.5 {si'); ck('Q9b power e4', 260 * a * v / 1e4, '1.76', '780 × 22.5 = 1.76')
+yes('Q9b force x speed is the gradient of the kinetic energy curve', abs(130 * (b(5.001)**2 - b(4.999)**2) / .002 - 260 * a * v) < 1, 'rate of increase of kinetic energy = resultant force × speed')
+rng('Q9b range e4', [260 * x * y / 1e4 for x in (2.8, 3.2) for y in (22.25, 22.75)], 1.6, 1.9, 'Accept 1.6{x10(4)} W to 1.9{x10(4)} W')
+ck('Q9c force', 260 * a + 170, '950', '= 950 N'); ck('Q9c output e4', (260 * a + 170) * v / 1e4, '2.14', '= 2.14{x10(4)} W {M}'); yes('Q9d the average rate is not the answer to part b', abs(130 * v**2 / 5 - 260 * a * v) > 2000, '<b>average</b> rate of increase'); ck('Q9c eff', (260 * a + 170) * v / 26e3, '0.82', '= 0.82, or 82%')
 rng('Q9c range', [(260 * x + 170) * y / 26e3 for x in (2.8, 3.2) for y in (22.25, 22.75)], .76, .89, 'Accept 0.76 to 0.89')
 a = (30e3 - 4e3) / 2.6e4; v = a * 8; P = 30e3 * v
 ck('Q10a a', a, '1.00', '= 1.00 {si'); ck('Q10a v', v, '8.00', '= 8.00 {si'); ck('Q10b e5', P / 1e5, '2.4', '= 2.4{x10(5)} W'); ck('Q10c kW', P / 1e3, '240', '(8.0 s, 240 kW)')
@@ -1176,7 +1183,7 @@ pl('0.18 × 0.62 = 0.112 and 0.40 × 0.40 = 0.16 {M}. The student is wrong: the 
 pl('0.050 m × 50 N = 2.5 J, and there are about 12.8 large squares under the curve (or 1 small square = 0.025 J, about 1280 squares) {M}; work done = 32 J', '0.050*50 = 2.5; 12.8*2.5 = 32; 1280*0.025 = 32')
 pl('240 × 0.25 = 60 W', '240*0.25 = 60'); pl('<i>T</i> cos 30° = 240, so <i>T</i> = 277 N', '240/cos(30) = 277')
 pl('(33.0 − 9.0)/(8.5 − 0.5) {M}; <i>a</i> = 3.0', '(33.0-9.0)/(8.5-0.5) = 3.0'); pl('260 × 3.0 = 780 N', '260*3.0 = 780'); pl('780 × 22.5 = 1.76{x10(4)} W', '780*22.5 = 1.76e4')
-pl('1.76{x10(4)}/2.60{x10(4)} × 100 = 68%', '1.76e4/2.60e4*100 = 68'); pl('780 + 170 = 950 N', '780+170 = 950'); pl('950 × 22.5/(2.60{x10(4)}) = 0.82, or 82%', '950*22.5/2.60e4 = 0.82')
+pl('1.76{x10(4)} + (170 × 22.5) = 2.14{x10(4)} W', '1.76e4+170*22.5 = 2.14e4'); pl('2.14{x10(4)}/(2.60{x10(4)}) = 0.82, or 82%', '2.14e4/2.60e4 = 0.82'); pl('780 + 170 = 950 N, and then 950 × 22.5 = 2.14{x10(4)} W', '780+170 = 950; 950*22.5 = 2.14e4')
 pl('(30.0 − 4.0){x10(3)}/(2.60{x10(4)}) = 1.00', '(30.0-4.0)*1000/2.60e4 = 1.00'); pl('1.00 × 8.0 = 8.00', '1.00*8.0 = 8.00')
 pl('30.0{x10(3)} × 8.0 = 2.4{x10(5)} W', '30.0e3*8.0 = 2.4e5'); pl('½ × 8.0 × 2.4{x10(5)} + 6.0 × 2.4{x10(5)} {M} = 2.4{x10(6)} J', '0.5*8.0*2.4e5+6.0*2.4e5 = 2.4e6'); pl('2.4{x10(5)}/(4.0{x10(3)}) = 60', '2.4e5/4.0e3 = 60')
 pl('240/11.0 = 21.8 N', '240/11.0 = 21.8'); pl('21.82 × (4.0/11.0)<sup>2</sup> = 2.89 N', '21.82*(4.0/11.0)**2 = 2.89'); pl('78 × 9.81 × sin 5.0° = 66.7 N', '78*9.81*sin(5.0) = 66.7')
@@ -1392,12 +1399,12 @@ def curve(name):
     line = next(l for l in S.splitlines() if l.startswith(name + '='))
     return eval(line.split('=', 1)[1], {'math': math})
 g = 9.81; pi = math.pi
-ball = 4 / 3 * pi * .02**3
+sphere = 4 / 3 * pi * .03**3
 print('Worked examples')
-ck('ball volume e-5', ball / 1e-5, '3.35', '= 3.35{x10(-5)} m<sup>3</sup>')
-ck('ball mass', 1.48 / g, '0.151', '= 0.151 kg<br>')
-ck('ball density to 2 sf', sf(1.48 / g / ball, 2), '4500', '= 4500 kg m<sup>−3</sup>')
-assert min((2700, 4510, 7850), key=lambda r: abs(r - 1.48 / g / ball)) == 4510
+ck('sphere volume e-4', sphere / 1e-4, '1.13', '= 1.13{x10(-4)} m<sup>3</sup>')
+ck('sphere mass', 4.20 / g, '0.428', '= 0.428 kg<br>')
+ck('sphere density to 3 sf', sf(4.20 / g / sphere, 3), '3790', '= 3790 kg m<sup>−3</sup>'); chain('sphere density', .428 / 1.13e-4, '3790', '{fr("0.428","1.13"+x10(-4))} = 3790', 3)
+bad += not (3790 < 7850 / 2 and 'less than half of 7850' in S)
 ck('brick volume e-3', .2 * .1 * .07 / 1e-3, '1.4', '= 1.4{x10(-3)} m<sup>3</sup>')
 ck('brick density to 1 sf', sf(3 / (.2 * .1 * .07), 1), '2000', '≈ 2000 kg m')
 e1, e2 = 12 / 40, 12 / 60
@@ -1584,8 +1591,14 @@ print('   areas under the three teaching curves', {k: round(v) for k, v in ar.it
 bot, own = 500 * g / 8e-5, 7800 * g * 250
 ck('cable bottom e7', bot / 1e7, '6.1', '= 6.1{x10(7)} Pa'); ck('cable own e7', own / 1e7, '1.9', '= 1.9{x10(7)} Pa'); ck('cable top e7', (bot + own) / 1e7, '8.0', '= 8.0{x10(7)} Pa')
 ck('cable 3 sf bottom', bot / 1e7, '6.13', '6.13{x10(7)}'); ck('cable 3 sf own', own / 1e7, '1.91', '1.91{x10(7)}')
-f = 640 * g / 2
-ck('rod force to 3 sf', sf(f, 3), '3140', '= 3140 N'); ck('rod area e-5', f / 100e6 / 1e-5, '3.14', '= 3.14{x10(-5)} m'); ck('rod d e-3', math.sqrt(4 * f / 100e6 / math.pi) * 1e3, '6.3', '= 6.3{x10(-3)} m')
+most = max(map(T, xs)) / 3; Ar = circ(5e-3); one_rod = most * 1e6 * Ar; Ws = 700 * g; stress_in = lambda n: Ws / n / Ar / 1e6
+ck('rods greatest stress', most, '100', '{fr("300","3")} = 100 MPa'); ck('rod area e-5', Ar / 1e-5, '1.96', '= 1.96{x10(-5)} m<sup>2</sup><br>Greatest force'); ck('rod greatest force to 3 sf', sf(one_rod, 3), '1960', '= 1960 N'); chain('rod greatest force', 100e6 * 1.96e-5, '1960', '100{x10(6)} × 1.96{x10(-5)} = 1960 N')
+ck('sculpture weight to 3 sf', sf(Ws, 3), '6870', '700 × 9.81 = 6870 N'); ck('rods ratio', Ws / one_rod, '3.5', '{fr("6870","1960")} = 3.5'); chain('rods ratio', 6870 / 1960, '3.5', '{fr("6870","1960")} = 3.5')
+ck('rods needed', math.ceil(Ws / one_rod), '4', "'4 rods are needed.'"); ck('stress with 3 rods', stress_in(3), '117', 'With only 3 rods the stress would be 117 MPa'); chain('stress with 3 rods', 6870 / 3 / 1.96e-5 / 1e6, '117', 'With only 3 rods the stress would be 117 MPa')
+ok = stress_in(3) > 1.1 * most and stress_in(4) < .9 * most; bad += not ok
+print(f'{"ok  " if ok else "DIFF"} rods: {stress_in(3):.1f} MPa with 3 and {stress_in(4):.1f} MPa with 4, each more than 10% from the limit of {most:.0f} MPa')
+need = {math.ceil(Ws / (b / 3 * 1e6 * Ar)) for b in range(290, 311)}; bad += need != {4}
+print(f'{"ok  " if need == {4} else "DIFF"} rods needed for a breaking stress read as 290 to 310 MPa: {need}')
 Ek = .5 * 1200 * 15**2
 ck('car energy e5', Ek / 1e5, '1.35', '= 1.35{x10(5)} J'); ck('car force e5', round(Ek / .6 / 1e5 + 1e-9, 1), '2.3', '= 2.3{x10(5)} N')
 print('Exercise 4L')
@@ -1608,11 +1621,14 @@ rng('Q5b half a small square', [round(215e6 * A5), round(225e6 * A5)], 108, 113,
 p5 = 8 - Q(8) / k
 ck('Q5c strain', p5, '4.9', 'about 4.9{x10(-3)}'); ck('Q5c extension', p5 * 2.4, '12', 'or 12 mm'); chain('Q5c extension', 4.9 * 2.40, '12', '4.9{x10(-3)} × 2.40 {M} = 0.012 m or 12 mm')
 rng('Q5c strain tolerance', [p5 - .2, p5 + .2], 4.6, 5.2, 'accept 4.6 to 5.2'); rng('Q5c extension tolerance', [4.6 * 2.4, 5.2 * 2.4], 11.0, 12.5, 'accept 11.0 mm to 12.5 mm')
-ck('Q5e thin to 2 sf', sf(40 / circ(.56e-3) / 1e6, 2), '160', '= 160 MPa {M}'); ck('Q5e thick to 2 sf', sf(40 / A5 / 1e6, 2), '80', 'only 80 MPa'); assert 40 / circ(.56e-3) / 1e6 > Q(2) > 40 / A5 / 1e6
-half_up = lambda v, dp: math.floor(v * 10**dp + .5 + 1e-9) / 10**dp
-ck('Q5e diameter % thin', .01 / .56 * 100, '1.8', '±0.01 mm is 1.8% of 0.56 mm'); ck('Q5e diameter % thick', .01 / .80 * 100, '1.25', 'only 1.25% of 0.80 mm')
-ck('Q5e area % thin', 2 * .01 / .56 * 100, '3.6', '3.6% against 2.5%'); ck('Q5e area % thick', 2 * .01 / .80 * 100, '2.5', '3.6% against 2.5%')
-chain('Q5e area % thin', 2 * 1.8, '3.6', '1.8% of 0.56 mm but only 1.25% of 0.80 mm'); chain('Q5e area % thick', 2 * 1.25, '2.5', '3.6% against 2.5%')
+Ae = circ(1.2e-3); w = 5 * g; count = lambda P: math.floor(P * 1e6 * Ae / w); n5 = count(Q(2)); se = n5 * w / Ae / 1e6
+ck('Q5e area e-6', Ae / 1e-6, '1.13', '= 1.13{x10(-6)} {si("m^2")}, so the force'); ck('Q5e force at P', Q(2) * 1e6 * Ae, '158', '= 158 N {M}'); chain('Q5e force at P', 140e6 * 1.13e-6, '158', '140{x10(6)} × 1.13{x10(-6)} = 158 N')
+ck('Q5e weight', w, '49.05', '5.0 × 9.81 = 49.05 N'); chain('Q5e ratio', 158 / 49.05, '3.2', '158 ÷ 49.05 = 3.2'); ck('Q5e masses', n5, '3', 'so 3 masses {M}')
+rng('Q5e masses for every P from 135 to 170 MPa', sorted({count(P) for P in range(135, 171)}), 3, 3, 'Any stress accepted in part a gives 3 masses')
+ck('Q5e stress to 2 sf', sf(se, 2), '130', '= 130 MPa {M}; from the graph'); chain('Q5e stress', 3 * 49.05 / 1.13e-6 / 1e6, '130', '(3 × 49.05) ÷ 1.13{x10(-6)} = 130 MPa')
+ck('Q5e strain e-3', se / k, '1.86', 'strain = 1.86{x10(-3)}'); assert abs(Q(se / k) - se) < 1e-9
+ck('Q5e extension mm', se / k * 3.5, '6.5', 'or 6.5 mm'); chain('Q5e extension', 1.86 * 3.50, '6.5', '1.86{x10(-3)} × 3.50 = 6.5{x10(-3)} m')
+rng('Q5e extension from the accepted strains', [round(1.80 * 3.5, 1), round(1.90 * 3.5 + 1e-9, 1)], 6.3, 6.7, 'accept 6.3 mm to 6.7 mm'); ck('Q5e extension at P', 2 * 3.5, '7.0', '(7.0 mm is the extension')
 I, St = curve('f412_I'), curve('f412_S')
 ck('Q6 cast iron breaking stress to 2 sf', sf(I(1.8), 2), '170', 'about 170 MPa'); ck('Q6 steel at edge', St(9), '400', 'at least 400 MPa')
 A7 = circ(.038); lo, hi = 2400 * g / A7, 7800 * g * 950
@@ -1622,9 +1638,24 @@ ck('Q7c bottom', lo / 1e6, '21', 'about 21 MPa'); rng('Q7c top', [(lo + hi) / 1e
 ck('Q7d load', lo / 4e6, '5.2', 'becomes 5.2 MPa'); ck('Q7d own', hi / 1e6, '72.7', 'at 72.7 MPa'); ck('Q7d new', (lo / 4 + hi) / 1e6, '78', 'new stress is 78 MPa'); chain('Q7d new', 5.2 + 72.7, '78', 'new stress is 78 MPa'); ck('Q7d quarter', (lo + hi) / 4e6, '23', 'about 23 MPa'); assert 78 > 2 * 94 / 4
 ck('Q7e to 3 sf', sf(160e6 / 7800 / g, 3), '2090', '= 2090 m')
 F8 = 1500 * (g + 2); d = lambda F, s: math.sqrt(4 * F / (s * 1e6) / math.pi) * 1e3
-ck('Q8a', F8 / 1e3, '17.7', '= 17.7 kN'); ck('Q8b area e-5', F8 / 200e6 / 1e-5, '8.9', '= 8.9{x10(-5)}'); ck('Q8b d', d(F8, 200) / 1e3, '0.0106', '= 0.0106 m'); chain('Q8b area e-5', half_up(17.7e3 / 200e6 / 1e-5, 1), '8.9', '17.7{x10(3)} ÷ 200{x10(6)} = 8.9{x10(-5)}'); chain('Q8b d', math.sqrt(4 * 8.9e-5 / math.pi), '0.0106', '= 0.0106 m')
-ck('Q8b 300', d(F8, 300), '8.7', '300 MPa gives 8.7 mm'); ck('Q8b 150', d(F8, 150), '12.3', '150 MPa gives 12.3 mm'); ck('Q8b 600', d(F8, 600), '6.1', 'gives 6.1 mm')
-H = curve('f412_H'); ck('Q8 P', H(3), '600', 'below 600 MPa'); ck('Q8 breaking', H(10), '800', '(800 MPa)'); ck('Q8d', d(3000 * (g + 2), 200) / d(F8, 200), '1.4', '√2 = 1.4')
+ck('Q8a', F8 / 1e3, '17.7', '= 17.7 kN')
+H = curve('f412_H'); A8 = circ(5.5e-3); s8 = F8 / A8 / 1e6
+ck('Q8b area e-5', A8 / 1e-5, '2.376', '= 2.376{x10(-5)} {si("m^2")} {M}; greatest'); chain('Q8b stress', 17.7e3 / 2.376e-5 / 1e6, '745', '17.7{x10(3)} ÷ 2.376{x10(-5)} = 745 MPa')
+all8 = [T8 / a8 / 1e6 for T8 in (17.7e3, F8, 18e3) for a8 in (2.376e-5, 2.38e-5, A8)]
+rng('Q8b stress from 17.7 kN, unrounded and 18 kN', all8, 735, 760, 'accept 735 to 760 MPa')
+grid = re.search(r"def f412_heli.*?gph\(\(0,(\d+),6\),\(0,(\d+),5\),'strain / 10⁻³','stress / MPa',8,5,", S, re.S)
+sq_strain, sq_stress = int(grid[1]) / 5, int(grid[2]) / 5
+def strain_at(stress):
+    lo_, hi_ = 0., 10.
+    for _ in range(60):
+        mid = (lo_ + hi_) / 2
+        lo_, hi_ = (mid, hi_) if H(mid) < stress else (lo_, mid)
+    return lo_
+right = min((strain_at(v) - v / H(1)) / sq_strain for v in all8 + [735, 760]); below = min((800 - v) / sq_stress for v in all8 + [735, 760])
+ok = right > 1 and below >= 1; bad += not ok
+print(f'{"ok  " if ok else "DIFF"} Q8b at worst: curve {right:.2f} small squares ({sq_strain:g}e-3) right of the extended line, stress {below:.2f} small squares ({sq_stress:g} MPa) below 800 MPa; at {s8:.0f} MPa the curve is {(strain_at(s8) - s8 / H(1)) / sq_strain:.2f} squares right')
+bad += not (1 < 800 / max(all8) and 800 / s8 < 1.1 and 800 / 745 < 1.1 and 'is less than 1.1 times the greatest stress' in S); print('   Q8b margin', round(800 / s8, 3))
+ck('Q8 P', H(3), '600', 'limit of proportionality (about 600 MPa)'); ck('Q8 breaking', H(10), '800', 'breaking stress of 800 MPa'); ck('Q8d', d(3000 * (g + 2), s8) / d(F8, s8), '1.4', '√2 = 1.4')
 E9 = .5 * 5 * 5.5**2
 ck('Q9a energy', E9, '75.6', '= 75.6 J'); ck('Q9a force', E9 / .02 / 1e3, '3.8', '= 3.8 kN'); ck('Q9d half force to 3 sf', sf(E9 / .02 / 2, 3), '1890', '÷ 1890'); ck('Q9d distance', E9 / 1890 * 1e3, '40', '= 40 mm'); chain('Q9a force', 75.6 / .020 / 1e3, '3.8', '75.6 ÷ 0.020 = 3.8 kN'); chain('Q9d distance', 75.6 / 1890 * 1e3, '40', '75.6 ÷ 1890 = 40 mm')
 R = {}
@@ -1722,6 +1753,9 @@ ck('strain (e-3)', st * 1e3, '1.667', '= 1.667{x10(-3)}'); yes('strain on the st
 ck('ratio', 1.5 / 2**2 / .6, '0.625', '= 0.625, so extension = 0.63'); 
 r = 1.0 * 1.5**2 / (2.0 * 1.0**2); Fs = 360 / (1 + 2 * r); ck('brass:steel', r, '1.125', '= 1.125'); ck('steel tension', Fs, '111', '</sub> = 111 N'); ck('brass tension', Fs * r, '125', '1.125 × 111 = 125 N')
 A = area(.5e-3); a, b = 45 * 1.2 / (A * 2e11), 45 * .8 / (A * 1.2e11); ck('area (e-7)', A * 1e7, '1.96', '= 1.96{x10(-7)} m'); ck('steel ext', a * 1e3, '1.38', '= 1.38{x10(-3)} m'); ck('copper ext', b * 1e3, '1.53', '= 1.53{x10(-3)} m'); ck('total', (a + b) * 1e3, '2.9', 'total = 2.9 mm')
+dl = lambda D: 8 * 5. * D**3 * 40 / (8e10 * (1e-3)**4); D1, D2, D3 = .01, .015, .02; gr = (dl(D3) - dl(D1)) / (D3**3 - D1**3)
+yes('spring plan: straight against D cubed, curved against D', abs((dl(D2) - dl(D1)) / (D2**3 - D1**3) / gr - 1) < 1e-9 and abs((dl(D2) - dl(D1)) / (dl(D3) - dl(D2)) - 1) > .1)
+yes('spring plan: G from the gradient', abs(8 * 5. * 40 / ((1e-3)**4 * gr) / 8e10 - 1) < 1e-9 and '<i>G</i> = {fr("8<i>Fn</i>","<i>d</i><sup> 4</sup> × gradient")}' in S)
 ck('zero error +', .86 - .03, '0.83', '= 0.83 mm'); ck('zero error -', .86 + .02, '0.88', 'would get 0.88')
 G = 3.00e-3 / (36 - 9); ck('RP4 gradient (e-4)', G * 1e4, '1.111', '= 1.111{x10(-4)} m N'); A = area(.38e-3); ck('area', A * 1e7, '1.134', '= 1.134{x10(-7)} m'); E = 2.46 / (A * G); ck('E', E / 1e11, '1.95', '= 1.95{x10(11)} Pa')
 T = eval(re.search(r'^F413_T=(\[.*\])$', S, re.M).group(1)); m = sum(x * y for x, y in T) / sum(x * x for x, _ in T)
@@ -1751,6 +1785,9 @@ gl, gh = (3.82 - .05) / 60, (3.92 + .05) / 60; yes('Q10d range', .0628 <= gl <= 
 u = 200 * .01 / .6; tot = u + .1 / 1.85 + 3; ck('Q10f d', u / 2, '1.667', '= 1.667%, doubled'); ck('Q10f d^2', u, '3.33', '= 3.33% {M}'); ck('Q10f total', tot, '6.4', '= 6.4% {M}'); ck('Q10f abs', tot / 100 * E / 1e11, '0.06', '= 0.06{x10(11)} Pa'); yes('Q10f accepted range', all(.06 <= sig(tot / 100 * e, 1 if e < 1 else 2) <= .07 for e in (.99, 1.01, 1.04)) and 'accept 0.06{x10(11)} to 0.07{x10(11)} Pa' in S)
 r = 4.9 * pi / 180; ck('Q11c rad', r, '0.0855', '= 0.0855&nbsp;rad'); E = 4 * 1.25 / (pi * 1.2e-3 * (.28e-3)**2 * r); ck('Q11c', E / 1e11, '2.0', '= 2.0{x10(11)} Pa {M}')
 F = 7.; dl = F * 1.25 / (area(.28e-3) * E); yes('Q11a equation', abs(dl / 1.2e-3 - 4 * F * 1.25 / (pi * E * 1.2e-3 * (.28e-3)**2)) < 1e-9 and abs(math.degrees(dl / 1.2e-3) / F - 4.9) < 1e-9)
+W = .50 * g; th = lambda L: W * L / (area(.28e-3) * E) / 1.2e-3; gr = (th(2.0) - th(.5)) / 1.5
+yes('Q11b E from the gradient against L', abs(4 * W / (pi * 1.2e-3 * (.28e-3)**2 * gr) / E - 1) < 1e-9 and '<i>E</i> = 4<i>F</i>/(π<i>Dd</i><sup>2</sup> × gradient) {M}.<br>' in S)
+yes('Q11b the one mass is suitable', W / area(.28e-3) < 1.0e8 and 5 < math.degrees(th(.5)) and math.degrees(th(2.0)) < 90, f'stress {W/area(.28e-3)/1e6:.0f} MPa, angle {math.degrees(th(.5)):.0f} to {math.degrees(th(2.0)):.0f} degrees for L from 0.5 m to 2.0 m')
 ck('Q11d L', .2 / 1.25, '0.16', '0.16%; <i>D'); ck('Q11d D', 1 / 1.2, '0.83', '0.83%'); ck('Q11d d', 1 / .28, '3.57', '3.57%, which'); ck('Q11d 2d', 2 / .28, '7.1', 'to 7.1%')
 F = 160 * (g + .8); ck('Q12a', F, '1698', '(1698&nbsp;N)'); ck('Q12c weight', 160 * g, '1570', '= 1570&nbsp;N'); A = area(4e-3); ck('Q12b area', A * 1e5, '1.26', '= 1.26{x10(-5)}'); ck('Q12b', F * 30 / (A * 1.9e11), '0.021', '= 0.021&nbsp;m'); ck('Q12d', 4 * math.sqrt(240 / 160), '4.9', '= 4.9&nbsp;mm')
 yes('Q12d same strain', abs(240 * (g + .8) / area(4e-3 * math.sqrt(1.5)) - F / A) < 1e-3); ck('Q12d 1.5 squared', 1.5**2, '2.25', '= 2.25 times')
