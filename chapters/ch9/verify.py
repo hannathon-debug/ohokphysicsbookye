@@ -1,0 +1,961 @@
+"""Separate solutions for Chapter 9.
+
+Every worked example and every question is recalculated here from the data in
+the question, then compared with the value printed in the book. Run it after
+any change to build.py:
+
+    python chapters/ch9/verify.py
+
+Each section was written as its own script, so each one defines its own small
+helpers. A line that starts with DIFF means the book and the calculation
+disagree.
+"""
+import pathlib
+HERE = pathlib.Path(__file__).parent
+PAPERS = HERE / 'papers.md'
+def src(name):
+    return (HERE / 'build.py').read_text(encoding='utf-8')
+total = 0
+
+
+# ===================== 9.1 The refracting telescope
+print('\n===== 9.1 The refracting telescope')
+import math
+bad=0; D=src('defs_91.py'); T=src('body_91.py'); K=src('ans_91.py')
+def sf(v,n): return float(f'{v:.{n-1}e}')
+def chk(name,calc,book,n,text,where):
+    # n is the number of significant figures printed; text is the value as the book prints it
+    global bad
+    ok=math.isclose(sf(calc,n),book,rel_tol=1e-9); seen=text in where; bad+=(not ok)+(not seen)
+    print(f'{"ok  " if ok and seen else "DIFF"} {name}: calculated {calc:.5g}, book {book}'+('' if seen else f' NOT FOUND: {text}'))
+def yes(name,cond):
+    global bad
+    bad+=not cond; print(f'{"ok  " if cond else "DIFF"} {name}')
+rad=math.pi/180
+yes('Sun and Moon: width ratio and distance ratio both about 400',abs(2*6.96e8/3.47e6/400-1)<.03 and abs(1.50e11/3.84e8/400-1)<.03)
+yes('small angle better than 1% at 0.1 rad',math.tan(.1)/.1-1<.01)
+yes('Ex 1 data','3.47{x10(6)}&nbsp;m and is 3.84{x10(8)}' in T)
+chk('Ex 1 rad',3.47e6/3.84e8,9.04e-3,3,'9.04{x10(-3)}&nbsp;rad',T); chk('Ex 1 degrees',3.47e6/3.84e8/rad,.518,3,'0.518°',T)
+chk('Ex 2 M',1.20/25e-3,48,2,'{fr("1.20","0.025")} = 48',T); chk('Ex 2 separation',1.20+25e-3,1.225,4,'1.225&nbsp;m',T)
+chk('Ex 3 fe',.910/13,.07,3,'0.0700&nbsp;m',T); chk('Ex 3 fo',12*.910/13,.84,3,'0.840&nbsp;m',T); chk('Ex 3 wrong method',.910/12,.0758,3,'0.0758&nbsp;m',T)
+chk('Ex 4 angle',1.3e-2/60,2.17e-4,3,'2.17{x10(-4)}&nbsp;rad',T); chk('Ex 4 diameter',1.3e-2/60*3.84e8,8.3e4,2,'8.3{x10(4)}&nbsp;m (83&nbsp;km)',T); chk('Ex 4 with rounded angle',2.17e-4*3.84e8,8.3e4,2,'8.3{x10(4)}',T)
+chk('Ex 5 M',3.0e-4/6.0e-6,50,2,'{fr("3.0 × 10<sup>−4</sup>","6.0 × 10<sup>−6</sup>")} = 50',T); chk('Ex 5 fe',.90/(3.0e-4/6.0e-6),.018,2,'0.018&nbsp;m (18&nbsp;mm)',T)
+chk('Q2a fo',8.0*28,224,3,'224&nbsp;mm',D); chk('Q2a separation',8.0*28+28,252,3,'252&nbsp;mm',D); chk('Q2b rad',8.0*9.0e-3,.072,2,'0.072&nbsp;rad',D); chk('Q2b degrees',8.0*9.0e-3/rad,4.1,2,'4.1°',D); chk('Q2c mm',9.0e-3*224,2.0,2,'224 = 2.0&nbsp;mm',D)
+f={'P':15,'Q':40,'R':600,'S':1200}; pairs=[(o,e) for o in f for e in f if o!=e]; best=max(pairs,key=lambda x:f[x[0]]/f[x[1]])
+yes('Q3 lens data',"['focal length / mm','15','40','600','1200']" in D); yes(f'Q3a pair is S, P: {best}',best==('S','P')); chk('Q3a M',1200/15,80,2,'1200 ÷ 15 = 80',D)
+fit=[x for x in pairs if f[x[0]]+f[x[1]]<=700]; b2=max(fit,key=lambda x:f[x[0]]/f[x[1]]); yes(f'Q3b pair is R, P: {b2}',b2==('R','P')); chk('Q3b M',600/15,40,2,'600 ÷ 15 = 40',D); chk('Q3b separation',615,615,3,'615&nbsp;mm (0.615&nbsp;m)',D); chk('Q3c M',15/1200,.0125,3,'0.0125',D); chk('Q3c factor',1200/15,80,2,'(80 times)',D)
+e=.624/13; o=.624-e; chk('Q4a fe',e,.048,2,'0.048&nbsp;m',D); chk('Q4a fo',o,.576,3,'0.576&nbsp;m',D); chk('Q4a wrong method',.624/12,.052,2,'0.624 ÷ 12 = 0.052&nbsp;m',D); chk('Q4b separation',o+e/2,.6,3,'0.600&nbsp;m',D); chk('Q4b move',.624-(o+e/2),.024,2,'0.024&nbsp;m (24&nbsp;mm) closer',D); chk('Q4c M',o/(e/2),24,2,'0.576 ÷ 0.024 = 24',D)
+yes('Q5 diagram has M = 4','fo=288,fe=72' in D and 288/72==4)
+a=22e3/3.8e8; m=3.0e-4/a; chk('Q7a angle',a,5.8e-5,2,'5.8{x10(-5)}&nbsp;rad',D); chk('Q7b angle 3 sf',a,5.79e-5,3,'5.79{x10(-5)}',D); chk('Q7b M',m,5.18,3,'= 5.18 {M}',D); chk('Q7b fe 3 sf',.50/m,.0965,3,'0.0965&nbsp;m',D); yes('Q7b fe printed 0.096 or 0.097','0.096&nbsp;m' in D and 'accept 0.097&nbsp;m' in D and .096<=.50/m<=.097); chk('Q7b from 6e-5',.50*6e-5/3.0e-4,.10,2,'0.10&nbsp;m from 6',D)
+yes('Q7c suitable eyepieces',[x for x in (110,80,25) if x/1000<=.50/m]==[80,25] and '80&nbsp;mm and 25&nbsp;mm, because' in D); chk('Q7d angle',3.0e-4*.025/.50,1.5e-5,2,'= 1.5{x10(-5)}&nbsp;rad',D); chk('Q7d separation',3.0e-4*.025/.50*3.8e8,5700,2,'5700&nbsp;m',D)
+M=900/22.5; d1=2*6.05e6/(2.0e-3/M); d2=2*6.05e6/(8.5e-3/M); chk('Q8a M',M,40,2,'900 ÷ 22.5 = 40',D); chk('Q8a angle',2.0e-3/M,5.0e-5,2,'40 = 5.0{x10(-5)}&nbsp;rad',D); chk('Q8a diameter',2*6.05e6,1.21e7,3,'1.21{x10(7)}&nbsp;m',D); chk('Q8a distance',d1,2.4e11,2,'2.4{x10(11)}&nbsp;m {M}',D); chk('Q8a with radius',d1/2,1.2e11,2,'1.2{x10(11)}',D); chk('Q8c 3 sf',d1,2.42e11,3,'2.42{x10(11)}',D); chk('Q8c distance',d2,5.7e10,2,'5.7{x10(10)}&nbsp;m',D); chk('Q8c angle',8.5e-3/M,2.125e-4,4,'2.125{x10(-4)}',D)
+yes('Q8 both distances possible for an orbit of 1.08e11 m',all(1.50e11-1.08e11<d<1.50e11+1.08e11 for d in (d1,d2))); yes('Q8b farther than the Sun',d1>1.50e11)
+for h in (20,0,-20):
+    k=(-10-h)/80; e100=h+k*100; yes(f'Q9 ray at {h} mm: drawn position at the eyepiece agrees',math.isclose(e100,-10-(10+h)*.25))
+yes('Q9 rays leave parallel to the line from the crossing point through the eyepiece centre',math.isclose((0+10)/(100-80),15/30))
+a1=10/800; a2=15/300; chk('Q9b i',a1,.0125,3,'0.0125&nbsp;rad',D); chk('Q9b ii',a2,.05,2,'0.050&nbsp;rad',D); chk('Q9c foci',80/20,4.0,2,'80 ÷ 20 = 4.0',D); chk('Q9c angles',a2/a1,4.0,2,'0.050 ÷ 0.0125 = 4.0',D)
+pa=math.atan(a1*10),math.atan(a2*10); print(f'     Q9d angles on the page {pa[0]/rad:.1f} and {pa[1]/rad:.1f} degrees, ratio {pa[1]/pa[0]:.2f}'); yes('Q9d page ratio is not 4.0',abs(pa[1]/pa[0]-4)>.2)
+short=.930-.905; fo=.930-2*short; chk('Ch short fe',short,.025,2,'<i>f</i><sub>e</sub> = 0.025&nbsp;m and 0.050&nbsp;m',K); chk('Ch fo',fo,.88,3,'0.880&nbsp;m',K); yes('Ch second distance',math.isclose(fo+short,.905))
+chk('Ch M1',fo/(2*short),17.6,3,'= 17.6',K); chk('Ch M2',fo/short,35.2,3,'= 35.2',K); chk('Ch b1',fo/(2*short)*1.2e-5,2.1e-4,2,'2.1{x10(-4)}',K); chk('Ch b2',fo/short*1.2e-5,4.2e-4,2,'4.2{x10(-4)}',K); yes('Ch b decision',17.6*1.2e-5<3.0e-4<35.2*1.2e-5)
+for m in (12,500): yes(f'Ch c percentage error for M = {m}',math.isclose(((m+1)/m-1)*100,100/m))
+chk('Ch c M = 500',100/500,.2,1,'only 0.2%',K)
+print('differences in this section:', bad); total += bad
+
+
+# ===================== 9.2 Reflecting telescopes and aberrations
+print('\n===== 9.2 Reflecting telescopes and aberrations')
+import math
+bad=0; D=src('defs_92.py'); T=src('body_92.py'); K=src('ans_92.py')
+def sf(v,n): return float(f'{v:.{n-1}e}')
+def chk(name,calc,book,n,text,where):
+    global bad
+    ok=math.isclose(sf(calc,n),book,rel_tol=1e-9); seen=text in where; bad+=(not ok)+(not seen)
+    print(f'{"ok  " if ok and seen else "DIFF"} {name}: calculated {calc:.5g}, book {book}'+('' if seen else f' NOT FOUND: {text}'))
+def yes(name,cond):
+    global bad
+    bad+=not cond; print(f'{"ok  " if cond else "DIFF"} {name}')
+# the figures: the drawn paths must obey the law of reflection and Snell's law
+g={'math':math,'C':'','sv':lambda *a,**k:''}; exec(D[D.index('f92_R='):D.index('def x9B')],g)
+pr,sec,hit,f,q=g['f92_geo'](); (x1,y1),(x2,y2)=hit(92)
+def turn(a,p,b,t):
+    # angles that the incoming and outgoing rays make with the tangent t at p
+    u=(p[0]-a[0],p[1]-a[1]); v=(b[0]-p[0],b[1]-p[1]); c=lambda w:(w[0]*t[0]+w[1]*t[1])/math.hypot(*w)/math.hypot(*t); return abs(c(u)-c(v))
+dx=lambda fn,h:(fn(h+1e-4)-fn(h-1e-4))/2e-4
+yes('Cassegrain figure: ray obeys the law of reflection at the primary',turn((-376,92),(x1,y1),(x2,y2),(dx(pr,92),1))<1e-6)
+yes('Cassegrain figure: ray obeys the law of reflection at the secondary, going to the crossing point',turn((x1,y1),(x2,y2),(-q,0),(dx(sec,y2),1))<1e-6)
+yes('Cassegrain figure: rays pass outside the secondary, through the hole, and hit the eyepiece',92>34>y2 and y2/(-q-x2)*q<12 and y2/(-q-x2)*(q+62)<24)
+yes('Cassegrain figure: rays cross after the secondary and in front of the hole',x2<-q<0)
+yes('Cassegrain figure: secondary bulges towards the primary',sec(0)>sec(30))
+R=240
+for h in (125,36):
+    ph=math.asin(h/R); hx=R-R*math.cos(ph); back=hx+h/math.tan(2*ph); yes(f'mirror figure: ray at {h} px crosses where the law of reflection puts it',math.isclose(back,g['f92_sph'](R,h)))
+yes('mirror figure: outer rays focus nearer the mirror',g['f92_sph'](R,125)<g['f92_sph'](R,36))
+tr=lambda h,n:g['f92_trace'](h,n,300,33,0)[4]
+yes('lens figure: outer rays focus nearer the lens',tr(84,1.5)<tr(30,1.5)); yes('lens figure: blue focus nearer than red',tr(78,1.62)<tr(78,1.44)); F=1/(.5*(2/300-.5*33/(1.5*300**2))); axial=F*(1-.5*33/(1.5*300))+33/2; yes(f'lens figure: near-axis focus {tr(1,1.5):.1f} px agrees with the lens equation for a thick lens, {axial:.1f} px',abs(tr(1,1.5)-axial)<.1)
+# Q4: one glass (indices of a crown glass at 436, 546 and 656 nm) and one lens reproduce the table
+rows={'violet':(1.5267,788,785),'green':(1.5187,800,797),'red':(1.5143,807,804)}; RR=2*.5187*800; off=g['f92_trace'](.5,1.5187,RR,4,0)[4]-800
+for c,(n,a,b) in rows.items():
+    yes(f'Q4 {c} printed',f"['{c}'" in D and f"'{a}','{b}']" in D); ca,cb=(g['f92_trace'](h,n,RR,4,0)[4]-off for h in (.5,40)); yes(f'Q4 {c}: a real lens gives {ca:.1f} and {cb:.1f}',round(ca)==a and round(cb)==b)
+yes('Q4b violet focus drawn nearer than red',"((330,'#7a4fb5'),(430,'#d9534f'))" in D); yes('Q4c violet crosses before 800 mm and red after',788<800<807 and 785<800<804)
+chk('Q6a fraction',(.070/.20)**2,.12,2,'= 0.12, which is 12%',D); yes('Q6 data',"['X','refractor','0.20','none','2.6','48'],['Y','Cassegrain, parabolic primary','0.20','0.070','0.60','14']" in D)
+P=[1.499,1.492,1.479,1.457]; yes('Q7 P printed',"['distance for mirror P / m','1.499','1.492','1.479','1.457']" in D)
+for h,b in zip((.1,.3,.5,.7),P): yes(f'Q7 P at {h} m: sphere of radius 3.00 m gives {3-1.5/math.cos(math.asin(h/3)):.4f}',round(3-1.5/math.cos(math.asin(h/3)),3)==b)
+chk('Q7 whole spread',P[0]-P[3],.042,2,'1.499 − 1.457 = 0.042&nbsp;m',D); chk('Q7 covered spread',P[0]-P[1],.007,1,'1.499 − 1.492 = 0.007&nbsp;m',D); yes('Q7 one sixth',round((P[0]-P[3])/(P[0]-P[1]))==6 and 'one sixth' in D)
+s=1.20/2; w=lambda x:.40*(1.20-x)/1.20
+chk('Ch a',s,.6,2,'<i>s</i> = 0.60&nbsp;m',K); chk('Ch b width',w(.60),.2,2,'0.40 × 0.60 ÷ 1.20 = 0.20&nbsp;m',K); chk('Ch b blocked %',(w(.6)/.4)**2*100,25,2,'0.25, which is 25%',K); chk('Ch c width',w(.90),.1,2,'0.40 × 0.30 ÷ 1.20 = 0.10&nbsp;m',K); chk('Ch c blocked %',(w(.9)/.4)**2*100,6.25,3,'0.0625, which is 6.3% (6.25%)',K); chk('Ch d meeting point from primary',.90-(1.20-.90),.6,2,'still 0.60&nbsp;m from the primary',K)
+print('differences in this section:', bad); total += bad
+
+
+# ===================== 9.3 Resolving power, collecting power and detectors
+print('\n===== 9.3 Resolving power, collecting power and detectors')
+import math
+bad=0; D93=src('defs_93.py'); B93=src('body_93.py'); A93=src('ans_93.py')
+def flat(s):
+    import re
+    s=re.sub(r'\{x10\((-?\d+)\)\}',lambda m:'e'+m[1],s)
+    return re.sub(r' × 10<sup>−(\d+)</sup>',r'e-\1',s).replace('&nbsp;',' ').replace('<i>','').replace('</i>','')
+FD,FB,FA=flat(D93),flat(B93),flat(A93)
+def chk(name,calc,shown,where,sf=None):
+    # shown is the text printed in the book; its first number must match calc to the figures printed
+    global bad
+    num=shown.split('|')[0]; m=num.split('e')[0]; e=int(num.split('e')[1]) if 'e' in num else 0
+    dp=len(m.split('.')[1]) if '.' in m else 0
+    if sf: dp=sf-1-math.floor(math.log10(abs(calc/10**e)))
+    ok=abs(round(calc/10**e+1e-12,dp)-float(m))<1e-9; txt=shown.replace('|',''); here=txt in where
+    bad+=(not ok)+(not here)
+    print('ok  ' if ok and here else 'DIFF',name,f'calculated {calc:.5g}, book {num}','' if here else f'TEXT NOT FOUND: {txt}')
+def true(name,cond):
+    global bad
+    bad+=not cond; print('ok  ' if cond else 'DIFF',name)
+def given(*t):
+    for s in t: true('question data present: '+s,s in FD or s in FB)
+res=lambda lam,D:lam/D
+# worked examples
+chk('Ex 1 ratio',(280/80)**2,'12| times as much light',FB,2)
+chk('Ex 2 D',7*math.sqrt(300),'121| mm',FB); chk('Ex 2 m',7e-3*math.sqrt(300),'0.12| m',FB)
+t=res(550e-9,.25); s=1.1/3600*math.pi/180
+chk('Ex stars theta',t,'2.2e-6| rad',FB); chk('Ex stars separation',s,'5.3e-6| rad',FB); true('Ex stars resolved',s>t)
+t=res(560e-9,.35); s=t*3.8e8
+chk('Ex Moon theta',t,'1.6e-6| rad',FB); chk('Ex Moon detail',s,'610| m',FB,2); chk('Ex Moon crater',90e3/s,'150| times as wide',FB,2); chk('Ex Moon craft',s/4.2,'145| times smaller',FB)
+chk('Ex eye objective',res(550e-9,.150),'3.7e-6| rad',FB)
+for fe,M,a in ((.030,'40|',"7.5e-6| rad"),(.010,'120|',"2.5e-6| rad")): chk('Ex eye M',1.2/fe,M,FB); chk('Ex eye angle',3e-4/(1.2/fe),a,FB)
+true('Ex eye a limited by eye, b by objective',3e-4/40>550e-9/.15>3e-4/120)
+true('Graph points sit on the example',abs(300/40-7.5)<1e-9 and '((40,7.5),(120,t))' in D93 and 't=.55/.15; m=300/t' in D93)
+# diffraction curve: first minimum of (2J1(x)/x)^2
+def J1(x,k=400): return sum(math.cos((i+.5)*math.pi/k-x*math.sin((i+.5)*math.pi/k)) for i in range(k))/k
+lo,hi=3.5,4.2
+for _ in range(50):
+    mid=(lo+hi)/2; lo,hi=(mid,hi) if J1(mid)>0 else (lo,mid)
+chk('first zero of J1',lo,'3.8317|',D93)
+I=lambda x:1 if abs(x)<1e-9 else (2*J1(x)/x)**2
+true('dip in the total at the criterion',2*I(lo/2)<I(0)+I(lo)-.1)
+# 9C 1
+given('152 mm','1.22 m','590 nm','3.1e-6 rad')
+chk('Q1b',res(590e-9,.152),'3.9e-6| rad',FD); chk('Q1c',3.1e-6*.152,'4.7e-7| m',FD)
+# 9C 2
+o={'A':(.20,400e-9,'2.0e-6'),'B':(.30,720e-9,'2.4e-6'),'C':(2.0,10e-6,'5.0e-6'),'D':(25,21e-3,'8.4e-4')}
+for k,(d,l,p) in o.items(): chk('Q2 '+k,l/d,p+f'| rad for {k}',FD)
+v=sorted((l/d,k) for k,(d,l,p) in o.items()); true('Q2 only A is smallest',v[0][1]=='A' and v[1][0]>1.1*v[0][0])
+# 9C 3
+true('Q3 curve has its first minimum at 4.0','k=F93MIN/4' in D93 and "f93_ay((v-4)*k)" in D93)
+given('640 nm'); chk('Q3c',640e-9/4e-6,'0.16| m',FD); chk('Q3d',640e-9/.32,'2.0e-6| rad',FD); true('Q3d light',(2)**2==4)
+# 9C 4
+given('8 × 25 and 8 × 42','3.0e-4 rad')
+chk('Q4a',(42/25)**2,'2.8| times as much light',FD); a,b,e=550e-9/.025,550e-9/.042,3e-4/8
+chk('Q4b 25',a,'2.2e-5| rad (8 × 25)',FD); chk('Q4b 42',b,'1.3e-5| rad (8 × 42)',FD); chk('Q4b eye',e,'3.8e-5| rad',FD)
+true('Q4b eye limits both',e>a>b); chk('Q4b at eye 25',8*a,'1.8e-4| rad',FD); chk('Q4b at eye 42',8*b,'1.0e-4| rad',FD)
+# 9C 5
+given('0.28 m','1.3e12 m away','4.8e6 m wide','5.2e6 m')
+t=550e-9/.28; s=t*1.3e12
+chk('Q5a theta',t,'1.96e-6| rad',FD); chk('Q5a detail',s,'2.6e6| m',FD); chk('Q5b ratio',4.8e6/s,'1.9| times as wide',FD); chk('Q5b angle',4.8e6/1.3e12,'3.7e-6| rad',FD); chk('Q5c ratio',5.2e6/s,'2.0| times as wide',FD)
+# 9C 6
+given('620 km','0.36 m','20 m across','80 mm high','2.2 μm')
+t=550e-9/.36; s=t*620e3
+chk('Q6a theta',t,'1.5e-6| rad',FD); chk('Q6a detail',s,'0.95| m',FD); chk('Q6a building',20/s,'20| times as wide as this',FD,1); chk('Q6a letter',s/.080,'12| times smaller',FD)
+chk('Q6a angle building',20/620e3,'3.2e-5| rad for a building',FD); chk('Q6a angle letter',.08/620e3,'1.3e-7| rad for a letter',FD)
+chk('Q6b ratio',2200/550,'4| times longer',FD); chk('Q6b theta',2.2e-6/.36,'6.1e-6| rad',FD); chk('Q6b detail',2.2e-6/.36*620e3,'3.8| m',FD)
+chk('Q6c theta',.08/620e3,'1.29e-7|',FD); chk('Q6c D',550e-9*620e3/.08,'4.3| m',FD); chk('Q6c from rounded',550e-9/1.3e-7,'4.2| m from the rounded',FD)
+# 9C 7
+given('5.8e-6 rad apart','110 mm','0.90 m','560 nm','3.2e-4 rad','25 mm','5.0 mm','3.0e-6 rad apart')
+t=560e-9/.110; chk('Q7a',t,'5.1e-6| rad',FD); true('Q7a resolved',5.8e-6>t)
+chk('Q7b M',.9/.025,'36|',FD); chk('Q7b angle',36*5.8e-6,'2.1e-4| rad',FD); true('Q7b not seen',36*5.8e-6<3.2e-4)
+chk('Q7c M',3.2e-4/5.8e-6,'55|',FD); chk('Q7c M used',3.2e-4/5.8e-6,'55.2|',FD); chk('Q7c fe',.9*5.8e-6/3.2e-4,'0.016| m',FD)
+true('Q7d eye would manage, objective does not',3e-6*.9/.005>3.2e-4 and 3e-6<t)
+# 9C 8
+given('300 mm to 200 mm'); chk('Q8a',(200/300)**2,'0.44|',FD); chk('Q8b',300/200,'1.5| times larger',FD)
+# 9C 9
+given('3.6e3 photons','25 s','7.4e4 photons'); n=3.6e3*25
+chk('Q9b arriving',n,'9.0e4|',FD); chk('Q9b QE',7.4e4/n,'0.82|',FD); chk('Q9c',.01*n,'900| photons',FD)
+# 9C 10
+given('6.5 mm','12 times further away','80 mm'); chk('Q10a',12**2,'144|',FD); chk('Q10a rounded',144,'140| of the intensity',FD,2); chk('Q10b',(80/6.5)**2,'151| times as much light',FD); true('Q10b visible',(80/6.5)**2>144)
+# 9C 12
+D=[.5,1,1.5,2]; L=[1.25,2.55,3.75,5.10]; true('Q12 table',"['<i>L</i> / m','1.25','2.55','3.75','5.10','6.00']" in D93)
+chk('Q12a',2e-3/2.55,'7.8e-4| rad',FD); p=[2e-3/l*d*1e-3 for l,d in zip(L,D)]
+true('Q12b thetaD',[round(x*1e7,1) for x in p]==[8.0,7.8,8.0,7.8] and '= 8.0e-7, 7.8e-7, 8.0e-7 and 7.8e-7 m' in FD)
+true('Q12b L/D',[round(l/d*1e3) for l,d in zip(L,D)]==[2500,2550,2500,2550] and '2500, 2550, 2500 and 2550' in FD)
+chk('Q12b spread %',(max(p)-min(p))/min(p)*100,'2|%, so the results',FD); m=sum(p)/4; chk('Q12d',m,'7.9e-7| m',FD); chk('Q12d %',(m/650e-9-1)*100,'20|% larger',FD,1)
+true('Q12c outlier',6000/8<.5*2500)
+# 9C 13
+given('2.5e-6 rad apart'); r=(.6/.25)**2; P,Q=2.2e-6/.6,500e-9/.25
+chk('Q13 power',r,'5.8| times as much light',FD); chk('Q13 photons',r*85,'490| times as many photons',FD,2); chk('Q13 P',P,'3.7e-6| rad',FD); chk('Q13 Q',Q,'2.0e-6| rad',FD); true('Q13 tasks',Q<2.5e-6<P)
+# challenge
+true('Challenge data',all(x in FB for x in ('0.20 m and focal length 1.6 m','5.0 μm','600 nm')))
+a=2*5e-6/1.6; t=600e-9/.2; chk('Ch a',a,'6.3e-6| rad',FA); chk('Ch b',t,'3.0e-6| rad',FA); true('Ch b pixels limit',a>t); chk('Ch c',1e-5/t,'3.3| m',FA)
+print('differences in this section:', bad); total += bad
+
+
+# ===================== 9.4 Telescopes for other wavelengths
+print('\n===== 9.4 Telescopes for other wavelengths')
+import math
+bad=0; D94=src('defs_94.py'); B94=src('body_94.py'); A94=src('ans_94.py')
+def flat(s):
+    import re
+    s=re.sub(r'\{x10\((-?\d+)\)\}',lambda m:'e'+m[1],s)
+    return re.sub(r' × 10<sup>−(\d+)</sup>',r'e-\1',s).replace('&nbsp;',' ').replace('<i>','').replace('</i>','')
+FD,FB,FA=flat(D94),flat(B94),flat(A94)
+def chk(name,calc,shown,where,sf=None):
+    # shown is the text printed in the book; its first number must match calc to the figures printed
+    global bad
+    num=shown.split('|')[0]; m=num.split('e')[0]; e=int(num.split('e')[1]) if 'e' in num else 0
+    dp=len(m.split('.')[1]) if '.' in m else 0
+    if sf: dp=sf-1-math.floor(math.log10(abs(calc/10**e)))
+    ok=abs(round(calc/10**e+1e-12,dp)-float(m))<1e-9; txt=shown.replace('|',''); here=txt in where
+    bad+=(not ok)+(not here)
+    print('ok  ' if ok and here else 'DIFF',name,f'calculated {calc:.5g}, book {num}','' if here else f'TEXT NOT FOUND: {txt}')
+def true(name,cond):
+    global bad
+    bad+=not cond; print('ok  ' if cond else 'DIFF',name)
+def given(*t):
+    for s in t: true('question data present: '+s,s in FD or s in FB)
+# worked example and text
+given('25 m and detects','0.21 m','0.30 m and detects','500 nm')
+r,o=.21/25,500e-9/.30
+chk('Ex radio',r,'8.4e-3| rad',FB); chk('Ex optical',o,'1.7e-6| rad',FB); chk('Ex ratio',r/o,'5000| times',FB,1); chk('Text km',.21/o/1e3,'126| km',FB); chk('Text m',.21/o,'1.26e5| m',FB); chk('Text collecting',(25/.3)**2,'7000| times the collecting power',FB,1)
+true('Watch out: mm to nm',abs(1e-3/1e-9-1e6)<1e-3)
+# 9D 1: each wavelength lies in the region named, with the limits printed on the figure
+reg=lambda w:'X-ray' if w<10e-9 else 'ultraviolet' if w<400e-9 else 'visible' if w<700e-9 else 'infrared' if w<1e-3 else 'radio'
+true('Q1a regions',[reg(w) for w in (.21,.25e-6,5e-6,30e-6,.5e-9)]==['radio','ultraviolet','infrared','infrared','X-ray'])
+given('shorter than 10 nm','10 nm to 400 nm','400 nm to 700 nm','700 nm to 1 mm','longer than 1 mm')
+# 9D 2
+given('32 m','60 mm','holes 3 mm wide'); t=.060/32
+chk('Q2a',t,'1.9e-3| rad',FD); chk('Q2c used',t,'1.88e-3|',FD); chk('Q2c',500e-9/t,'2.7e-4| m',FD); chk('Q2c mm',500e-9/t*1e3,'0.27| mm',FD)
+# 9D 3
+given('70 m','45 m is used','30 mm'); chk('Q3 power',(45/70)**2,'0.41|, so only 41%',FD); chk('Q3 before',.03/70,'4.3e-4| rad',FD); chk('Q3 after',.03/45,'6.7e-4| rad',FD)
+# 9D 4
+given('0.50 m','0.25 μm','6.0 μm'); u,i=.25e-6/.5,6e-6/.5
+chk('Q4b uv',u,'5.0e-7| rad',FD); chk('Q4b ir',i,'1.2e-5| rad',FD); chk('Q4b ratio',i/u,'24| times smaller',FD); chk('Q4c',6e-6/u,'12| m',FD)
+# 9D 5
+given('3.0e13 m','4.6e18 m',"'8.2','2.0 μm'","'100','13 mm'",'1.5e12 m wide'); a=3e13/4.6e18; F,G=2e-6/8.2,13e-3/100
+chk('Q5a disc',a,'6.5e-6| rad',FD); chk('Q5a F',F,'2.4e-7| rad',FD); chk('Q5a G',G,'1.3e-4| rad',FD); chk('Q5a F ratio',a/F,'27| times as wide',FD); chk('Q5a G ratio',G/a,'20| times smaller',FD)
+chk('Q5a F size',F*4.6e18,'1.1e12| m for F',FD); chk('Q5a G size',G*4.6e18/1e14,'6.0|e14 m for G',FD)
+chk('Q5b size',F*4.6e18,'1.1e12| m',FD); chk('Q5b ratio',1.5e12/(F*4.6e18),'1.3| times',FD); chk('Q5b angle',1.5e12/4.6e18,'3.3e-7| rad',FD)
+chk('Q5c',13e-3/F,'5.3e4| m (53 km)',FD); chk('Q5c rounded',13e-3/2.4e-7,'5.4e4| m from a rounded',FD)
+# 9D 6
+given('0.600 m','0.570 m','0.50 nm','2.5e-6 rad','1.20 m'); g,f=math.pi*(.6**2-.57**2),math.pi*.6**2
+chk('Q6c gap',g,'0.110|&nbsp;{si("m^2")}'.replace('&nbsp;',' '),FD); chk('Q6c full',f,'1.13| {si("m^2")}',FD); chk('Q6c gap, 4 sf',g,'0.1103| ÷',FD); chk('Q6c full, 4 sf',f,'1.131| =',FD); chk('Q6c ratio',g/f,'0.0975|, which is about 10%',FD); chk('Q6d',.5e-9/1.2,'4.2e-10| rad',FD); true('Q6d larger',2.5e-6>1000*.5e-9/1.2)
+# 9D 7
+given('2.0e-4 rad apart',"'64','3.6'","'60 mm','500 nm'"); R,O=.06/64,500e-9/3.6
+chk('Q7 power',(64/3.6)**2,'320| times as much',FD,2); chk('Q7 radio',R,'9.4e-4| rad',FD); chk('Q7 optical',O,'1.4e-7| rad',FD); true('Q7 conclusion',O<2e-4<R); chk('Q7 nearly 5',R/2e-4,'5| times the separation',FD,1); true('Q7 "nearly"',R/2e-4<5)
+chk('Q7 wavelength mm',2e-4*64*1e3,'13| mm',FD); chk('Q7 diameter',.06/2e-4,'300| m',FD)
+# 9D 9
+given('1.2 μm','8.0 m','2.5e-6 rad','1.5 m'); K,J=1.2e-6/1.5,1.2e-6/8
+chk('Q9a',(8/1.5)**2,'28| times as much radiation',FD); chk('Q9b K',K,'8.0e-7| rad',FD); chk('Q9b J',J,'1.5e-7| rad',FD); chk('Q9b ratio',2.5e-6/K,'3| times smaller',FD,1); true('Q9b atmosphere limits J, not K',J<K<2.5e-6)
+# challenge
+true('Challenge data',all(x in FB for x in ('3.0e-17','64 m','0.10 m and detects')))
+A=math.pi*32**2; P=3e-17*A; E=6.63e-34*3e8/.21
+chk('Ch a area',A,'3.22e3|',FA); chk('Ch a',P,'9.7e-14| W',FA); chk('Ch b E',E,'9.5e-25| J',FA); chk('Ch b P used',P,'9.65e-14|',FA); chk('Ch b E used',E,'9.47e-25|',FA); chk('Ch b N',P/E,'1.0e11|',FA); chk('Ch c ratio',.21/500e-9,'4.2e5| times longer',FA); chk('Ch c D',.21/500e-9*.1,'4.2e4| m (42 km)',FA)
+print('differences in this section:', bad); total += bad
+
+
+# ===================== 9.5 Magnitudes and distances
+print('\n===== 9.5 Magnitudes and distances')
+from math import *
+S=src('defs_95.py')+src('ans_95.py'); T=src('body_95.py'); bad=0
+clean=lambda s:s.replace('&nbsp;',' ').replace('&ensp;',' ').replace('&emsp;',' ')
+S,T=clean(S),clean(T)
+def forms(n):
+    if 'e' not in n: return [n.replace('-','−')]
+    a,b=n.split('e'); return [f'{a}{{x10({b})}}',f'{a} × 10<sup>{b.replace("-","−")}</sup>']
+def c(name,calc,n,snip,where=S,tol=0):
+    # n is the value as printed; the snippet ties it to the place in the book where it is printed
+    global bad
+    m,_,e=n.partition('e'); k=float('1e'+(e or '0')); m=m.replace(' ','')
+    dp=len(m.split('.')[1]) if '.' in m else -(len(m)-len(m.rstrip('0'))) if '.' not in m and m.endswith('0') else 0
+    near=abs(calc/k-float(m))<=.5*10**-dp*(1+1e-6)+tol
+    there=any(snip.replace('#',f) in where for f in forms(n))
+    ok=near and there; bad+=not ok
+    print('ok  ' if ok else 'DIFF',name,f'calculated {calc:.6g}, book {n}','' if there else '(NOT FOUND IN SOURCE)')
+def t(name,ok):
+    global bad
+    bad+=not ok; print('ok  ' if ok else 'DIFF',name)
+def given(*l,where=S):
+    global bad
+    for x in l:
+        ok=clean(x) in where; bad+=not ok
+        if not ok: print('DIFF data not in source:',x)
+c0,G,AU,ly,pc=3.00e8,6.67e-11,1.50e11,9.46e15,3.08e16; sig,W,RS=5.67e-8,2.9e-3,6.96e8; K=2.51
+arc=radians(1/3600)
+dist=lambda m,M:10*10**((m-M)/5)
+absm=lambda m,d:m-5*log10(d/10)
+mags=lambda ratio:log10(ratio)/log10(K)
+power=lambda r,T:sig*4*pi*r**2*T**4
+def B(name,calc,n,snip,tol=0): c(name,calc,n,snip,T,tol)
+print('-- teaching')
+given('<b>3.08{x10(16)}</b>','<b>1.50{x10(11)}</b>','<b>9.46{x10(15)}</b>','<b>2.06{x10(5)}</b>','<b>3.26</b>',where=T)
+B('fifth root of 100',100**.2,'2.51','fifth root of 100, which is #'); B('two steps',K**2,'6.3','2.51 × 2.51 = #')
+for i,v in enumerate(('100','40','16','6.3','2.5','1')): c(f'bar chart, magnitude {i+1}',K**(5-i),v,f"'#'"+('' if v=='1' else f' if i=={i}'))
+given('magnitude of 1.2. Star B has an apparent magnitude of 4.5',where=T); B('Ex A,B difference',4.5-1.2,'3.3','4.5 − 1.2 = #'); B('Ex A,B ratio',K**(4.5-1.2),'21','= # times brighter')
+given('apparent magnitude of 3.4. It looks 25 times',where=T); B('Ex P,Q x',mags(25),'3.5','log 2.51")} = #'); B('Ex P,Q m',3.4+mags(25),'6.9','3.4 + 3.5 = #')
+yr=365*24*3600; B('year',yr,'3.154e7','= # s, so light'); B('light year',c0*yr,'9.46e15','{x10(7)} = # m. That')
+B('arc second',arc,'4.85e-6','= # rad\''); B('parsec from definition',AU/arc,'3.09e16','= # m\''); t('3.09 and 3.08 agree to 2 sf',f'{AU/arc:.1e}'==f'{pc:.1e}')
+B('1 AU in ly',AU/ly,'1.59e-5',"f'#',f'4.85"); B('1 AU in pc',AU/pc,'4.85e-6',"f'#','planets",tol=.03); B('1 AU in pc by definition',arc,'4.85e-6',"f'#','planets")
+B('1 ly in AU',ly/AU,'6.31e4',"f'#','1','0.307'"); B('1 ly in pc',1/3.26,'0.307',"'#','stars'")
+B('kpc m',1e3*pc,'3.08e19',"f'#'"); B('kpc AU',2.06e8,'2.06e8',"f'#'"); B('kpc ly',3260,'3.26e3',"f'#'"); B('Mpc m',1e6*pc,'3.08e22',"f'#'"); B('Mpc AU',2.06e11,'2.06e11',"f'#'"); B('Mpc ly',3.26e6,'3.26e6',"f'#'")
+B('Ex 4a',12.5*3.26,'40.8','12.5 × 3.26 = #',tol=1e-6); B('Ex 4b pc',640/3.26,'196','640 ÷ 3.26 = #'); B('Ex 4b m',640*ly,'6.05e18','<br> 640 × 9.46{x10(15)} = #'); B('Ex 4c',2.5e6*pc,'7.7e22','= # m'); B('Ex 4d',30*AU/c0,'1.5e4','= # s'); t('Ex 4d about 4 hours',round(30*AU/c0/3600)==4)
+a=5.2*AU/(25*ly); B('Ex 5 size',5.2*AU,'7.8e11','= # m<br>25'); B('Ex 5 distance',25*ly,'2.37e17','= # m\''); B('Ex 5 rad',a,'3.3e-6','= # rad'); B('Ex 5 deg',degrees(a),'1.9e-4','= # °')
+B('Ex 6 d',202/3.26,'62.0','= # pc'); B('Ex 6 log term',5*log10(202/32.6),'3.96','4.7 − #'); B('Ex 6 M',absm(4.7,202/3.26),'0.74','3.96 = #')
+B('Ex 7',-1.6+5*log10(45),'6.7','log 45 = #'); t('Ex 7 not visible',-1.6+5*log10(45)>6)
+B('Ex 8 log',6.7/5,'1.34','"5")} = #'); B('Ex 8 d',dist(8.2,1.5),'219','1.34</sup> = #'); B('Ex 8 d 2 sf',dist(8.2,1.5),'220','<i>d</i> = # pc'); B('Ex 8 ln',10*exp(1.34),'38',"'# pc means you used ln"); B('Ex 8 swapped',dist(1.5,8.2),'0.46','# pc means you swapped')
+B('Ex 9 difference',1.9+3.2,'5.1','(−3.2) = #'); B('Ex 9 ratio',K**5.1,'110','5.1</sup> = # times'); t('Ex 9 Y closer',dist(2.8,1.9)<dist(6.4,-3.2))
+B('Ex 10 d',dist(7.3,5.2),'26','0.42</sup> = # pc'); B('Ex 10 near',dist(7.3,5.5),'23','5.5 gives # pc'); B('Ex 10 far',dist(7.3,4.9),'30','4.9 gives # pc'); B('Ex 10 %',(dist(7.3,5.2)-24)/24*100,'10','only about #%'); t('Ex 10 inside',dist(7.3,5.5)<24<dist(7.3,4.9))
+print('-- exercise')
+given("['P','1.9','26'],['Q','2.1','180'],['R','2.0','8.1'],['S','2.2','61']")
+q1={'P':(1.9,26),'Q':(2.1,180),'R':(2.0,8.1),'S':(2.2,61)}; M1={k:absm(*v) for k,v in q1.items()}
+t('1a P looks brightest',min(q1,key=lambda k:q1[k][0])=='P'); t('1b Q brightest M',min(M1,key=M1.get)=='Q'); t('1c only R has M dimmer than m',[k for k in q1 if M1[k]>q1[k][0]]==['R'])
+for k,n,s in (('P','-0.2','P #, Q'),('Q','-4.2','Q #, R'),('R','2.5','R # and'),('S','-1.7','S #.)')): c('1 M of '+k,M1[k],n,s)
+c('2c rad',arc,'4.85e-6','= # rad {M}; distance'); c('2c AU',1/arc,'2.06e5','= # AU {M} (accept')
+c('3b',1.52*pc,'4.68e16','= # m {M}. (Or'); c('3b other',1.52*AU/arc,'4.70e16','= # m)'); c('3c',14/1.52,'9.2','14 ÷ 1.52 = #')
+c('4a',8.2e3*3.26,'2.7e4','= # ly'); c('4b',8.2e3*pc,'2.5e20','= # m {M}<br><b>c</b>'); c('4c d',1.3*pc,'4.0e16','= # m {M}; <i>t</i>'); c('4c t',1.3*pc/c0,'1.3e8','= # s {M}. (Or'); c('4c ly',1.3*3.26,'4.24','3.26 = # years'); c('4c other',1.3*3.26*yr,'1.3e8','= # s {M}. (Or')
+s5=[2.6,3.5,4.2,5.3,6.2]; given("'2.6','3.5','4.2','5.3','6.2'"); t('5b two in city, four at dark site',(sum(x<4 for x in s5),sum(x<=6 for x in s5))==(2,4))
+c('5c',K**(6.2-2.6),'27','3.6</sup> = #'); c('5d',K**(5.3-2.6),'12','2.7</sup> = # times'); t('5d magnitudes are about 2 to 1',abs(5.3/2.6-2)<.1)
+c('6b ratio',4.1/2.3,'1.78','2.3 = #'); c('6b x',mags(4.1/2.3),'0.63','log 2.51 = # {M}; <i>m</i> = 3.0'); c('6b m',3+mags(4.1/2.3),'3.6','0.63 = #')
+c('7a x',mags(150),'5.4','log 2.51 = # {M}; <i>m</i> = 1.4'); c('7a m',1.4+mags(150),'6.8','5.4 = #'); c('7c x',mags(2),'0.75','<i>x</i> = #, so the pair'); c('7c m',6.4-mags(2),'5.6','0.75 = #'); t('7c visible, single star not',6.4-mags(2)<6<6.4)
+c('8b d',365/3.26,'112','3.26 = # pc'); c('8b M',absm(2.9,365/3.26),'-2.3','{M} = # {M}. If'); c('8b in ly',absm(2.9,365),'-4.9','If you got #'); c('8c',dist(6.8,.9),'150','5.9 ÷ 5</sup> = # {M} pc'); c('8c ly',dist(6.8,.9)*3.26,'490','such as # ly'); c('8c m',dist(6.8,.9)*pc,'4.7e18','or # m.)'); c('8c ln',10*exp(5.9/5),'33','If you got #, you used'); c('8c swapped',dist(.9,6.8),'0.66','If you got #, you swapped')
+c('9a',K**13,'1.6e5','13.0</sup> = #'); m9=-8.9+5*log10(.85e6/10); c('9b',m9,'15.7','{M} = # (accept 15.8)'); c('9c',dist(17.5,-8.9),'1.9e6','5.28</sup> = # pc'); c('9c power',26.4/5,'5.28','10<sup>#</sup>')
+M10=absm(20.6,16e6); c('10a',M10,'-10.4','{x10(6)}) = #'); c('10b difference',4.8-M10,'15.2','(−10.4) = #'); c('10b',K**(4.8-M10),'1.2e6','about # stars'); c('10b from −10',K**14.8,'8e5','(Accept # from'); c('10b with rounded difference',K**15.2,'1.2e6','about # stars')
+d11=dist(9.6,4.1); c('11a',d11,'126','<i>d</i> = # pc'); c('11a ratio',d11/52,'2.4','It is # times'); m11=4.1+5*log10(5.2); c('11c m',m11,'7.68','log 5.2 = #'); c('11c dm',9.6-m11,'1.92','7.68 = #'); c('11c ratio',K**(9.6-m11),'5.9','1.92</sup> = # times'); c('11c fraction',1/K**(9.6-m11),'0.17','5.9 = #'); c('11c %',100*(1-1/K**(9.6-m11)),'83','stops #%')
+given("['X','4.8','−0.6'],['Y','7.9','2.5'],['Z','5.1','1.2']"); c('12a',dist(5.1,1.2),'60','3.9 ÷ 5</sup> = # pc'); c('12b X',dist(4.8,-.6),'120','both are # pc'); c('12b Y',dist(7.9,2.5),'120','both are # pc'); d12=dist(5.4,0); an=radians(.030); c('12c rad',an,'5.24e-4','= # rad'); c('12c pc',d12*an,'0.063','= # pc'); c('12c AU',d12*an*2.06e5,'1.3e4','= # AU'); c('12d near',dist(5.3,0),'115','distance from # pc'); c('12d far',dist(5.5,0),'126','to # pc {M}. One')
+c('13a baseline',47*AU,'7.05e12','= # m and'); c('13a distance',4.2*ly,'3.973e16','= # m (or both'); a13=47*AU/(4.2*ly); c('13a rad',a13,'1.77e-4','= # rad'); c('13a deg',degrees(a13),'0.010','rad {M} = #°'); d13=47*AU/5e-6; c('13b',d13,'1.4e18','{M} = # {M} m'); c('13b pc',d13/pc,'46','accept # pc'); c('13b ly',d13/ly,'150','or # ly')
+tot=1+1/K**.8; c('Ch a',1/K**.8,'0.479','0.80</sup> = #'); c('Ch a total',tot,'1.48','0.479 = #'); c('Ch b x',mags(tot),'0.425','<i>x</i> = #'); Mp=1.30-mags(tot); c('Ch b M',Mp,'0.875','0.425 = #'); c('Ch b d',dist(4.2,Mp),'46','0.875) ÷ 5</sup> = # pc'); c('Ch c d',dist(4.2,1.3),'38','1.30) ÷ 5</sup> = # pc'); c('Ch c %',100*(1-dist(4.2,1.3)/dist(4.2,Mp)),'18','× 100 = #%')
+print('differences in this section:', bad); total += bad
+
+
+# ===================== 9.6 Black-body radiation and stars
+print('\n===== 9.6 Black-body radiation and stars')
+from math import *
+import math
+S=src('defs_96.py')+src('ans_96.py'); T=src('body_96.py'); bad=0
+clean=lambda s:s.replace('&nbsp;',' ').replace('&ensp;',' ').replace('&emsp;',' ')
+S,T=clean(S),clean(T)
+def forms(n):
+    if 'e' not in n: return [n.replace('-','−')]
+    a,b=n.split('e'); return [f'{a}{{x10({b})}}',f'{a} × 10<sup>{b.replace("-","−")}</sup>']
+def c(name,calc,n,snip,where=S,tol=0):
+    # n is the value as printed; the snippet ties it to the place in the book where it is printed
+    global bad
+    m,_,e=n.partition('e'); k=float('1e'+(e or '0')); m=m.replace(' ','')
+    dp=len(m.split('.')[1]) if '.' in m else -(len(m)-len(m.rstrip('0'))) if '.' not in m and m.endswith('0') else 0
+    near=abs(calc/k-float(m))<=.5*10**-dp*(1+1e-6)+tol
+    there=any(snip.replace('#',f) in where for f in forms(n))
+    ok=near and there; bad+=not ok
+    print('ok  ' if ok else 'DIFF',name,f'calculated {calc:.6g}, book {n}','' if there else '(NOT FOUND IN SOURCE)')
+def t(name,ok):
+    global bad
+    bad+=not ok; print('ok  ' if ok else 'DIFF',name)
+def given(*l,where=S):
+    global bad
+    for x in l:
+        ok=clean(x) in where; bad+=not ok
+        if not ok: print('DIFF data not in source:',x)
+c0,G,AU,ly,pc=3.00e8,6.67e-11,1.50e11,9.46e15,3.08e16; sig,W,RS=5.67e-8,2.9e-3,6.96e8; K=2.51
+arc=radians(1/3600)
+dist=lambda m,M:10*10**((m-M)/5)
+absm=lambda m,d:m-5*log10(d/10)
+mags=lambda ratio:log10(ratio)/log10(K)
+power=lambda r,T:sig*4*pi*r**2*T**4
+def B(name,calc,n,snip,tol=0): c(name,calc,n,snip,T,tol)
+exec(S[S.index('def f96_pl'):S.index('def f96_set')])
+peak=lambda f:max(range(100,2000),key=f)
+print('-- figures')
+for Tk in (6000,5000,4000,4500,4800,3900,2.9e6/350,2.9e6/450): t(f'curve for {Tk:.0f} K peaks where Wien says',abs(peak(f96_rel(Tk,9))-W*1e9/Tk)<=1)
+t('hotter curve is higher everywhere',all(f96_rel(6000,9,6000)(x)>f96_rel(5000,9,6000)(x)>f96_rel(4000,9,6000)(x) for x in range(100,2001,10)))
+area=lambda Tk:sum(f96_rel(Tk,9,6000)(x) for x in range(50,60000,5))
+t('area under the curve goes as T^4',abs(area(6000)/area(4000)/(1.5**4)-1)<.01)
+g=lambda l:f96_rel(6000,9)(l)*exp(-420/l); t('dust moves the peak to a longer wavelength and lowers it',peak(g)>peak(f96_rel(6000,9)) and g(peak(g))<9)
+given('f96_one(4500,(0,200,8),10,u=4)',"f96_axes(4800,'600','nm',312)",where=T); given('f96_one(2.9e6/350,(0,100,10),10)',"f96_axes(3900,'740','nm',400)","((2.9e6/450,","(5000,G9R,'time 2'")
+print('-- teaching')
+B('Sun peak',W/5800*1e9,'500','peaks near # nm')
+given('is 725 nm','is 12 500 K',where=T); B('Ex Wien a',W/725e-9,'4.0e3','= # K'); B('Ex Wien b',W/12500,'2.3e-7','= # m\''); B('Ex Wien b nm',W/12500*1e9,'230','# nm is shorter')
+B('Ex sketch m',W/4800,'6.0e-7','= # m<br> = 600'); B('Ex sketch nm',W/4800*1e9,'600','= # nm\'')
+B('Ex read T',W/640e-9,'4530','} = # K'); B('Ex read low',W/660e-9,'4390','gives # K to'); B('Ex read high',W/620e-9,'4680','to # K.'); t('Ex read 4500 inside',620<W/4500*1e9<660)
+B('Ex Sun P',power(RS,5800),'3.9e26','= # W'); B('doubling T',2**4,'16','</sup> = # times the power')
+r5=12**2*(4200/5800)**4; B('Ex ratio T part',(4200/5800)**4,'0.275','144 × #'); B('Ex ratio',r5,'40','0.275 = #'); rD=sqrt(3.1e29/(4*pi*sig*3600**4)); B('Ex radius',rD,'5.1e10','<i>r</i> = # m'); t('Ex radius back to power',abs(power(rD,3600)/3.1e29-1)<1e-9)
+given('−1.8 (G) and 3.4 (H)',where=T); B('Ex larger ratio',K**5.2,'120','5.2</sup> = #'); B('Ex larger radii',sqrt(K**5.2),'11','√120 = #'); t('Ex larger same from rounded value',round(sqrt(120))==11)
+IE=3.8e26/(4*pi*AU**2); B('Ex intensity Earth',IE,'1340','= # {si("W m^-2")}\''); B('Ex intensity Mars',IE/1.52**2,'580','<i>I</i> = # {si'); t('Ex Mars from rounded value',round(1340/1.52**2,-1)==580)
+Pp=power(.42*RS,3400); B('Ex planet P',Pp,'8.14e24','= # W'); dA=sqrt(Pp/3.8e26); B('Ex planet AU',dA,'0.146','AU = # AU'); B('Ex planet m',dA*AU,'2.2e10','= # m'); t('Ex planet: intensity equals the Earth value',abs(Pp/(4*pi*(dA*AU)**2)/IE-1)<1e-9)
+given("['J','7200',f'1.2{x10(9)}','4.6'],['L','5600',f'9.2{x10(8)}','6.2']",where=T); PJ,PL=power(1.2e9,7200),power(9.2e8,5600)
+B('Ex pair P_J',PJ,'2.76e27','each power: # W'); B('Ex pair P_L',PL,'5.93e26','and # W'); B('Ex pair ratio',PJ/PL,'4.6',"= #','1 mark: J gives"); iJ=K**1.6; B('Ex pair intensity',iJ,'4.4','1.6</sup> = #'); B('Ex pair 4.65',PJ/PL,'4.65','Here it is # ÷'); B('Ex pair 4.36',iJ,'4.36','÷ # ='); B('Ex pair d squared',PJ/PL/iJ,'1.07','4.36 = #'); B('Ex pair d',sqrt(PJ/PL/iJ),'1.03','is # times'); B('Ex pair %',100*(sqrt(PJ/PL/iJ)-1),'3','only #% different')
+print('-- exercise')
+c('1a',W/10500,'2.8e-7','{M} = # m'); c('1b',W/.83e-6,'3500','{M} = # K')
+c('3a m',W/3900,'7.4e-7','= # m (740'); c('3a nm',W/3900*1e9,'740','(# nm or'); c('3b',W/7800*1e9,'370','(# nm, half'); c('3c',(7800/3900)**4,'16','</sup> = # times')
+c('4a T',W/350e-9,'8300','} = # K (accept'); c('4a low',W/360e-9,'8060','accept # K to 8530'); c('4a high',W/340e-9,'8530','8060 K to # K'); c('4b m',W/8500,'3.41e-7','= # m = 341'); c('4b nm',W/8500*1e9,'341','m = # nm'); t('4b within reading range',340<=W/8500*1e9<=360); t('4b difference is less than 3%',100*(8500/(W/350e-9)-1)<3 and 100*(8500/8300-1)<3 and 'differ by less than 3%' in S)
+c('5a T1',W/450e-9,'6400','<i>T</i> = # K (accept 6170'); c('5a T1 low',W/470e-9,'6170','accept # K'); c('5a T1 high',W/430e-9,'6740','to # K'); c('5a T2',W/580e-9,'5000','<i>T</i> = # K (accept 4830'); c('5a T2 low',W/600e-9,'4830','accept # K'); c('5a T2 high',W/560e-9,'5180','to # K')
+r5=lambda T2,T1:1.08**2*(T2/T1)**4; c('5c',r5(W/580e-9,W/450e-9),'0.42','{M} = # (accept'); c('5c low',r5(W/600e-9,W/430e-9),'0.31','accept # to'); c('5c high',r5(W/560e-9,W/470e-9),'0.58','0.31 to #'); c('5c with rounded T',r5(5000,6440),'0.42','{M} = # (accept')
+T6=W/340e-9; c('6a',T6,'8500','{M} = # K {M}<br><b>b</b> The dust'); c('6c ratio',(9800/T6)**2,'1.32','</sup> = # {M}; the calc'); c('6c %',100*((9800/T6)**2-1),'32','radius is #%'); c('6c from 8500',100*((9800/8500)**2-1),'33','accept #%')
+given('J is −5.1 and the absolute magnitude of K is 10.4'); c('7b',K**15.5,'1.57e6','{M} = # {M}; <i>P'); c('7b radii',sqrt(K**15.5),'1.3e3','= # {M}<br><b>c</b> The abs')
+given("['E','8100','0.9','7.2'],['F','8300','1.7','410'],['G','8200','3.6','29']"); ME,MF,MG=absm(.9,7.2),absm(1.7,410),absm(3.6,29); t('8a F has the greatest power',MF<min(ME,MG)); t('8a F is the largest by calculation',K**(-MF)/8300**4>max(K**(-ME)/8100**4,K**(-MG)/8200**4)); c('8b',MF,'-6.4','{M} = # {M}'); t('8c M of G is 1.3',round(MG,1)==1.3)
+c('8c difference',1.3+6.4,'7.7','(−6.4) = #'); c('8c powers',K**7.7,'1.2e3','7.7</sup> = #'); c('8c radii',sqrt(K**7.7),'35','}) = # (accept'); t('8c other routes are 33 to 35',all(33<=sqrt(x)<=35 for x in (K**(MG-MF),K**7.6,1200,K**(1.3-MF)))); c('8d',(8300/8200)**4,'1.05','</sup> = # {M}. This'); c('8d %',100*((8300/8200)**2-1),'2','only about #%')
+c('9a',power(2.1e11,3650),'5.6e30','{M} = # W'); c('9b',power(2.1e11,3650)/power(RS,5800),'1.4e4','{M} = # {M}. (Or'); T9=3650*sqrt(2.1e11/5.4e10); c('9c',T9,'7198','= # K'); t('9c same power',abs(power(5.4e10,T9)/power(2.1e11,3650)-1)<1e-9); c('9d first',W/3650,'7.95e-7','= # m and'); c('9d second',W/T9,'4.03e-7','= # m {M}'); c('9d change',W/3650-W/T9,'3.9e-7','by # m')
+given("'0.72','1.00','1.52'","'2620','1360','590'"); q=[(.72,2620),(1,1360),(1.52,590)]
+for (x,y),n in zip(q,('1358','1360','1363')): c(f'10a at {x} AU',x*x*y,n,'#')
+t('10a within about 0.4%',(1363.136-1358.208)/1360<.0045); c('10b',1360/5.2**2,'50','<i>I</i> = # {si'); c('10c',.28*1360/5.2**2*60,'840','{M} = # W'); c('10c intermediate',1360/5.2**2,'50.3','0.28 × # ×')
+c('11a Earth',IE,'1344','= # {si("W m^-2")} {M}. At the'); c('11a planet',.92*IE,'1236','1344 = #'); c('11a d',.032*AU,'4.8e9','= # m, so'); P11=.92*IE*4*pi*(.032*AU)**2; c('11a P',P11,'3.6e23','= # W {M}'); c('11a P 3 sf',P11,'3.58e23','{fr("#"'); c('11a short route',3.8e26*.92*.032**2,'3.58e23','{fr("#"'); r11=sqrt(P11/(4*pi*sig*2900**4)); c('11a r',r11,'8.4e7','<i>r</i> = # m')
+P1=power(3.1e9,5200); d=40*pc; P2=1.1e-10*4*pi*d*d; c('12a P1',P1,'5.01e27','= # W {M}. <i>d'); c('12a d',d,'1.232e18','= # m {M}'); c('12a P2',P2,'2.10e27','= # W {M}. Ratio'); c('12a ratio',P1/P2,'2.39','2.10 = #'); c('12b T ratio',(5200/4200)**4,'2.35','</sup> = #, which'); PX=power(3.1e9,4200); c('12b P at 4200',PX,'2.13e27','gives # W'); c('12b d ratio',(52/40)**2,'1.69','</sup> = #, which'); PY=P2*1.69; c('12b P at 52 pc',PY,'3.5e27','gives # W'); c('12b agreement %',100*(PX/P2-1),'2','within about #%'); c('12b factor',P1/PY,'1.4','factor of #'); c('12b d needed',40*sqrt(P1/P2),'62','to be # pc')
+given("['U','6800',f'1.1{x10(9)}','5.3'],['V','4300',f'6.0{x10(8)}','8.6'],['W','4800',f'8.2{x10(9)}','5.9']"); U,V,X=power(1.1e9,6800),power(6e8,4300),power(8.2e9,4800)
+c('13 U',U,'1.8e27','U # W'); c('13 V',V,'8.8e25','V # W'); c('13 W',X,'2.5e28','W # W'); c('13 U/V power',U/V,'21','U is # times that of V'); c('13 U/V brightness',K**3.3,'21','3.3</sup> = # times'); c('13 U/W brightness',K**.6,'1.7','0.6</sup> = # times'); c('13 W/U power',X/U,'14','W is # times that of U'); c('13 13.8',X/U,'13.8','= # × 1.74'); c('13 1.74',K**.6,'1.74','13.8 × # ='); c('13 d squared',X/U*K**.6,'24','1.74 = #'); c('13 d',sqrt(X/U*K**.6),'4.9','W is # times as far away'); t('13 U and V same distance to 1%',abs(sqrt(U/V/K**3.3)-1)<.01)
+TE=(1340/(4*sig))**.25; c('Ch b T4',TE**4,'5.91e9','} = #, so'); c('Ch b',TE,'277','<i>T</i> = # K'); c('Ch b peak',W/TE,'1.0e-5','277 = # m')
+print('differences in this section:', bad); total += bad
+
+
+# ===================== 9.7 Spectral classes
+print('\n===== 9.7 Spectral classes')
+import math, re
+bad=0
+D,B,A_=src('defs_97.py'),src('body_97.py'),src('ans_97.py')
+def chk(name,calc,book,text,s=None):
+    # book is the number as printed; its own decimal places set the rounding
+    global bad
+    dp=len(book.split('.')[1]) if '.' in book else 0
+    n=float(book); z=len(book)-len(book.rstrip('0')) if dp==0 else 0
+    r=round(calc/10**z)*10**z if dp==0 else round(calc,dp)
+    where=D if text=='D' else B if text=='B' else A_
+    ok=abs(r-n)<1e-9 and (s or book) in where; bad+=not ok
+    print(f'{"ok  " if ok else "DIFF"} {name}: calculated {calc:.6g}, book {book}')
+def yes(name,cond):
+    global bad
+    bad+=not cond; print(f'{"ok  " if cond else "DIFF"} {name}')
+W=2.9e-3; h,c,e=6.63e-34,3.00e8,1.60e-19
+spec=[('O',25000,50000,'blue','He+ He H'),('B',11000,25000,'blue','He H'),('A',7500,11000,'blue-white','H M+'),('F',6000,7500,'white','M+'),('G',5000,6000,'yellow-white','M+ M'),('K',3500,5000,'orange','M'),('M',0,3500,'red','M TiO')]
+cls=lambda T:next(s[0] for s in spec if s[1]<=T<s[2])
+import pathlib
+sp=(PAPERS.parent/'spec.md').read_text(encoding='utf-8')
+rows=[[x.strip() for x in l.strip('|').split('|')] for l in sp.splitlines() if re.match(r'\| [OBAFGKM] \|',l)]
+norm=lambda t:re.sub(r'<[^>]+>','',t).replace('&nbsp;',' ').replace('&lt;','<').replace('&amp;','&').replace('⁺','+')
+bk=norm(B).replace("','",' | ')
+for r in rows: yes('table row '+r[0]+' as in the specification',' | '.join(norm(x) for x in r) in bk)
+yes('seven rows in the specification table',len(rows)==7)
+chk('Example V temperature',W/620e-9,'4680','B'); yes('Example V class K',cls(W/620e-9)=='K')
+chk('Example W temperature',W/935e-9,'3102','B'); yes('Example W class M over the accepted readings',all(cls(W/(x*1e-9))=='M' and abs(W/(x*1e-9)-3100)<110 for x in (905,935,965)) and 'from 905 to 965&nbsp;nm' in B)
+E={1:-13.6,2:-3.40,3:-1.51,4:-.85,5:-.54,6:-.38}
+for n,l in ((3,656),(4,486),(5,434),(6,410)): yes(f'level diagram 2 to {n}: {h*c/((E[n]-E[2])*e)*1e9:.0f} nm against {l} nm',abs(h*c/((E[n]-E[2])*e)*1e9-l)<4 and str(l) in D)
+yes('visible photons cannot excite from the ground state',h*c/400e-9/e<E[2]-E[1]); yes('text: visible photons about 2 to 3 eV',1.7<h*c/700e-9/e<2 and 3<h*c/400e-9/e<3.2)
+yes('text: Sun class G',cls(5800)=='G')
+opt={'A':('A','blue-white','He H'),'B':('F','white','M+'),'C':('K','orange','M+'),'D':('M','red','H TiO')}
+right=[k for k,v in opt.items() if any((s[0],s[3],s[4])==v for s in spec)]; yes(f'Q1 one correct option {right}',right==['B'] and "f'<b>B</b> {M} A: the lines" in D)
+yes('Q2a classes',[cls(T) for T in (3200,6600,8900,28000)]==['M','F','A','O'] and 'P is class M and Q is class F' in D and 'R is class A and S is class O' in D)
+chk('Q3a',W/470e-9,'6170','D'); chk('Q3c 490 nm',W/490e-9,'5920','D'); chk('Q3c 450 nm',W/450e-9,'6440','D')
+yes('Q3 classes',[cls(W/(x*1e-9)) for x in (470,490,450)]==['F','G','F'])
+dE=E[5]-E[2]; chk('Q4a energy eV',dE,'2.86','D'); chk('Q4a energy J /1e-19',dE*e/1e-19,'4.58','D'); chk('Q4a wavelength /1e-7',h*c/(dE*e)/1e-7,'4.35','D'); chk('Q4a wavelength nm',h*c/(dE*e)*1e9,'435','D'); chk('Q4b gap',E[2]-E[1],'10.2','D')
+T5=[4200,5700,9600,17000,38000]; d5=[3,12,60,35,8]; SB=dict(eval(re.search(r' S=(\[\(-.5.*\])',D)[1])); yes('sketch: Balmer lines stronger in class B than in class F',SB[1]>1.5*SB[3] and SB[.5]>SB[3.5] and SB[1.5]>SB[2.5] and max(SB,key=SB.get)==1.95); yes('Q5 classes',[cls(T) for T in T5]==['K','G','A','B','O']); yes('Q5a strongest is class A',cls(T5[d5.index(max(d5))])=='A')
+yes('Q5c 20% crossed twice',[(d5[i]-20)*(d5[i+1]-20)<0 for i in range(4)]==[False,True,False,True])
+chk('Q6a',W/535e-9,'5400','D'); chk('Q6a low',W/555e-9,'5230','D','accept 5230 to'); chk('Q6a high',W/515e-9,'5630','D','to 5630&nbsp;K'); yes('Q6a accepted wavelengths printed','accept 515 to 555&nbsp;nm' in D); yes('Q6 hydrogen dips drawn at every wavelength in the table and weaker than the labelled ones',all(f'({x},.1' in re.search(r'def f97_g\(\):\n(.*)',D)[1] for x in (434,486,656))); yes('Q6 whole accepted range is class G',cls(W/555e-9)==cls(W/515e-9)=='G')
+yes('Q6 drawn peak inside the accepted range',515<2898/5400*1e3<555 and 'f97_star(5400,D)' in D)
+chk('Q7 limit',W/350e-9,'8300','D'); yes('Q7 classes allowed by the shape',[s[0] for s in spec if s[2]>W/350e-9]==['O','B','A']); yes('Q7 drawn temperature is class B, peak not on the graph',cls(18000)=='B' and W/18000<350e-9 and 'f97_star(18000,F97_B)' in D)
+yes('Q7 dips drawn are H and He only',sorted(int(x) for x in re.findall(r'\((\d{3}),\.',re.search(r'F97_B=\[(.*)\]',D)[1]))==[410,434,447,486,588,656,668])
+chk('Q9b',W/640e-9,'4530','D'); yes('Q9 classes',cls(W/640e-9)=='K')
+L=h*c/(10.2*e); chk('Challenge energy /1e-18',10.2*e/1e-18,'1.63','A'); chk('Challenge wavelength /1e-7',L/1e-7,'1.22','A'); chk('Challenge T',W/1.22e-7,'23800','A','23&nbsp;800'); yes('Challenge class B',cls(W/L)=='B')
+chk('Challenge peak at 5000 K',W/5000*1e9,'580','A'); chk('Challenge peak at 3500 K',W/3500*1e9,'830','A')
+print('differences in this section:', bad); total += bad
+
+
+# ===================== 9.8 The Hertzsprung-Russell diagram
+print('\n===== 9.8 The Hertzsprung-Russell diagram')
+import math, re
+bad=0
+D,B,A_=src('defs_98.py'),src('body_98.py'),src('ans_98.py')
+def chk(name,calc,book,text,s=None):
+    # book is the number as printed; its own decimal places set the rounding
+    global bad
+    dp=len(book.split('.')[1]) if '.' in book else 0
+    n=float(book); z=len(book)-len(book.rstrip('0')) if dp==0 else 0
+    r=round(calc/10**z)*10**z if dp==0 else round(calc,dp)
+    where=D if text=='D' else B if text=='B' else A_
+    ok=abs(r-n)<1e-9 and (s or book.replace('-','−')) in where; bad+=not ok
+    print(f'{"ok  " if ok else "DIFF"} {name}: calculated {calc:.6g}, book {book}')
+def yes(name,cond):
+    global bad
+    bad+=not cond; print(f'{"ok  " if cond else "DIFF"} {name}')
+cls=lambda T:'OBAFGKM'[next(i for i,x in enumerate((25000,11000,7500,6000,5000,3500,0)) if T>=x)]
+G={}; exec('import math\n'+D[D.index('F98_EDGE='):D.index('def f98_hr(')],G)
+MS=G['F98_MS']
+def ms(T):
+    (a,m),(b,n)=next((p,q) for p,q in zip(MS,MS[1:]) if p[0]>=T>=q[0]); return m+(n-m)*math.log(a/T)/math.log(a/b)
+def inside(T,M,P):
+    X=G['f98_px']('class',0,700); q=[(X(t),m) for t,m in P]; x=X(T); r=False
+    for (x1,y1),(x2,y2) in zip(q,q[1:]+q[:1]):
+        if (y1>M)!=(y2>M) and x<(x2-x1)*(M-y1)/(y2-y1)+x1: r=not r
+    return r
+def typ(T,M):
+    if inside(T,M,G['F98_WD']): return 'w'
+    if inside(T,M,G['F98_G']): return 'g'
+    if inside(T,M,G['F98_SG']): return 's'
+    return 'm' if abs(M-ms(T))<1.3 else '?'
+yes('Sun: class G on the main sequence',cls(5800)=='G' and typ(5800,4.8)=='m')
+yes('class edges in the figure',G['F98_EDGE'][1:-1]==[25000,11000,7500,6000,5000,3500])
+yes('regions stay on the axes',all(-10<=m<=15 and 2500<T<50000 for k in ('F98_MS','F98_G','F98_SG','F98_WD') for T,m in G[k]))
+P=sum(G['F98_P'],[]); yes('path never enters the supergiants',not any(inside(T,M,G['F98_SG']) for T,M in P)); yes('path passes giants then white dwarfs',any(inside(*p,G['F98_G']) for p in G['F98_P'][1]) and inside(*P[-1],G['F98_WD'])); yes('path starts right of the Sun and reaches it',P[0][0]<3500 and G['F98_P'][0][-1]==(5800,4.8))
+yes('text: class K main sequence about +6 to +10',5.5<ms(4999)<6.6 and 9.5<ms(3501)<11); yes('text: class B main sequence brighter than about 0',ms(11001)<.35)
+yes('Example V and W',(cls(4600),typ(4600,.4),cls(15000),typ(15000,11.5))==('K','g','B','w')); yes('Example U on the main sequence',typ(4600,7.4)=='m')
+r=2.51**(7.4-.4); chk('Example power ratio',r,'628','B','= 628'); chk('Example radius ratio',r**.5,'25','B','√628 = 25')
+rad=lambda T,M:(2.51**(4.8-M))**.5*(5800/T)**2
+yes('Q1 star H is class G and above the main sequence',cls(5800)=='G' and ms(5800)+.2>4); chk('Q1a area ratio',10**2,'100','D'); chk('Q1a',4.8-5*math.log10(100)/2,'-0.2','D','= −0.2')
+yes('100 is 5 magnitudes at 2.51 each',abs(math.log(100)/math.log(2.51)-5)<.01)
+yes('Q6 points',(cls(3800),typ(3800,-.5),typ(16000,10.3))==('K','g','w')); f=4.8+.5; chk('Q6b difference',f,'5.3','D','= 5.3 {M}'); chk('Q6b power',2.51**f,'131.3','D','= 131.3 {M}'); chk('Q6b area from the printed ratio',131.3*(5800/3800)**4,'713','D'); chk('Q6b area from 131',131*(5800/3800)**4,'711','D','accept 711'); a=2.51**f*(5800/3800)**4; chk('Q6b area',a,'713','D','= 713 {M}'); chk('Q6b radius',a**.5,'27','D','√713 = 27'); yes('Q6b same answer from rounded 131',round((131*(5800/3800)**4)**.5)==27)
+chk('Q6c difference',10.3-4.8,'5.5','D','5.5 magnitudes'); chk('Q6c power',2.51**5.5,'160','D','= 160 times'); yes('Q6c smaller at R',rad(16000,10.3)<.05)
+dots=[tuple(map(float,x)) for x in re.findall(r'f98_dot\(X,Y,([\d.]+),(-?[\d.]+),',D)]
+S={'W':(18000,-2.2,'B','m'),'X':(3900,-.4,'K','g'),'Y':(12500,11.4,'B','w'),'Z':(3100,12.0,'M','m')}
+for k,(T,M,cl,t) in S.items(): yes(f'Q8 star {k}: class {cl}, type {t}, radius {rad(T,M):.3g} Sun',cls(T)==cl and typ(T,M)==t and f'{abs(M)}' in D and (T,M) in dots)
+yes('Q8c Y smaller than Z',rad(12500,11.4)<rad(3100,12.0))
+q=40**2*(4100/5800)**4; chk('Q9b factor',(4100/5800)**4,'0.2497','D','1600 × 0.2497 = 399.5'); chk('Q9b printed product',1600*.2497,'399.5','D'); chk('Q9b',q,'399.5','D','= 399.5 {M}'); x=math.log10(q)/math.log10(2.51); chk('Q9c difference',x,'6.5','D','= 6.5 {M}'); chk('Q9c magnitude',4.8-x,'-1.7','D','−1.7 {M}'); yes('Q9 U class K giant',cls(4100)=='K' and typ(4100,4.8-x)=='g')
+s=3.0e-3*(5800/13000)**4; chk('Q9d ratio squared /1e-4',s/1e-4,'1.19','D','= 1.19{x10(-4)}'); chk('Q9d ratio',s**.5,'0.0109','D','= 0.0109'); R=s**.5*6.96e8; chk('Q9d radius /1e6',R/1e6,'7.6','D','= 7.6{x10(6)}'); yes('Q9 V class B white dwarf, Earth-sized',cls(13000)=='B' and typ(13000,4.8-math.log10(3e-3)/math.log10(2.51))=='w' and 1<R/6.37e6<1.3)
+CL=G.get('F98_CL') or eval(re.search(r'F98_CL=(\[.*\])',D)[1]); yes('Q10 cluster follows the main sequence at m − M = 6.2',all(abs(m-6.2-ms(T))<.9 for T,m in CL) and (5800,11.0) in CL)
+d=lambda m:10*10**((m-4.8)/5); chk('Q10b',d(11.0),'174','D','= 174'); chk('Q10b low',d(10.9),'166','D','accept 166'); chk('Q10b high',d(11.1),'182','D','to 182')
+yes('Q10c Z',cls(4500)=='K' and typ(4500,6.8-6.2)=='g'); chk('Q10c absolute magnitude',6.8-6.2,'0.6','D','= +0.6'); yes('Q10c class K main sequence about 13.5, more than 6 dimmer',dict(CL)[4500]==13.5 and 13.5-6.8>6)
+yes('Q7 white dwarfs hotter and dimmer than the Sun, class M main sequence exists',all(T>5800 and M>4.8 for T,M in G['F98_WD']) and ms(3200)>10)
+chk('Q5b factor',(16000/8000)**4,'16','D','= 16 {M}'); x=math.log10(16)/math.log10(2.51); chk('Q5b change',x,'3.0','D'); chk('Q5b new',10.1+x,'13.1','D','= +13.1 {M}'); yes('Q5b in the white dwarf region',typ(16000,10.1)=='w' and typ(8000,13.1)=='w')
+chk('Challenge a',4.8-x,'1.8','A','= 1.8.'); g=(4.8-x)+.2; chk('Challenge b',g,'2.0','A','This is 2.0 magnitudes'); chk('Challenge c power',2.51**g,'6.2','A','= 6.2, which'); chk('Challenge c radius',2.51**(g/2),'2.5','A','√6.2 = 2.5'); yes('Challenge star on the main sequence',typ(11600,-.2)=='m'); yes('Challenge d',all(rad(T,ms(T))<1 for T in (5400,5000,4500,4000,3500,3000)))
+own=D[D.index('F98_EDGE='):D.index('6.8 − 6.2 = +0.6')]+B[B.index('id="r98"'):B.index('shows lines of equal radius')]; names=[m for m in re.findall(r'[Ss]tars? ([A-Z])\b',own)]+[t for t in re.findall(r"f98_dot\(X,Y,[-\d.]+,[-\d.]+,'(\w)'",own)]+re.findall(r"\('(\w)',\d+,",re.search('F98_ST=(.*)',D)[1]); yes(f'no star or point is named with a class letter: {sorted(set(names))}',not set(names)&set('OBAFGKM'))
+print('differences in this section:', bad); total += bad
+
+
+# ===================== 9.9 Supernovae, neutron stars and black holes
+print('\n===== 9.9 Supernovae, neutron stars and black holes')
+import math, re
+bad=0
+c,G,SUN,LY,AU=3.00e8,6.67e-11,1.99e30,9.46e15,1.50e11
+def chk(name,calc,printed,f='defs_99.py'):
+    # printed is the text exactly as it stands in the source, for example 5.7{x10(17)} or 38&nbsp;Mpc
+    global bad
+    m=re.search(r'−?\d+(?:\.\d+)?(?:&nbsp;\d{3})?',printed); num=m[0].replace('&nbsp;','').replace('−','-')
+    e=re.search(r'\{x10\((-?\d+)\)\}',printed); n=int(e[1]) if e else 0
+    dp=len(num.split('.')[1]) if '.' in num else 0
+    ok=abs(calc/10**n-float(num))<=.5*10**-dp*(1+1e-6) and printed in src(f); bad+=not ok
+    print('ok  ' if ok else 'DIFF',name,f'calculated {calc:.5g}, book {printed}')
+def say(name,ok):
+    global bad; bad+=not ok; print('ok  ' if ok else 'DIFF',name)
+def has(name,text,f='defs_99.py'): say(f'{name}: the source holds "{text}"',text in src(f))
+T='body_99.py'
+Rs=lambda m:2*G*m/c**2
+vol=lambda r:4/3*math.pi*r**3
+dpc=lambda m,M=-19.3:10**(1+(m-M)/5)
+esc=lambda m,r:math.sqrt(2*G*m/r)
+
+say('text 2.51^12 is about 60 000',round(2.51**12,-4)==60000); has('text','which is about 60&nbsp;000',T)
+m=1.4*SUN; V=vol(1.2e4)
+chk('Ex 1 mass',m,'2.786{x10(30)}',T); chk('Ex 1 volume',V,'7.238{x10(12)}',T); chk('Ex 1 density',m/V,'3.8{x10(17)}',T)
+chk('table Earth',esc(5.97e24,6.37e6),'1.1{x10(4)}',T); chk('table Sun',esc(SUN,6.96e8),'6.2{x10(5)}',T); chk('table neutron star',esc(m,1.2e4),'1.8{x10(8)}',T)
+say('text 3 km per solar mass',round(Rs(SUN)/1e3)==3)
+chk('Ex 2 mass',8.5*SUN,'1.69{x10(31)}',T); chk('Ex 2 radius',Rs(8.5*SUN),'2.5{x10(4)}&nbsp;m',T); chk('Ex 2 in km',Rs(8.5*SUN)/1e3,'25&nbsp;km is also correct',T)
+m=2.5e8*SUN; r=Rs(m)
+chk('Ex 3 mass',m,'4.98{x10(38)}',T); chk('Ex 3 radius',r,'7.37{x10(11)}&nbsp;m',T); chk('Ex 3 volume',vol(r),'1.68{x10(36)}',T); chk('Ex 3 density',m/vol(r),'3.0{x10(2)}',T)
+life=1.0e10*3.16e7; Esun=3.8e26*life
+chk('Ex 4 lifetime',life,'3.16{x10(17)}',T); chk('Ex 4 energy',Esun,'1.2{x10(44)}',T); chk('Ex 4 ratio',1.5e44/Esun,'1.2 times as much',T)
+chk('Ex 5 distance',dpc(14.7),'6.3{x10(7)}',T); chk('Ex 5 Mpc',dpc(14.7)/1e6,'63&nbsp;Mpc',T); has('Ex 5','apparent magnitude of 14.7',T)
+d=dpc(22.9); chk('Ex 6 distance',d,'2.75{x10(9)}',T); chk('Ex 6 percent',(d/2450e6-1)*100,'12% further away',T); has('Ex 6','2450&nbsp;Mpc away',T)
+
+chk('Q1b difference',-5.2+17.4,'12.2 {M}'); chk('Q1b factor',2.51**12.2,'7.5{x10(4)}')
+print('Q2 stages on the scales:')
+stage=[('supergiant',3600,-6.0),('1 hour',1.2e5,-15.0),('10 days',1.0e4,-17.5)]
+on=[(2500<=t<=50000,-10<=M<=15) for _,t,M in stage]
+say('Q2a temperature and magnitude tests',on==[(True,True),(False,False),(True,False)])
+for t in ("'3600','−6.0'","1.2{x10(5)}',\'−15.0\'","1.0{x10(4)}',\'−17.5\'"): has('Q2 data',t)
+planck=lambda T:1/(math.exp(6.63e-34*c/(550e-9*1.38e-23*T))-1)
+rad=lambda T,M:math.sqrt(10**((4.8-M)/2.5)*planck(5800)/planck(T))
+R=[rad(t,M) for _,t,M in stage]; print('   radius in solar radii at each stage:',[round(x) for x in R])
+v=(R[2]-R[1])*6.96e8/(10*86400); say(f'Q2 data fit an expanding star (mean speed {v:.1e} m/s, below c/10)',R[0]<R[2] and R[1]<R[2] and 1e6<v<c/10)
+m=1.6*SUN; r=1.1e4
+chk('Q3b mass',m,'3.18{x10(30)}'); chk('Q3b volume',vol(r),'5.58{x10(12)}'); chk('Q3b density',m/vol(r),'5.7{x10(17)}'); chk('Q3d radius',Rs(m),'4.7{x10(3)}'); chk('Q3d escape velocity',esc(m,r),'2.0{x10(8)}'); say('Q3d not a black hole',Rs(m)<r and esc(m,r)<c)
+say('Q4a class O',25000<=28000<=50000)
+a=(G*2*SUN*(5.4*3600)**2/(4*math.pi**2))**(1/3); t=2*8.5e6*5.4*3600/(2*math.pi*a); print(f'   Q4 eclipse by a white dwarf of radius 8500 km lasts about {t:.0f} s'); say('Q4 eclipse time is realistic',20<t<60); has('Q4','about 40&nbsp;s')
+m=21*SUN
+chk('Q5b mass',m,'4.18{x10(31)}'); chk('Q5b radius',Rs(m),'6.2{x10(4)}&nbsp;m'); chk('Q5b km',Rs(m)/1e3,'62&nbsp;km'); chk('Q5c c not squared',2*G*m/c,'1.9{x10(13)}')
+m=AU*c**2/(2*G); rho=m/vol(AU)
+chk('Q6a mass',m,'1.01{x10(38)}'); chk('Q6a solar masses',m/SUN,'5.1{x10(7)}'); chk('Q6b volume',vol(AU),'1.41{x10(34)}'); chk('Q6b density',rho,'7.2{x10(3)}')
+say('Q6c density falls by 4 when mass doubles',abs((2*m/vol(Rs(2*m)))/(m/vol(Rs(m)))-.25)<1e-9)
+chk('Q6d factor',math.sqrt(rho/1000),'2.68'); w=m*math.sqrt(rho/1000); chk('Q6d mass',w/SUN,'1.4{x10(8)}'); say('Q6d check: density of that black hole is 1000',abs(w/vol(Rs(w))-1000)<1e-6)
+T7=24*3.16e7; m=4*math.pi**2*3.2e14**3/(G*T7**2)
+chk('Q7a period',T7,'7.58{x10(8)}'); chk('Q7a mass',m,'3.37{x10(37)}'); chk('Q7a solar masses',m/SUN,'1.69{x10(7)}'); chk('Q7b radius',Rs(m),'5.0{x10(10)}&nbsp;m'); chk('Q7b from 1.7e7',Rs(1.7e7*SUN),'5.0{x10(10)}&nbsp;m')
+say('Q7c orbit is 6400 radii',round(3.2e14/Rs(m),-2)==6400); has('Q7c','6400 times'); print(f'   Q7 orbital speed {2*math.pi*3.2e14/T7:.2e} m/s'); say('Q7 speed well below c',2*math.pi*3.2e14/T7<c/50)
+chk('Q8b lifetime',life,'3.16{x10(17)}'); chk('Q8b energy',Esun,'1.2{x10(44)}'); chk('Q8b ratio',2.1e44/Esun,'1.7 times (accept'); say('Q8b ratio from the rounded energy is inside the range',1.7<=2.1/1.2<=1.8)
+
+ns={'math':math}; exec(src('defs_99.py')[src('defs_99.py').index('F99_LC='):src('defs_99.py').index('def f99_arr')],ns); M=ns['f99_M']
+def when(target,a,b):
+    for _ in range(60):
+        k=(a+b)/2
+        if M(k)<target: a=k
+        else: b=k
+    return a
+ts=[i/10 for i in range(-180,3001)]; rate=[(M(t+.1)-M(t))/.1 for t in ts[:-1]]
+say('light curve peak −19.3 at time 0',min(ts,key=M)==0 and abs(M(0)+19.3)<1e-9)
+say('light curve has one peak',all(r<=1e-9 for t,r in zip(ts,rate) if t<-.05) and all(r>=-1e-9 for t,r in zip(ts,rate) if t>=0))
+say(f'rise steeper than the steepest fall ({-min(rate):.2f} against {max(rate):.2f} magnitudes per day)',-min(rate)>max(rate))
+say('falls about 4 magnitudes in 100 days',round(M(100)-M(0))==4)
+off=13.6+19.3; has('Q12 curve offset',f'f99_M(t)+{off:.1f}')
+chk('Q12a peak',M(0)+off,'13.6 (accept'); x=when(-17.3,0,100); chk('Q12a time',x,'23 days (accept'); say('Q12a range 20 to 27 holds a reading error of 0.2 magnitude',20<=when(-17.5,0,100) and when(-17.1,0,100)<=27)
+chk('Q12b distance',dpc(13.6),'3.8{x10(7)}'); chk('Q12b Mpc',dpc(13.6)/1e6,'38&nbsp;Mpc'); say('Q12b range 36 to 40',round(dpc(13.5)/1e6)==36 and round(dpc(13.7)/1e6)==40)
+say('Q12c ratio of 5 magnitudes is about 100',abs(2.51**5-100)<1); x=when(-14.3,0,300); say(f'Q12c time {x:.0f} days, book about 155',abs(x-155)<=3); has('Q12c','about 155 days (accept 140 to 170 days)'); say('Q12c range holds a reading error of 0.2 magnitude',140<=when(-14.5,0,300) and when(-14.1,0,300)<=170)
+chk('Q12d distance',dpc(13.3),'3.3{x10(7)}'); chk('Q12d Mpc',dpc(13.3)/1e6,'33&nbsp;Mpc'); say('Q12d range 32 to 35',round(dpc(13.2)/1e6)==32 and round(dpc(13.4)/1e6)==35)
+say('Q10 graph peaks at +19.3',abs(max(-M(280-t) for t in range(299))-19.3)<1e-9)
+chk('Q11b distance',dpc(6),'1.1{x10(6)}'); chk('Q11b 3 figures',dpc(6),'1.15{x10(6)}'); chk('Q11c telescope',dpc(21.0),'1.15{x10(9)}'); say('Q11c ratio 1000',abs(dpc(21.0)/dpc(6)-1000)<1e-6); chk('Q11d difference',19.3-4.5,'14.8 magnitudes'); chk('Q11d power ratio',2.51**14.8,'8.2{x10(5)}')
+
+def model(z,om=.3,H=65):
+    # distance found from brightness in an expanding Universe that holds only matter, with 0.3 of the critical density
+    k=math.sqrt(1-om); n=4000; s=sum(z/n/math.sqrt(om*(1+(i+.5)*z/n)**3+(1-om)*(1+(i+.5)*z/n)**2) for i in range(n))
+    return 3e5/H*(1+z)*math.sinh(k*s)/k
+rows=[('A',.05,236,17.6,'240',2),('B',.40,2140,22.5,'2290',7),('C',.50,2760,23.2,'3160',15),('D',.60,3420,23.6,'3800',11),('E',.70,4100,23.9,'4370',6)]
+for n,z,p,mag,bk,pc in rows:
+    x=dpc(mag)/1e6; say(f'Q14 {n}: {x:.0f} Mpc (book {bk}), {100*(x/p-1):.1f}% further (book {pc}%), model {model(z):.0f} Mpc (book {p})',float(f'{x:.3g}')==float(bk) and abs(100*(x/p-1)-pc)<=.51 and abs(model(z)/p-1)<.005)
+    has('Q14 row',f"['{n}','{z:.2f}','{p}','{mag}']"); has('Q14 answer',f'{n} {bk}&nbsp;Mpc')
+say('Q14 0.15 magnitude is 7% in distance',round(100*(10**.03-1))==7)
+say('Ex 6 prediction fits the same model',abs(model(.45)/2450-1)<.005)
+
+dd=6500*LY; A=4*math.pi*dd**2; f=1.5e44/A; An='ans_99.py'
+chk('Challenge a distance',dd,'6.15{x10(19)}',An); chk('Challenge a area',A,'4.75{x10(40)}',An); chk('Challenge a energy',f,'3.2{x10(3)}',An)
+chk('Challenge b',f/.0020,'1.6{x10(6)}',An); chk('Challenge c 3 figures',f/.0020,'1.58{x10(6)}',An); chk('Challenge c intensity',f/.0020/20,'7.9{x10(4)}',An); chk('Challenge c ratio',f/.0020/20/1.4e3,'56 times',An)
+print('differences in this section:', bad); total += bad
+
+
+# ===================== 9.10 The Doppler effect and binary stars
+print('\n===== 9.10 The Doppler effect and binary stars')
+import math,re
+bad=0
+D=src('defs_910.py'); T=src('body_910.py'); S=src('ans_910.py')
+c=3.00e8; G=6.67e-11; pi=math.pi; day=86400
+def chk(name,calc,book,dp,text,where=D):
+    # text is the value as printed, so an edit to the book makes this fail
+    global bad
+    ok=abs(round(calc+1e-12*abs(calc),dp)-book)<1e-9 and text in where; bad+=not ok
+    print(f'{"ok  " if ok else "DIFF"} {name}: calculated {calc:.6g}, book {book}{"" if text in where else "  NOT IN SOURCE: "+text}')
+def yes(name,cond):
+    global bad
+    bad+=not cond; print(f'{"ok  " if cond else "DIFF"} {name}')
+def orbit(lo,hi): return (hi-lo)/2/((hi+lo)/2)*c
+def msun(a,P): return 4*pi**2*a**3/(G*P**2)/1.99e30
+# worked examples
+chk('Ex star shift',656.28-655.97,.31,2,'656.28 − 655.97 = 0.31',T); chk('Ex star v /1e5',.31/656.28*c/1e5,1.4,1,'= 1.4{x10(5)}',T)
+chk('Ex cloud shift',1420.41-1419.72,.69,2,'1420.41 − 1419.72 = 0.69',T); chk('Ex cloud v /1e5',.69/1420.41*c/1e5,1.5,1,'= 1.5{x10(5)}',T)
+chk('Ex half difference',(434.61-434.23)/2,.19,2,'= 0.19&nbsp;nm',T); chk('Ex mean',(434.61+434.23)/2,434.42,2,'= 434.42&nbsp;nm',T); chk('Ex orbital v /1e5',orbit(434.23,434.61)/1e5,1.3,1,'3.00{x10(8)} = 1.3{x10(5)}',T)
+yes('Graph constants match example',all(x in D for x in ('656.40+.40*math.cos(2*math.pi*(t-1)/5)','(0,656.28),(10,656.28)')))
+v=orbit(656.00,656.80); chk('Ex graph v /1e5',v/1e5,1.83,2,'= 1.83{x10(5)}',T); chk('Ex graph system v /1e4',.12/656.28*c/1e4,5.5,1,'= 5.5{x10(4)}',T)
+chk('Ex graph T /1e5',5*day/1e5,4.32,2,'= 4.32{x10(5)}',T); chk('Ex graph r /1e10',v*5*day/2/pi/1e10,1.3,1,'= 1.3{x10(10)}',T)
+yes('Light curve constants match text',"f910_lc(4,1,6.0,.9,.3,.15)" in D and 'at 1.0, 5.0 and 9.0 days' in T)
+w=2*pi/(4*day); chk('Ex light curve T /1e5',4*day/1e5,3.46,2,'= 3.46{x10(5)}',T); chk('Ex omega /1e-5',w*1e5,1.8,1,'= 1.8{x10(-5)}',T); chk('Ex omega 3 sf',w*1e5,1.82,2,'1.82 × 10',T); chk('Ex r /1e9',1.2e5/w/1e9,6.6,1,'= 6.6{x10(9)}',T)
+z=(708.8-656.3)/656.3; chk('Ex galaxy z',z,.0800,4,'= 0.0800',T); chk('Ex galaxy v /1e7',z*c/1e7,2.40,2,'= 2.40{x10(7)}',T); chk('Ex galaxy v km/s /1e4',z*c/1e7,2.40,2,'= 2.40{x10(4)}',T)
+# 1
+z=.11/486.13; chk('1a shift',486.13-486.02,.11,2,'486.13 − 486.02 = 0.11'); chk('1a v /1e4',z*c/1e4,6.8,1,'= 6.8{x10(4)}'); chk('1b shift',z*1420.4,.32,2,'= 0.32&nbsp;MHz'); chk('1b f',1420.4*(1+z),1420.7,1,'= 1420.7&nbsp;MHz')
+# 2
+o={'A':499.950,'B':500.050,'C':500.087,'D':500.100}; r=500*(1+60e3*math.cos(pi/3)/c)
+right=[k for k,x in o.items() if round(r,3)==x]; yes(f'2 exactly one option correct: {right}',right==['B'] and all(f'{x:.3f}&nbsp;nm' in D for x in o.values()))
+yes('2 wrong options',round(500*(1+60e3*math.sin(pi/3)/c),3)==o['C'] and round(500*(1+60e3/c),3)==o['D'])
+# 3: anticlockwise from the far side, the Earth at the bottom
+away=lambda q:-math.sin(2*pi*q); yes('3 star A recedes fastest at position 4',max((0,1,2,3),key=lambda n:away(n/4))==3)
+# 4
+yes('4 figure constants','433.95+.15*math.cos(2*math.pi*(t-1.6)/8)' in D)
+v=orbit(433.80,434.10); chk('4a T',9.6-1.6,8.0,1,'9.6 − 1.6 = 8.0'); chk('4b mean',(434.10+433.80)/2,433.95,2,'= 433.95&nbsp;nm'); chk('4b v /1e5',v/1e5,1.04,2,'= 1.04{x10(5)}')
+chk('4b low',.14/433.95*c/1e5,.97,2,'accept 0.97 to 1.11'); chk('4b high',.16/433.95*c/1e5,1.11,2,'accept 0.97 to 1.11')
+P=8*day; chk('4c T /1e5',P/1e5,6.91,2,'= 6.91{x10(5)}'); chk('4c r /1e10',v*P/2/pi/1e10,1.1,1,'= 1.1{x10(10)}'); chk('4c low',.14/433.95*c*7.9*day/2/pi/1e10,1.1,1,'accept 1.0 to 1.2'); chk('4c high',.16/433.95*c*8.1*day/2/pi/1e10,1.2,1,'accept 1.0 to 1.2')
+chk('4d v /1e4',.10/434.05*c/1e4,6.9,1,'= 6.9{x10(4)}'); chk('4d low',.09/434.05*c/1e4,6.2,1,'accept 6.2 to 7.6'); chk('4d high',.11/434.05*c/1e4,7.6,1,'accept 6.2 to 7.6')
+# 5
+v=orbit(517.47,517.91); chk('5a half difference',(517.91-517.47)/2,.22,2,'= 0.22&nbsp;nm'); chk('5a mean',(517.91+517.47)/2,517.69,2,'= 517.69'); chk('5a v /1e5',v/1e5,1.27,2,'= 1.27{x10(5)}')
+P=36*3600; w=2*pi/P; chk('5c T /1e5',P/1e5,1.296,3,'= 1.296{x10(5)}'); chk('5c omega /1e-5',w*1e5,4.85,2,'= 4.85{x10(-5)}'); chk('5c r /1e9',v/w/1e9,2.6,1,'= 2.6{x10(9)}')
+# 6
+yes('6 figure constants',all(x in D for x in ('-20+60*s(t)','-20-90*s(t)','(t-1)/12')))
+s=lambda t:math.sin(2*pi*(t-1)/12); ts=[i/100 for i in range(2401)]; A=[-20+60*s(t) for t in ts]; B=[-20-90*s(t) for t in ts]
+chk('6a A',(max(A)-min(A))/2,60,0,'40 − (−20) = 60'); chk('6a B',(max(B)-min(B))/2,90,0,'70 − (−20) = 90'); chk('6b ratio',90/60,1.5,1,'= 1.5 {M}')
+P=12*day; a=150e3*P/2/pi; chk('6c T /1e6',P/1e6,1.04,2,'= 1.04{x10(6)}'); chk('6c d /1e10',a/1e10,2.5,1,'= 2.5{x10(10)}')
+x=0; far=[]
+for i,t in enumerate(ts[1:],1):
+    if A[i-1]>-20>=A[i]: far.append(t)
+chk('6d star A farthest',far[0],7,1,'at 7 days'); print('     total mass / Sun:',round(msun(a,P),1))
+# 7
+z1,z2=(515.3-486.1)/486.1,(695.7-656.3)/656.3; chk('7a z1',z1,.0601,4,'= 0.0601'); chk('7a z2',z2,.0600,4,'= 0.0600 {M}'); yes('7a agree within 0.1 nm',abs(z1-z2)<.1/486.1)
+chk('7b v /1e7',z2*c/1e7,1.8,1,'= 1.8{x10(7)}'); chk('7d z',(486.4-121.6)/121.6,3.00,2,'= 3.00 {M}'); chk('7e v /1e8',3*c/1e8,9,0,'9{x10(8)}')
+# 8
+yes('8 figure constants','f910_lc(3.6,.6,7.2,.7,.2,.12)' in D)
+chk('8b T',4.2-.6,3.6,1,'4.2 − 0.6 = 3.6'); d1,d2=1-2.51**-.7,1-2.51**-.2; chk('8d deep',d1,.475,3,'= 0.475'); chk('8d shallow',d2,.168,3,'= 0.168'); chk('8d ratio',d1/d2,2.83,2,'= 2.83 ='); chk('8d T /100',9000/(d1/d2)**.25/100,69,0,'= 6900&nbsp;K')
+k=[9000/((1-2.51**-a)/(1-2.51**-b))**.25 for a in (.69,.71) for b in (.18,.22)]; print('     8d range of T from readings:',round(min(k)),round(max(k))); yes('8d accepted range covers readings',6650<min(k) and max(k)<7200 and 'accept 6700 to 7200' in D)
+# 9
+f1,f2,f0=1411.6,1409.8,1420.4; m=(f1+f2)/2; chk('9b mean',m,1410.7,1,'= 1410.7&nbsp;MHz'); chk('9b shift',f0-m,9.7,1,'= 9.7&nbsp;MHz'); chk('9b v /1e6',(f0-m)/f0*c/1e6,2.05,2,'2.05{x10(6)}')
+v=(f1-f2)/2/m*c; chk('9c shift',(f1-f2)/2,.9,1,'= 0.9&nbsp;MHz'); chk('9c v /1e5',v/1e5,1.9,1,'= 1.9{x10(5)}'); chk('9c with emitted f',(f1-f2)/2/f0*c/1e5,1.9,1,'dividing by 1420.4')
+P=2*pi*4e20/v; chk('9d T /1e16',P/1e16,1.3,1,'= 1.3{x10(16)}'); chk('9d years with 1.9e5 /1e8',2*pi*4e20/1.9e5/3.16e7/1e8,4.2,1,'= 4.2{x10(8)} years'); chk('9d years unrounded /1e8',P/3.16e7/1e8,4.2,1,'accept 4.1 to 4.2'); chk('9d years from 1.3e16 /1e8',1.3e16/3.16e7/1e8,4.1,1,'accept 4.1 to 4.2')
+# 10
+yes('10 figure constants','f910_lc(4.4,1.7,9.10,.35,.15,.13)' in D); ns={'math':math}
+exec(D[D.index('def f910_lc'):D.index('def f910_stages')],ns); exec(re.search(r'F910N=.*\nF910X=.*\n',D)[0],ns)
+f=ns['f910_lc'](4.4,1.7,9.10,.35,.15,.13); pts=[(.1+.2*i,f(.1+.2*i)+n*.0013) for i,n in enumerate(ns['F910N']) if i not in ns['F910X']]
+deep=[round(t,1) for t,m in pts if m>9.4]; yes(f'10a deepest points at {deep}',deep==[1.7,6.1,10.5]); chk('10a T',(deep[2]-deep[0])/2,4.4,1,'÷ 2 = 4.4'); yes('10 points on the axes',all(0<=t<=14 and 9<=m<=9.6 for t,m in pts))
+P=4.4*day; chk('10b T /1e5',P/1e5,3.80,2,'= 3.80{x10(5)}'); chk('10b omega /1e-5',2*pi/P*1e5,1.7,1,'= 1.7{x10(-5)}'); chk('10b low',2*pi/(4.5*day)*1e5,1.6,1,'accept 1.6 to 1.7'); chk('10b high',2*pi/(4.3*day)*1e5,1.7,1,'accept 1.6 to 1.7')
+# 11
+g=ns['f910_lc'](5,1,8.0,.8,.3,.14); yes('11 figure constants','f910_lc(5,1,8.0,.8,.3,.14)' in D)
+chk('11a shallow at 3.5',g(3.5),8.3,2,'centred on 3.5 days that reaches 8.3'); chk('11a deep at 6.0',g(6),8.8,2,'centred on 6.0 days that reaches 8.8'); chk('11a level',g(5),8.0,2,'level at 8.0')
+# challenge
+p,q=orbit(485.95,486.31),orbit(485.89,486.37); P=2*day; chk('Ch P /1e5',p/1e5,1.11,2,'= 1.11{x10(5)}',S); chk('Ch Q /1e5',q/1e5,1.48,2,'= 1.48{x10(5)}',S); chk('Ch T /1e5',P/1e5,1.728,3,'(1.728{x10(5)}',T)
+d=(p+q)*P/2/pi; chk('Ch d /1e9',d/1e9,7.1,1,'= 7.1{x10(9)}',S); Mt=4*pi**2*d**3/(G*P**2); chk('Ch mass /1e30',Mt/1e30,7.2,1,'= 7.2{x10(30)}',S); chk('Ch mP /1e30',Mt*4/7/1e30,4.1,1,'= 4.1{x10(30)}',S); chk('Ch mQ /1e30',Mt*3/7/1e30,3.1,1,'= 3.1{x10(30)}',S)
+chk('Ch mass with d=7.1e9',4*pi**2*7.1e9**3/(G*P**2)/1e30,7.1,1,'accept 7.1 to 7.3',S)
+u=p+q; chk('Ch relative /1e5',u/1e5,2.59,2,'= 2.59{x10(5)}',S); chk('Ch small D /1e9',u*7200/1e9,1.87,2,'= 1.87{x10(9)}',S); chk('Ch small r /1e8',u*3600/1e8,9.3,1,'9.3{x10(8)}',S); chk('Ch large D /1e9',u*10800/1e9,2.80,2,'= 2.80{x10(9)}',S); chk('Ch large r /1e9',u*5400/1e9,1.4,1,'1.4{x10(9)}',S)
+yes('Ch stars fit inside orbit',u*9000<d)
+# the hidden light must fit the temperatures: the hotter star gives the deeper dip
+yes('Deeper dip hides the hotter star in every light curve',all(float(a)>float(b) for a,b in re.findall(r'f910_lc\([\d.]+,[\d.]+,[\d.]+,([\d.]+),([\d.]+),',D)))
+print('differences in this section:', bad); total += bad
+
+
+# ===================== 9.11 Hubble’s law, the Big Bang and quasars
+print('\n===== 9.11 Hubble’s law, the Big Bang and quasars')
+from math import *
+import math
+bad=0
+def clean(s):
+    for a,b in (('&nbsp;',' '),('&ensp;',' '),('&emsp;',' '),('{f911_KM}','km/s'),('{f911_HU}','km/s/Mpc')): s=s.replace(a,b)
+    return s
+S=clean(src('defs_911.py')); T=clean(src('body_911.py'))
+def forms(n):
+    if 'e' not in n: return [n.replace('-','−')]
+    a,b=n.split('e'); return [f'{a}{{x10({b})}}',f'{a} × 10<sup>{b.replace("-","−")}</sup>']
+def c(name,calc,n,snip,where=S):
+    # n is the value as printed; the snippet ties it to the place in the book where it is printed
+    global bad
+    m,_,e=n.partition('e'); k=float('1e'+(e or '0')); m=m.replace(' ','')
+    dp=len(m.split('.')[1]) if '.' in m else -(len(m)-len(m.rstrip('0')))
+    near=abs(calc/k-float(m))<=.5*10**-dp*(1+1e-6)
+    hits=[f for f in forms(n) if snip.replace('#',f) in where]
+    ok=near and bool(hits); bad+=not ok
+    print('ok  ' if ok else 'DIFF',name,f'calculated {calc:.6g}, book {n}','' if hits else '(NOT FOUND IN SOURCE)')
+def B(name,calc,n,snip): c(name,calc,n,snip,T)
+def t(name,ok):
+    global bad
+    bad+=not ok; print('ok  ' if ok else 'DIFF',name)
+def given(*l,where=S):
+    global bad
+    for x in l:
+        if clean(x) not in where: bad+=1; print('DIFF data not in source:',x)
+cs,H,Mpc,ly,AU,W=3.00e8,65,3.08e22,9.46e15,1.50e11,2.9e-3
+Hs=H*1e3/Mpc; yr=365*24*3600
+print('-- teaching')
+B('H in SI',Hs,'2.11e-18','</sup> m")} = #'); B('table H',Hs,'2.11e-18',"f'# {si("); B('100 Mpc',100*H,'6500','100 Mpc away at # km/s'); B('2 Mpc',2*H,'130','2 Mpc away at # km/s')
+given('393.4 nm','is 402.8 nm',where=T); z=(402.8-393.4)/393.4; B('Ex1 z',z,'0.0239','"393.4")} = #'); B('Ex1 z 4 sf',z,'0.02389','= # × 3.00'); B('Ex1 v',z*3e5,'7170','= # km/s'); B('Ex1 d',z*3e5/H,'110',"= #','1 mark: the number")
+given('is 1.8 × 10<sup>8</sup> light years','656.3 nm in a laboratory',where=T); d=1.8e8/3.26e6; v=H*d; B('Ex2 d',d,'55.2','= # Mpc'); B('Ex2 v',v,'3590','55.2 = # km/s'); B('Ex2 v by metres',1.8e8*ly*Hs,'3.59e6','= # {si("m s^-1")}'); dl=656.3*v/3e5; B('Ex2 shift',dl,'7.9','Δ<i>λ</i> = # nm'); B('Ex2 wavelength',656.3+dl,'664','7.9 = # nm')
+B('graph gradient',16000/250,'64','"250")} = # km/s/Mpc')
+B('age s',1/Hs,'4.7e17','= # s. One year'); B('year',yr,'3.15e7','3600 = # s'); B('age yr',1/Hs/yr,'1.5e10','so this is # years'); t('15 billion',round(1/Hs/yr/1e9)==15)
+h=64e3/Mpc; B('Ex3 H',h,'2.08e-18','= # {si("s^-1")}'); B('Ex3 age',1/h,'4.8e17','"<i>H</i>")} = # s')
+given('A galaxy is 6.5{x10(8)}','1.35{x10(7)}',where=T); d=6.5e8*ly; B('Ex4 d',d,'6.15e24','= # m'); B('Ex4 age',d/1.35e7,'4.6e17','= # s'); B('Ex4 4.55',d/1.35e7,'4.55e17','{fr("#"'); B('Ex4 years',d/1.35e7/yr,'1.4e10','= # years'); t('Ex4 from rounded value',round(4.55/3.15,1)==1.4)
+given("['1','0.0081','36'],['2','0.0196','90'],['3','0.0312','118']",where=T); D=[(.0081,36),(.0196,90),(.0312,118)]; hs=[a*3e5/b for a,b in D]
+for (a,b),n in zip(D,('2430','5880','9360')): B('Ex5 v',a*3e5,n,'#')
+given('2430, 5880, 9360','68, 65, 79 km/s/Mpc',where=T); t('Ex5 H values',[round(x) for x in hs]==[68,65,79]); t('Ex5 1 and 2 within about 3%',.025<hs[0]/hs[1]-1<.035); t('Ex5 3 about 20% higher',.175<hs[2]/((hs[0]+hs[1])/2)-1<.225)
+B('CMB T',W/1.07e-3,'2.7','"1.07 × 10<sup>−3</sup>")} = # K'); B('CMB peak',W/2.7*1e3,'1.1','at about # mm'); t('CMB peak at 1.07 mm',round(W/2.7*1e3,2)==1.07); given('about 3000 K, peak about 1 μm','2.7 K, peak about 1.1 mm'); t('3000 K peak about 1 micrometre',round(W/3000*1e6)==1)
+t('7 to 1 gives 3 to 1 by mass and 12 to 1 by number',(14/2==7,(16-4)/4,(14-2)/1)==(True,3,12))
+B('light time 1 day',cs*86400,'2.6e13','3600 = # m'); B('light time AU',cs*86400/AU,'170','about # AU'); t('galaxy tens of millions of times wider',1e7<.03*Mpc/(cs*86400)<1e8)
+given('quasar is 0.12','1.1{x10(-12)}',where=T); v=.12*3e5; d=v/H; B('Ex7 v',v,'36 000','= # km/s'); B('Ex7 d',d,'554','= # Mpc'); B('Ex7 d m',d*Mpc,'1.71e25','= # m'); P=4*pi*(d*Mpc)**2*1.1e-12; B('Ex7 P',P,'4.0e39','= # W'); t('Ex7 rounded route',round(4*pi*1.71e25**2*1.1e-12/1e39,1)==4.0); t('Ex7 about 1e13 Suns',round(log10(P/3.8e26))==13)
+given('5.0{x10(28)} W and is 1.2 kpc','is 640 Mpc',where=T); r=640e6/1.2e3; B('Ex8 ratio',r,'530 000','about # times'); B('Ex8 P',5e28*r*r,'1.4e40','<i>P</i> = # W')
+F=S[S.index('F911_T='):S.index('def f911_hub')]; exec(F); F=S[S.index('F911_P='):S.index('def f911_plot')]; exec(F)
+ls=lambda q:sum(a*b for a,b in q)/sum(a*a for a,b in q)
+print('least squares gradients through the origin:',round(ls(F911_T),2),round(ls(F911_P),2)); t('teaching line fits',abs(ls(F911_T)-64)<1); t('exercise line fits',abs(ls(F911_P)-72)<1)
+print('-- exercise')
+given('486.1 nm when','wavelength of 497.5 nm','K is 3.9 × 10<sup>8</sup> light years')
+z=11.4/486.1; v=z*cs; c('1a z',z,'0.0235','} = # {M}; <i>v'); c('1a z 4 sf',z,'0.02345','= # ×'); c('1a v',v,'7.04e6','= # {si("m s^-1")} {M} (at'); d=v/1e3/H; c('1b d',d,'108','{M} = # (accept'); c('1b ly',d*3.26e6,'3.5e8','correctly: # ly'); c('1b m',d*Mpc,'3.3e24','or # m.)'); dk=3.9e8/3.26e6; c('1c d',dk,'120','= # Mpc {M}; <i>v'); c('1c d 4 sf',dk,'119.6','65 × # ='); c('1c v',dk*H*1e3,'7.8e6','km/s = # {si'); t('1c K faster',dk*H*1e3>v)
+c('2b',Hs,'2.11e-18','} = # {si("s^-1")} {M}<br><b>c</b> Age'); c('2c s',1/Hs,'4.7e17','} = # s {M}; ÷'); c('2c yr',1/Hs/yr,'1.5e10','3600) = # years')
+c('3a',7200/100,'72','{M} = # km/s/Mpc'); a=lambda h:Mpc/(h*1e3); c('3b H',72e3/Mpc,'2.3e-18','} = # {si("s^-1")} {M}; age'); c('3b age',a(72),'4.3e17','<i>H</i> = # s (accept'); t('3b low edge covers a gradient of 76',4.0e17<=a(76)<4.1e17); c('3b high',a(69),'4.5e17','to # s) {M}'); given('accept 69 to 76','accept 4.0{x10(17)} s to 4.5{x10(17)} s')
+for h in (69,76): t(f'3a line of gradient {h} leaves points on both sides',{y>h*x for x,y in F911_P}=={True,False})
+given("['P','667.0','74'],['Q','674.9','131'],['R','682.4','160'],['S','690.6','243']"); D=[(667.0,74),(674.9,131),(682.4,160),(690.6,243)]; zs=[(l-656.3)/656.3 for l,_ in D]; hs=[z*3e5/d for z,(_,d) in zip(zs,D)]
+t('4a z',[round(x,4) for x in zs]==[.0163,.0283,.0398,.0523]); given('0.0163, 0.0283, 0.0398, 0.0523','4890, 8500, 11 900, 15 700 km/s','66, 65, 75, 65 km/s/Mpc'); t('4a v',[round(x*3e5,-1 if x<.03 else -2) for x in zs]==[4890,8500,11900,15700]); t('4a H',[round(x) for x in hs]==[66,65,75,65])
+o=[hs[0],hs[1],hs[3]]; t('4a P, Q, S within about 3%',.02<max(o)/min(o)-1<.03); c('4a R %',100*(hs[2]/(sum(o)/3)-1),'14','R is about #% higher')
+given('galaxy is 0.031','is 4.2 × 10<sup>8</sup> light years'); v=.031*cs; d=4.2e8*ly; c('5a v',v,'9.3e6','= # {si("m s^-1")} {M}; <i>d'); c('5a d',d,'3.97e24','= # m {M}'); c('5a age',d/v,'4.3e17','= # s {M}. (Or'); c('5a Mpc',4.2e8/3.26e6,'129','= # Mpc and'); c('5a H',v/1e3/(4.2e8/3.26e6),'72','<i>H</i> = # km/s/Mpc, then'); c('5c',4.2e8/.031,'1.4e10','0.031 = # years'); t('5c agrees with 5a',abs(d/v/yr/(4.2e8/.031)-1)<.002)
+given('magnitude of −19.3','magnitude is 15.4','wavelength of 669.6 nm','wavelength is 656.3 nm'); d=10*10**((15.4+19.3)/5); c('6a pc',d,'8.7e7','= # pc'); c('6a Mpc',d/1e6,'87','{M} = # Mpc'); given('10<sup>34.7 ÷ 5</sup>'); z=(669.6-656.3)/656.3; c('6b z',z,'0.0203','} = # {M}; <i>v'); c('6b v',z*cs,'6.1e6','= # {si("m s^-1")} (6.1'); c('6c v',z*3e5,'6080','{fr("#","87.1")}'); c('6c d',d/1e6,'87.1','{fr("6080","#")}'); c('6c H',z*3e5/(d/1e6),'70','} = # km/s/Mpc {M}<br><b>d</b> Any'); t('6c from rounded values',round(6100/87)==70)
+given('f911_bb(2.9/.30,(0,.2,7),10,u=6)'); pl=lambda x,Tk:x**-5/(math.exp(4.965114*2.9/(x*Tk))-1); t('7 curve peaks at 0.30 mm',abs(max((i/1000 for i in range(50,1400)),key=lambda x:pl(x,2.9/.30))-.30)<.0015); t('teaching curve peaks at 1.07 mm',abs(max((i/1000 for i in range(200,4000)),key=lambda x:pl(x,2.7))-1.074)<.0015)
+c('7b',W/.30e-3,'9.7','} = # K (accept'); c('7b low',W/.31e-3,'9.4','accept # K'); c('7b high',W/.29e-3,'10.0','to # K)'); p=W/2.7*1e3; c('7c today',p/1e3,'1.07e-3','} = # m {M}; factor'); c('7c',p/.30,'3.6','} = # (accept 3.5'); c('7c low',p/.31,'3.5','accept # to'); c('7c high',p/.29,'3.7','3.5 to #)'); c('7c by T',W/.30e-3/2.7,'3.6','} = # (accept 3.5'); c('7d z',p/.30-1,'2.6','<i>z</i> = # {M}')
+given("['cloud 1','75%','25%','less than 0.01%'],['cloud 2','71%','27%','2%']"); t('8 cloud totals',75+25==100 and 71+27+2==100); c('8c He',25/4,'6.25','4 = # helium'); c('8c',75/6.25,'12','6.25 = #, so')
+x=cs*12*3600; given('greatly in 12 hours','which is 60 AU'); c('9e m',x,'1.3e13','3600 = # m'); c('9e AU',x/AU,'86','= # AU'); c('9e ratio',x/AU/60,'1.4','about # times the diameter of Nep'); 
+given('quasar Q is 0.15','is 7.5 × 10<sup>−13</sup>'); v=.15*3e5; d=v/H; c('10a v',v,'4.5e4','= # km/s {M}'); c('10a d',d,'690','} = # Mpc'); c('10b d',d,'692','= # ×'); c('10b m',d*Mpc,'2.13e25','= # m {M}'); P=4*pi*(d*Mpc)**2*7.5e-13; c('10b P',P,'4.3e39','= # W {M}<br><b>c</b>'); c('10c',4.3e39/1.2e37,'360','} = # (accept'); given('accept 350 to 360'); t('10c range',350<=P/1.2e37<=360); t('10b with 690',round(4*pi*(690*Mpc)**2*7.5e-13/1e39,1) in (4.2,4.3))
+given('8.0 × 10<sup>36</sup> W at a distance of 40 Mpc','output of 3.0 × 10<sup>39</sup> W','output of 1.6 × 10<sup>36</sup> W'); c('11a ratio',3e39/8e36,'375','√# ='); d=40*sqrt(375); t('11a 770 or 775',round(d)==775 and '770 Mpc (775 Mpc)' in S); c('11b',40*sqrt(.2),'18','}) = # Mpc'); c('11b intensity',(d/(40*sqrt(.2)))**2,'1900','about # times too small')
+given('486 nm in a laboratory is received at 554 nm','6.0{x10(-13)}','greatly in 2 days','about 0.03 Mpc'); z=68/486; v=z*3e5; d=v/H; c('12 z',z,'0.14','486 = #;'); c('12 v',v,'4.2e4','= # km/s; <i>d'); c('12 d',d,'650','<i>H</i> = # Mpc. (<i>z'); t('12 more than 20 000 widths',2e4<d/.03<2.3e4); c('12 d m',d*Mpc,'2.0e25','<i>d</i> = # m, so'); P=4*pi*(d*Mpc)**2*6e-13; c('12 P',P,'3.0e39','<i>I</i> = # W. This'); c('12 Suns',P/3.8e26,'8e12','about # times the power'); c('12 galaxies',P/1e37,'300','about # times that of our'); c('12 size',2*86400*cs,'5e13','= # m (about'); c('12 AU',2*86400*cs/AU,'350','about # AU')
+given('1720 km/s at 26 Mpc; 4140 km/s at 64 Mpc; 9790 km/s at 150 Mpc','66, 65 and 65 km/s/Mpc'); t('13 H',[round(a/b) for a,b in ((1720,26),(4140,64),(9790,150))]==[66,65,65]); c('13 age',1/Hs,'4.7e17','about # s'); c('13 age yr',1/Hs/yr,'1.5e10','(# years)'); c('13 T',W/1.07e-3,'2.7','1.07{x10(-3)} = # K'); t('13 ratio',.75/.25==3)
+A=clean(src('ans_911.py')); sB,sC=1,3; t('Challenge a: B sees the same H',((sC-sB)/(3-1),sB/1)==(1,1) and '3<i>Hd</i> − <i>Hd</i> = 2<i>Hd</i>' in A)
+n=100000; slow=sum(1/(.5+.5*i/n)/n for i in range(1,n+1)); t('Challenge c: slower in the past takes longer than 1/H',slow>1 and '<b>c</b> Greater' in A)
+print('differences in this section:', bad); total += bad
+
+
+# ===================== 9.12 Exoplanets
+print('\n===== 9.12 Exoplanets')
+import math
+bad=0
+D=src('defs_912.py'); T=src('body_912.py'); N=src('ans_912.py')
+c=3.00e8; G=6.67e-11; AU=1.50e11; LY=9.46e15; PC=3.08e16; day=86400; pi=math.pi
+def sf(x,n): return float(f'{x:.{n-1}e}')
+def note(ok,name,extra=''):
+    global bad
+    bad+=not ok; print(f'{"ok  " if ok else "DIFF"} {name} {extra}')
+def chk(name,calc,book,n,text,where):
+    # text is the value exactly as the book's source prints it, so an edited number fails here
+    note(math.isclose(sf(calc,n),book,rel_tol=1e-9),name,f'calculated {calc:.5g}, book {book}')
+    note(text in where,name+' printed',repr(text))
+def e(m,p): return f'{m}{{x10({p})}}'
+kep=lambda M,P:(G*M*P**2/(4*pi**2))**(1/3)
+depth=lambda a,b:(a/b)**2
+
+i=3.8e26/(4*pi*7.8e11**2); w=i*pi*7.0e7**2
+chk('Ex1 intensity',i,49.7,3,'= 49.7&nbsp;W',T); chk('Ex1 power',w,7.65e17,3,e('7.65',17),T); chk('Ex1 fraction',w/3.8e26,2.0e-9,2,e('2.0',-9),T)
+note(1e8<1/(w/3.8e26)<1e9,'hundreds of millions')
+a=.050*AU/(50*PC); th=550e-9/8.0
+chk('Ex2 angle',a,4.9e-9,2,e('4.9',-9),T); chk('Ex2 resolution',th,6.9e-8,2,e('6.9',-8),T); chk('Ex2 ratio',th/a,14,2,'about 14 times too small',T); note(a<th,'Ex2 not resolved')
+note('50*math.cos(math.pi*(t-1)/2)' in D,'Ex3 curve: amplitude 50, period 4.0 days')
+P=4.0*day; rp=kep(2.2e30,P); rs=50*P/(2*pi)
+chk('Ex3 shift',589e-9*50/c,9.8e-14,2,e('9.8',-14),T); chk('Ex3 T',P,3.46e5,3,e('3.46',5),T); chk('Ex3 star orbit',rs,2.8e6,2,e('2.8',6),T); chk('Ex3 planet orbit',rp,7.6e9,2,e('7.6',9),T)
+note(2700<rp/rs<3000,'Ex3 nearly 3000 times',f'{rp/rs:.0f}'); note(50/c<1e-6,'less than one in a million')
+vs=lambda m,d:m/1.99e30*math.sqrt(G*1.99e30/d)
+chk('Jupiter moves Sun',vs(1.90e27,7.8e11),12,2,'about 12&nbsp;',T); chk('Earth moves Sun',vs(5.97e24,AU),.09,1,'about 0.09&nbsp;',T)
+chk('Figure depth',depth(6.2,62),.010,2,"'0.990'",D); chk('Figure magnitude change',math.log(1/.99)/math.log(2.51),.011,2,'(8.011,8)',D)
+chk('Ex5 ratio',math.sqrt(.0064),.080,2,'√0.0064 = 0.080',T); chk('Ex5 radius',math.sqrt(.0064)*8.5e8,6.8e7,2,e('6.8',7),T)
+chk('Jupiter dip %',100*depth(7.0e7,6.96e8),1.0,2,'would block 1.0%',T); chk('Earth dip %',100*depth(6.37e6,6.96e8),.0084,2,'only 0.0084%',T)
+chk('Edge-on angle',math.degrees(6.96e8/AU),.3,1,'only about 0.3°',T)
+
+i=2.4e26/(4*pi*1.2e11**2); s=pi*5.8e7**2
+chk('Q1b',i,1326,4,'= 1326&nbsp;W',D); chk('Q1c area',s,1.06e16,3,e('1.06',16),D); chk('Q1c reflected',.4*i*s,5.6e18,2,e('5.6',18),D); chk('Q1c ratio',.4*i*s/2.4e26,2.3e-8,2,e('2.3',-8),D); chk('Q1c with 1300',.4*1300*s/2.4e26,2.3e-8,2,'Using 1300&nbsp;W',D)
+a=.35*AU/(120*LY)
+chk('Q2a separation',.35*AU,5.25e10,3,e('5.25',10),D); chk('Q2a distance',120*LY,1.14e18,3,e('1.14',18),D); chk('Q2a angle',a,4.6e-8,2,e('4.6',-8),D); chk('Q2b',620e-9/5,1.2e-7,2,e('1.2',-7),D); note(a<620e-9/5,'Q2b not resolved')
+chk('Q2c',620e-9/a,13,2,'= 13&nbsp;m',D); chk('Q2e wavelength ratio',10e-6/620e-9,16,2,'about 16 times longer',D); chk('Q2e diameter',10e-6/a,220,2,'about 220&nbsp;m',D); chk('Q2e resolution',10e-6/5,2.0e-6,2,e('2.0',-6),D); chk('Q2e brightness',1e8/1e6,100,1,'about 100 times smaller',D)
+
+note('44*math.sin(math.pi*(t-1)/4)' in D,'Q4 curve: amplitude 44, period 8.0 days, zero rising at 1.0')
+P=8.0*day; r=kep(1.7e30,P); rs=44*P/(2*pi)
+chk('Q4b',517e-9*44/c,7.6e-14,2,e('7.6',-14),D); chk('Q4b low',517e-9*43/c,7.4e-14,2,e('7.4',-14),D); chk('Q4b high',517e-9*45/c,7.8e-14,2,e('7.8',-14),D)
+chk('Q4c T',P,6.91e5,3,e('6.91',5),D); chk('Q4c cube',r**3,1.37e30,3,e('1.37',30),D); chk('Q4c r',r,1.1e10,2,e('1.1',10),D); chk('Q4d star orbit',rs,4.8e6,2,e('4.8',6),D); chk('Q4d ratio',rs/r,4.4e-4,2,e('4.4',-4),D); note(rs/r<1e-3,'Q4d below one thousandth')
+f=lambda t:44*math.sin(pi*(t-1)/4)
+x=lambda t:-math.cos(pi*(t-1)/4)
+note(all(f(t-.1)>0>f(t+.1) for t in (5,13)) and max((x(k/10),k/10) for k in range(0,90))[1]==5.0 and '5.0&nbsp;days (or 13.0&nbsp;days)' in D,'Q4e star farthest at 5.0 and 13.0 days')
+note('f912_dips((1.5,5.5,9.5),.125' in D and 1.5+4==5.5 and 5.5+4==9.5 and .125*24==3,'Q5 dips every 4.0 days, 3 hours wide')
+chk('Q6a',100*depth(1.2e7,2.6e9),.0021,2,'= 0.0021%',D); chk('Q6c',100*depth(1.2e7,1.3e8),.85,2,'= 0.85%',D); chk('Q6c ratio',depth(2.6e9,1.3e8),400,2,'about 400 times deeper',D)
+note(100*depth(1.2e7,2.6e9)<.05<100*depth(1.2e7,1.3e8),'Q6 dip against natural variation')
+
+note('f912_dips((1.2,4.8,8.4,12)' in D and 'f912_dips((2,),2.4,.28,.9872' in D,'Q7 figure data')
+P=(12-1.2)/3*day; r=kep(1.6e30,P); rp=math.sqrt(1-.9872)*5.6e8; v=2*pi*r/P; tc=2*5.6e8/v
+chk('Q7a',P/day,3.6,2,'= 3.6&nbsp;days',D); chk('Q7b ratio',math.sqrt(.0128),.113,3,'√0.0128 = 0.113',D); chk('Q7b radius',rp,6.3e7,2,e('6.3',7),D)
+note([sf(math.sqrt(q)*5.6e8,2) for q in (.0126,.0130)]==[6.3e7,6.4e7],'Q7b accepted range')
+chk('Q7d T',P,3.11e5,3,e('3.11',5),D); chk('Q7d cube',r**3,2.62e29,3,e('2.62',29),D); chk('Q7d r',r,6.39e9,3,e('6.39',9),D); chk('Q7e speed',v,1.29e5,3,e('1.29',5),D); chk('Q7e time s',tc,8.7e3,2,e('8.7',3),D); chk('Q7e time h',tc/3600,2.4,2,'= 2.4&nbsp;hours {M}. The two',D)
+note(abs(2*rp/v/3600-.28)<.02,'Q7 slope of the figure fits the planet size',f'{2*rp/v/3600:.3f} h')
+for d,a,g in ((.05,'0.093','5.3°'),(1,e('4.7',-3),'0.27°')):
+    k=7.0e8/(d*AU); chk(f'Q8a {d} AU',k,.093 if d<1 else 4.7e-3,2,a+'&nbsp;rad {M}',D); chk(f'Q8a {d} AU degrees',math.degrees(k),5.3 if d<1 else .27,2,g,D)
+chk('Q8b',90/2,45,2,'= 45&nbsp;days',D)
+
+X=dict(M=3.0e29,m=9.0e24,R=1.2e8,p=7.6e6,T=6.0*day,i=.5); Y=dict(M=2.0e30,m=2.55e27,R=7.0e8,p=7.2e7,T=220*day,i=12)
+for n,s,r,v in (('X',X,'5.1{x10(9)}','1.9'),('Y',Y,'1.1{x10(11)}','44')):
+    o=kep(s['M'],s['T']); u=2*pi*o*s['m']/s['M']/s['T']*math.cos(math.radians(s['i']))
+    chk(f'Q9 {n} orbit fits Kepler',o,5.1e9 if n=='X' else 1.1e11,2,r,D); chk(f'Q9 {n} star speed fits',u,1.9 if n=='X' else 44,2,f"'{v}'",D)
+chk('Q9 X depth %',100*depth(7.6e6,1.2e8),.40,2,'0.0040 = 0.40%',D); chk('Q9 X times limit',.40/.05,8,1,'8 times the smallest',D); chk('Q9 X angle',1.2e8/5.1e9,.0235,3,'0.0235&nbsp;rad',D); chk('Q9 X degrees',math.degrees(1.2e8/5.1e9),1.3,2,'= 1.3°',D)
+chk('Q9 Y depth %',100*depth(7.2e7,7.0e8),1.1,2,'= 1.1% of the light',D); chk('Q9 Y angle',7.0e8/1.1e11,.0064,2,'0.0064&nbsp;rad',D); chk('Q9 Y degrees',math.degrees(7.0e8/1.1e11),.36,2,'= 0.36°',D); chk('Q9 Y shift nm',500*44/c,7.3e-5,2,e('7.3',-5),D)
+note(.5<math.degrees(1.2e8/5.1e9) and 12>math.degrees(7.0e8/1.1e11) and 1.9<5<44,'Q9 one method for each system')
+
+P=3.0*day; r=kep(1.8e30,P); rs=60*P/(2*pi); m=1.8e30*rs/r; R=math.sqrt(.011)*6.5e8; V=4/3*pi*R**3
+chk('Ch T',P,2.59e5,3,e('2.59',5),N); chk('Ch cube',r**3,2.04e29,3,e('2.04',29),N); chk('Ch a',r,5.9e9,2,e('5.9',9),N); chk('Ch a 3 sf',r,5.89e9,3,e('5.89',9),N); chk('Ch b',rs,2.5e6,2,e('2.5',6),N); chk('Ch b 3 sf',rs,2.48e6,3,e('2.48',6),N); chk('Ch c',m,7.6e26,2,e('7.6',26),N); chk('Ch radius',R,6.8e7,2,e('6.8',7),N); chk('Ch volume',V,1.33e24,3,e('1.33',24),N); chk('Ch density',m/V,570,2,'= 570&nbsp;',N)
+for where,texts in ((D,['1.2{x10(11)}&nbsp;m. The power output of S is 2.4{x10(26)}','5.8{x10(7)}&nbsp;m. The intensity','0.35&nbsp;AU. The star is 120&nbsp;ly','diameter 5.0&nbsp;m and light of wavelength 620&nbsp;nm','wavelength of 517&nbsp;nm','of S is 1.7{x10(30)}','radius 2.6{x10(9)}&nbsp;m and mass 3.6{x10(30)}','1.2{x10(7)}&nbsp;m and its mass is 3.0{x10(25)}','radius of 5.6{x10(8)}&nbsp;m and a mass of 1.6{x10(30)}','continuously for 90&nbsp;days']),(T,['mass of 1.8{x10(30)}&nbsp;kg and a radius of 6.5{x10(8)}','dips by 1.1% every 3.0&nbsp;days','line of sight is 60&nbsp;m','mass 2.2{x10(30)}&nbsp;kg'])):
+    for t in texts: note(t in where,'question data',repr(t))
+boxes=['Specimen 4.1','Specimen 4.3','June 2019 2.4','June 2021 1.3','June 2017 5','June 2025 1.3']; W=PAPERS.read_text(encoding='utf-8')
+for b in boxes: note('Paper 3B '+b in T and f'| Paper 3B {b} |' in W,'box source listed',b)
+print('differences in this section:', bad); total += bad
+
+
+# ===================== Mixed exercise
+print('\n===== Mixed exercise')
+import re
+from math import *
+bad=0
+clean=lambda s:s.replace('&nbsp;',' ').replace('&#8201;',' ')
+S=clean(src('back.py'))
+G,c,h,e,sig,W=6.67e-11,3.00e8,6.63e-34,1.60e-19,5.67e-8,2.9e-3
+AU,ly,pc,Mpc,yr,H0,PS=1.50e11,9.46e15,3.08e16,3.08e22,3.15e7,65.0,3.8e26
+def ck(name,got,book,snip,tol=None):
+    # book is a printed value such as '1.13e13'; snip shows where it is printed, with # for the value
+    global bad
+    a,_,b=book.partition('e'); k=float('1e'+(b or '0'))
+    dp=len(a.split('.')[1]) if '.' in a else 0
+    t=tol if tol is not None else .5*10**-dp*(1+1e-6)
+    printed=f'{a}{{x10({b})}}' if b else a.replace('-','−')
+    near=abs(got/k-float(a))<=t; there=clean(snip).replace('#',printed) in S; bad+=not(near and there)
+    print('ok  ' if near and there else 'DIFF',name,f'calculated {got:.5g}, book {book}','' if there else '(NOT FOUND IN SOURCE)')
+def true(name,cond):
+    global bad
+    bad+=not cond; print('ok  ' if cond else 'DIFF',name)
+def given(*l):
+    for x in l: true('data in the question: '+x[:60],clean(x) in S)
+dist=lambda m,M:10*10**((m-M)/5)
+absm=lambda m,d:m-5*log10(d/10)
+
+given('diameter of 60&nbsp;mm and a focal length of 1.20&nbsp;m','focal length of 30&nbsp;mm','1.4{x10(-5)}&nbsp;rad at the Earth','3.0{x10(-4)}&nbsp;rad. The mean wavelength','550&nbsp;nm','85 light years away')
+ck('1b length',1.20+.030,'1.23','= # m {M}'); ck('1b magnification',1.20/.030,'40','0.030 = # {M}')
+ck('1c objective',550e-9/.060,'9.2e-6','= # rad {M}'); ck('1c eye',40*1.4e-5,'5.6e-4','= # rad, which')
+true('1c both conditions hold',550e-9/.060<1.4e-5 and 40*1.4e-5>3.0e-4)
+x=85*ly*1.4e-5; ck('1d metres',x,'1.13e13','= # m {M}'); ck('1d AU',x/AU,'75',': # AU')
+
+given('(2.9e6/420,(0,200,7)','14.0&nbsp;pc from the Earth','2.4{x10(-9)}&nbsp;{si("W m^-2")}')
+T=W/420e-9; ck('2a',T/100,'69','= #00 K (accept 6700'); true('2a range',6700<=W/430e-9 and W/410e-9<=7100); true('2b class F',6000<T<7500)
+P=4*pi*(14.0*pc)**2*2.4e-9; ck('2c distance',14.0*pc,'4.31e17','= # m {M}. <i>P</i>'); ck('2c power',P,'5.6e27','= # W {M}. From')
+r=lambda P,T:sqrt(P/(4*pi*sig*T**4)); ck('2c radius',r(P,T),'1.9e9','<i>r</i> = # m (accept'); true('2c range',1.7e9<=r(P,W/410e-9)<r(P,W/430e-9)<=2.0e9)
+ck('2d',P/PS,'15','= # times the power'); true('2d above the main sequence',P/PS>7)
+
+given('apparent magnitude of 2.1 and is 88 light years','wavelength of 690&nbsp;nm','absolute magnitude of 4.8 and a surface temperature of 5800','f98_dot(X,Y,4200,-.06')
+d=88/3.26; M=absm(2.1,d); T=W/690e-9; k=2.51**(4.8-M); ck('3b distance',d,'27.0','= # pc'); ck('3b M',M,'-0.06','= # (accept')
+ck('3c',T/100,'42','= #00 K {M}. Y'); ck('3d power',k,'87','= # {M}. Power is'); ck('3d radius',sqrt(k)*(5800/T)**2,'18','{M} = # (accept')
+true('3d range',17<=sqrt(k)*(5800/T)**2<=19 and 17<=sqrt(2.51**4.9)*(5800/4200)**2<=19)
+
+given('diameter 1.50&nbsp;m','diameter of 0.45&nbsp;m','exposure of 60&nbsp;s','3.9{x10(-6)}&nbsp;rad at a wavelength of 600&nbsp;nm')
+ck('4b',(.45/1.5)**2*100,'9.0','which is #%'); ck('4c factor',2.51**1.5,'3.98','= # {M}. Exposure'); ck('4c time',60*2.51**1.5/10,'24','3.98 = #0 s')
+ck('4e',600e-9/1.5,'4.0e-7','1.50 = # rad'); ck('4e ratio',3.9e-6/4e-7,'10','about # times wider',.5)
+
+given('f910_lc(5.2,1.3,6.2,.75,.35','485.97&nbsp;nm and 486.39','486.1&nbsp;nm. Calculate the radius')
+ck('5a',6.5-1.3,'5.2','period is # days'); ck('5b',2.51**-(6.95-6.20),'0.50','</sup> = #. This')
+dl=(486.39-485.97)/2; v=dl/486.1*c; T=5.2*86400; ck('5c shift',dl,'0.21','÷ 2 = # nm'); ck('5c speed',v,'1.3e5','= # {FB_MS} {M}. <i>T'); ck('5c period',T,'4.49e5','= # s {M}. <i>r'); ck('5c radius',v*T/2/pi,'9.3e9','= # m (accept')
+true('5c range',9.1<=round(v*5.1*86400/2/pi/1e9,1) and v*5.3*86400/2/pi<=9.5e9); ck('5d',(486.39+485.97)/2,'486.18','<b>d</b> # nm'); ck('5e',sqrt(.5),'0.7','radius about # times')
+
+rows=re.findall(r"\['(\d)','([\d.]+)','([\d.]*)','([\d.]+)','(\d*)'\]",S); pts=[]
+true('7 five rows',len(rows)==5)
+for n,m,d,l,v in rows:
+    D=dist(float(m),-19.3)/1e6; V=(float(l)-656.3)/656.3*3e5; pts.append((D,V))
+    if d: true(f'7 row {n} consistent',abs(D-float(d))<.06 and abs(V-float(v))<=25 and f'({d},{v})' in S)
+g=sum(a*b for a,b in pts)/sum(a*a for a,b in pts)
+ck('7a distance',pts[4][0],'132','= # Mpc'); ck('7a log',(16.3+19.3)/5,'7.12','÷ 10) = # {M}'); ck('7a speed',pts[4][1]/10,'859','= #0 {FB_KM}'); true('7 plotted point','(131.8,8590)' in S)
+ck('7b H',g,'65','{M} = # {FB_HU}',1); ck('7b printed gradient',9800/150,'65','{M} = # {FB_HU}'); true('7b range',63<=g<=67)
+ck('7c H',65e3/Mpc,'2.1e-18','= # {si("s^-1")} {M}. Age'); ck('7c s',Mpc/65e3,'4.7e17','= # s = 1.5'); ck('7c years',Mpc/65e3/yr,'1.5e10','= # years {M}. This'); true('7d blue shift',656.0<656.3 and 65*1.1<.3/656.3*3e5)
+
+given("'cloud of dust','29'","'star','5000'",'1.0{x10(7)}','diameter 3.5&nbsp;m','8000 light years from the Earth and 0.30 light years')
+ck('8a cloud',W/29,'1.0e-4','cloud # m'); ck('8a star',W/5000,'5.8e-7','star # m'); ck('8a gas',W/1e7,'2.9e-10','gas # m')
+ck('8c angle',.30/8000,'3.75e-5','= # rad {M}'); ck('8c limit',W/29/3.5,'2.9e-5','= # rad {M}'); true('8c resolved',.30/8000>W/29/3.5); ck('8d',(5000/29)**2,'3.0e4','= # {M}')
+
+given('3.2&nbsp;Mpc from the Earth','radius 5.0{x10(17)}&nbsp;m','656.30&nbsp;nm','656.21&nbsp;nm and 657.30&nbsp;nm','diameter 6.5&nbsp;m is used at a wavelength of 2.0')
+dl=(657.30-656.21)/2; v=dl/656.3*c; M=v*v*5e17/G; R=2*G*M/c**2; D=3.2*Mpc
+ck('9b shift',dl,'0.545','= # nm {M}'); ck('9b speed',v,'2.5e5','= # {FB_MS} {M}. (The'); ck('9b carried value',v,'2.49e5','(#)<sup>2</sup>'); ck('9 mean',(657.30+656.21)/2,'656.755','mean, # nm')
+true('9 mean agrees with Hubble',abs(((657.30+656.21)/2-656.3)/656.3*3e5-65*3.2)<2)
+ck('9c',M,'4.7e38','= # kg'); ck('9d',R,'6.9e11','= # m {M}'); ck('9e limit',2e-6/6.5,'3.1e-7','= # rad {M}. The distance'); ck('9e distance',D,'9.86e22','= # m. The disc'); ck('9e disc',1e18/D,'1.0e-5','subtends # rad. This is larger'); ck('9e horizon size',2*R,'1.4e12','horizon is # m'); ck('9e horizon',2*R/D,'1.4e-11','subtends # rad. This is far')
+
+given('3400&nbsp;K and a power output of 7.5{x10(24)}','It is 12&nbsp;pc','f912_dips((1.2,4.0,6.8,9.6),.1,.02,.997,1','6.96{x10(8)}','4.0{x10(9)}&nbsp;m from star N','diameter 10&nbsp;m')
+rs=r(7.5e24,3400); ck('11b',rs,'2.8e8','<i>r</i> = # m {M}'); ck('11c period',4.0-1.2,'2.8','period is # days'); ck('11c radius',rs*sqrt(.003),'1.5e7','= # m {M}'); ck('11d',(rs*sqrt(.003)/6.96e8)**2*100,'0.05','(about #%)')
+a=4e9/(12*pc); ck('11e distance',12*pc,'3.70e17','= # m, so'); ck('11e angle',a,'1.1e-8','= # rad {M}'); ck('11e limit',1e-6/10,'1.0e-7','= # rad {M}'); ck('11e ratio',1e-7/a,'10','about # times too small',1)
+true('11 orbit gives a sensible stellar mass',.2<4*pi**2*(4e9)**3/(G*(2.8*86400)**2)/1.99e30<.6)
+
+ck('12a H',500e3/Mpc,'1.62e-17','= # {si("s^-1")}'); ck('12a s',Mpc/500e3,'6.16e16','= # s, and'); ck('12a years',Mpc/500e3/yr,'1.96e9','gives # years'); ck('12c factor',10**(1.5/5),'2.0','</sup> = # {M}. The speeds'); ck('12c H',500/10**.3,'250','halved to # {FB_HU}',1); ck('12c age',2*Mpc/500e3/yr,'3.9e9','doubled to # years'); ck('12c today',Mpc/65e3/yr,'1.5e10','gives # years.)')
+
+given('486.1&nbsp;nm. In the light from star V, its wavelength is 486.65','−3.40&nbsp;eV','−0.85&nbsp;eV','apparent magnitude of 14.9','about +1.4')
+E=(3.40-.85)*e; ck('13a energy',E,'4.08e-19','= # J {M}'); ck('13a wavelength',h*c/E,'4.88e-7','= # m {M}',.006); v=.55/486.1*c; ck('13c',v,'3.4e5','= # {FB_MS} {M}, away')
+ck('13d Hubble',v/1e3/65,'5.2','= # Mpc {M}. But'); ck('13d magnitudes',dist(14.9,1.4),'5.0e3','= # pc {M}'); ck('13d ratio',v/1e3/65*1e6/dist(14.9,1.4),'1000','about # times smaller',100)
+
+given('apparent magnitude of 15.8','has a wavelength of 563.9')
+z=(563.9-486.1)/486.1; d=z*3e5/65; M=absm(15.8,d*1e6); ck('14a z',z,'0.160','486.1 = # {M}'); ck('14a v',z*3e5,'4.80e4','= # {FB_KM}'); ck('14a d',d/10,'74','= #0 Mpc'); ck('14b',M,'-23.5','{M} = # {M}'); ck('14c',-19.3-M,'4.2','by # magnitudes'); ck('14c factor',2.51**4.2,'50','= # (accept',5)
+
+y=PAPERS.read_text(encoding='utf-8'); y=y[y.index('# Main list'):y.index('# Skills that Chapter 1 left')]
+want=sorted(('S' if s else a)+' '+q for a,s,q in re.findall(r'^\| Paper 3B (?:June 20(\d\d)|(Specimen)) (\S+) \|',y,re.M))
+got=[]
+for g in re.findall(r"\[pp\('(3B: .*?)'\)",src('back.py')):
+    for i in g[4:].split(', '):
+        a,*q=i.split(' '); got+=[a+' '+x for x in q]
+print('past paper rows wanted',len(want),'listed',len(got))
+true('141 rows in papers.md',len(want)==141==len(set(want))); true('each past paper row listed exactly once',sorted(got)==want)
+print('differences in this section:', bad); total += bad
+
+
+print('\ntotal differences:', total)
+raise SystemExit(1 if total else 0)
