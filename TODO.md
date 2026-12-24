@@ -7,7 +7,7 @@
 | 3 Waves | 29 Dec | see "Chapter 3 notes" below | done 24 Dec (v1) |
 | 4 Mechanics and materials | 31 Dec | see "Chapter 4 notes" below | done 24 Dec (v1) |
 | 5 Electricity | 3 Jan | see "Chapter 5 notes" below | done 24 Dec (v1) |
-| 6 Further mechanics and thermal physics | 5 Jan | | |
+| 6 Further mechanics and thermal physics | 5 Jan | see "Chapter 6 notes" below | done 24 Dec (v1) |
 | 7 Fields and their consequences | 8 Jan | see "Chapter 7 notes" below | done 24 Dec (v1) |
 | 8 Nuclear physics | 16 Jan | see "Chapter 8 notes" below | done 24 Dec (v1) |
 | 9 Astrophysics | 20 Jan | see "Chapter 9 notes" below | done 24 Dec (v1) |
@@ -35,7 +35,7 @@ Whole book finished by the student: 27 January 2027. Papers from 2019 onwards ar
 
 Decisions made while writing:
 - Boxes labelled Mark scheme and Examiner report name the paper, year and question number, as AGENTS.md rule 9 asks, including papers from 2019 onwards. They say what earned or lost the mark and never quote the question. The owner confirmed this on 24 December ("do what Chapter 2 did", and Chapter 2 names the year of a report).
-- The past paper tables list 187 questions by number and skill only.
+- The past paper tables list 188 questions by number and skill only. Paper 3A June 2023 1.1 was added to the Prefixes row on 24 December, after the whole-book check found it in no chapter's table.
 - General skills that the papers test but that need later physics are not taught here. Page 66 tells the student where each one comes (for example oscilloscope traces in Chapters 3 and 7, planning experiments in Chapters 3 to 8). Later chapters must keep those promises, or page 66 must change. The full list is in `chapters/ch1/papers.md` under "General skills left for later chapters", so read that section when writing each later chapter.
 - Length: 77 pages, against 45 for Chapter 2. About 32 pages are teaching, 30 are questions, 11 are answers and 6 are the summary, checklist and tables. The spec section is short, but 187 past paper questions test these skills, most of them in Paper 3A. The owner said on 24 December that the length is fine and that no question should be dropped. Do not cut questions from later chapters to save pages.
 - A percentage uncertainty is quoted to 2 significant figures throughout, and answers do not say "accept 1%". Paper 3A June 2021 3.3, June 2022 3.3 and June 2025 2.3 demanded at least 2. June 2020 1.4 and June 2023 3.3 allowed 1, so 2 is the safe choice.
@@ -94,6 +94,26 @@ Uncertain points:
 - AQA's documents disagree in eight places (listed in `chapters/ch5/papers.md`). The chapter teaches the wording that is safe in all of them.
 - Five rows of the past paper tables are weaker matches: Paper 3A June 2025 4.1, Paper 1 June 2019 7.2, Paper 3A June 2024 1.8, Paper 1 June 2023 Q29 and Paper 1 June 2024 6.2.
 - Chapter 5's tables promise that natural log graphs and log-log graphs are taught in Chapter 7. Checked when Chapter 7 was finished: they are in 7.4, 7.10 and 7.11.
+
+## Chapter 6 notes
+227 pages, 164 questions, 1064 marks, 77 worked examples. Ten sections (6.1 Circular motion, 6.2 Simple harmonic motion, 6.3 Mass-spring systems and the simple pendulum, 6.4 Energy and damping in oscillations, 6.5 Forced vibrations and resonance, 6.6 Thermal energy transfer, 6.7 The gas laws and absolute zero, 6.8 The ideal gas equation, 6.9 The kinetic theory model, 6.10 Molecular speeds, kinetic energy and temperature) and a mixed exercise of 15. Required practical 7 is in 6.3 and required practical 8 is in 6.7. `python chapters/ch6/verify.py` recalculates every answer (1168 checks) and checks that every past paper question in `papers.md` is in exactly one table row. The full record is in `chapters/ch6/notes.md`.
+
+Main points:
+- Checked by blind solving of every question in two stages (no wrong final answer), three fact checks of every Mark scheme and Examiner report box and every data sheet claim, and further checks by fresh checkers of everything changed after each round. The last checker compared the whole text of the final PDF with the one it had judged.
+- Closeness: one question that was a near copy in context, about ten parts that repeated an unseen part and three worked examples were rewritten. 42 questions and three worked examples practise the same type of question as an unseen paper and were left, as the owner allowed. The list is in `notes.md`.
+- **Boxes, and a point for the owner.** Chapter 6 applied a stricter rule than the other chapters to boxes that name a paper from June 2019 onwards: such a box may not show what the question asked or hand over any creditworthy piece of its answer, and gives one marking point only. 32 of its 78 boxes were deleted or became Watch out boxes that name no paper. The other chapters follow the rule the owner chose on 24 December ("do what Chapter 2 did": name the paper, say what earned or lost the mark, never quote the question), so they may hold boxes that Chapter 6's pass would have cut. The rule is written out in `chapters/ch6/notes.md` in case the owner wants it applied to the whole book.
+- Changed after the last independent check: one Examiner report box in 6.10 and eight notes in `papers.md`, which quoted AQA's reports word for word and were paraphrased by the main session.
+- The past paper tables list 166 question parts with Chapter 6 as the main physics and 44 from other chapters. The main session checked by script that all 164 first-pass questions for this chapter are in its tables.
+- Chapter 1's promises that name Chapter 6 are kept: the tangent and the area under a curve are recapped in 6.2 and 6.8, and a curve of best fit is drawn and extended in 6.4 and 6.7.
+- Damping as "the same fraction each cycle" is taught as a model that a question must give. The phase difference between a driver and a driven oscillator takes half a page of 6.5 and is labelled as not listed in the specification.
+
+Uncertain points:
+- The printed key for Paper 2 Specimen Q21 is wrong (it prints C; the physics gives D). The past paper page tells the student so.
+- AQA's documents disagree in 13 places, and 43 mark scheme errors or oddities are listed in `chapters/ch6/papers.md`. The chapter teaches the wording that is safe in all of them.
+- Weaker table rows: Paper 2 June 2023 2.2, June 2025 2.4, June 2019 Q10, June 2022 Q12, June 2024 5.3 and June 2019 2.2; Paper 3A June 2018 3.3 and June 2022 4.6; Paper 1 June 2024 6.2. Paper 3A June 2025 4.1 and 4.2 have no exercise question here; the chapter sends the student to Chapter 4 section 4.13. No chapter has an exercise question on 4.2 (the circumference of a circle from a measured diameter).
+- Not checked against a published source, because there was no network access: the values given in questions for real materials and gases, and the names and dates in the history tables of 6.9. Every such value is given in its question.
+- Accept ranges for values read from figures are ours, not AQA's.
+- 23 teaching and question pages and two answer pages are less than two-thirds full, because a block would not split. Pages 36 and 147 are under half full.
 
 ## Chapter 7 notes
 347 pages, 255 questions, 1582 marks. Seventeen sections (7.1 Gravitational fields, 7.2 Gravitational potential, 7.3 Orbits of planets and satellites, 7.4 Logarithmic graphs and power laws, 7.5 Coulomb's law, 7.6 Electric field strength, 7.7 Electric potential, 7.8 Capacitance and energy stored, 7.9 The parallel plate capacitor, 7.10 Capacitor charge and discharge, 7.11 Required practical 9: finding a time constant, 7.12 Magnetic flux density, 7.13 Moving charges in a magnetic field, 7.14 Magnetic flux and electromagnetic induction, 7.15 The rotating coil and the search coil, 7.16 Alternating currents and the oscilloscope, 7.17 The transformer) and a mixed exercise of 15. Required practical 9 is Section 7.11, required practical 10 is in 7.12 and required practical 11 is in 7.15. `python chapters/ch7/verify.py` recalculates every answer (2,075 checks). The full record is in `chapters/ch7/notes.md`.
@@ -155,7 +175,7 @@ Uncertain points:
 
 ## Saved for later chapters (found while writing Chapter 1)
 - **Chapter 5 or 7:** settled. Paper 3A Specimen 2.2 and 2.3 need only Chapter 5 physics and are practised in 5A question 7. Paper 2 June 2025 4.3 is a gravitational fields question and belongs to Chapter 7. Chapter 1 still tells the student to leave both until after Chapter 7, which is safe but later than needed for the specimen question.
-- **Chapter 6:** the printed key for Paper 2 Specimen Q21 looks wrong (see `chapters/ch1/papers.md`, "Mark scheme errors and oddities").
+- **Chapter 6:** settled. The printed key for Paper 2 Specimen Q21 is wrong (it prints C and the physics gives D). Chapter 6's past paper page tells the student so in one sentence.
 - **Chapter 8:** settled. Paper 2 June 2023 6.1 is in Chapter 8's tables, matched to 8G question 6.
 - **Chapter 8:** AGENTS.md rule 1 says mark schemes accept 1.67 × 10⁻²⁷ kg per nucleon. That is not safe for a mass defect: Paper 2 June 2022 6.2 does not accept it for the final marks. Chapter 8 teaches this. AGENTS.md itself still needs the owner to change it.
 - **All chapters:** the build needs the Fira Sans and Liberation Serif fonts installed on the computer (README step 2). Chapter 1's build prints `FONT MISSING` if one is absent. Chapter 2's build does not check.
