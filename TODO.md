@@ -12,14 +12,20 @@
 | 8 Nuclear physics | 16 Jan | see "Chapter 8 notes" below | done 24 Dec (v1) |
 | 9 Astrophysics | 20 Jan | see "Chapter 9 notes" below | done 24 Dec (v1) |
 
-## Chapters 3 to 9: being written at the same time (started 24 December)
-Each of these chapters is being written on its own branch, `build/ch3` to `build/ch9`, and is merged into `main` when it has passed every check. A chapter is finished only when its row in the table above says done. Until then its branch can hold unfinished work.
+## The whole book is built (24 December)
+All nine chapters, the Chapter 2 list, both review exercises and the merged PDF are finished and on `main`. The book is 1,680 pages: Chapter 1 is 77, Chapter 2 is 59, Chapter 3 is 131, Chapter 4 is 239, Chapter 5 is 177, Chapter 6 is 227, Chapter 7 is 347, Chapter 8 is 198, Chapter 9 is 225. Chapter 5's PDF ends with Review exercise 1 and Chapter 9's with Review exercise 2. `AQA Physics textbook.pdf` is the nine PDFs joined, with a bookmark for each chapter; run `python tools/merge.py` again after any chapter is rebuilt.
 
-The branches are on the computer that started the build, not on GitHub. If a session ends before a chapter is merged, the next session should run `git branch --list "build/*"`, look at the newest commit on that chapter's branch, and carry on from there with the steps in `BUILD_BOOK.md`.
+**For the owner to decide.** None of these stops the student starting.
+1. **Length.** The owner was told "about 1,300 pages" on 24 December and accepted it ("i did not expect it to be that many but i guess alr"). The finished book is 1,680 pages. Nearly half is teaching, a third is exercise questions, and the rest is worked answers and tables. To finish by 27 January the student needs about 50 pages a day. No question has been cut, as the owner asked. If it is too long, the cheapest fix is a short list for each exercise of the questions to do first; nothing would be deleted.
+2. **Paper 3B June 2025 question 3.3.** Its mark scheme has the supernova evidence the wrong way round. See "Chapter 9 notes" for what the chapter does about it and the other choices.
+3. **Boxes that name unseen papers.** Chapter 6 used a stricter rule than the other chapters. See "Chapter 6 notes".
+4. **Chapter 2's own questions that are close to unseen papers.** See "Chapter 2 notes".
+5. **`AGENTS.md` rule 1** says mark schemes accept 1.67 × 10⁻²⁷ kg per nucleon. That is not safe for a mass difference (see "Chapter 8 notes"). `AGENTS.md` has not been changed.
+6. **The repository is public.** `BUILD_BOOK.md` says to keep it private. The owner said on 24 December that it does not matter.
+
+How it was built: Chapters 3 to 9 were written at the same time, each on its own branch (`build/ch3` to `build/ch9`), and merged into `main` after passing every check. The branches are only on the computer that ran the build and are no longer needed.
 
 Before the chapters were started, one pass over Papers 1, 2 and 3A gave every question part to one chapter: 1,233 parts in 30 papers, and every paper's marks add up. Each chapter's `papers.md` starts from its share of that list, then reads each question and mark scheme in full. Paper 3B is all Chapter 9.
-
-Length: the new chapters are much longer than Chapters 1 and 2 (Chapter 3 is 131 pages, Chapter 4 is 239 and Chapter 5 is 154), and the whole book will be about 1,650 to 1,700 pages. Nearly half is teaching, a third is exercise questions, and the rest is worked answers and tables. The owner was told "about 1,300 pages" on 24 December and accepted it ("i did not expect it to be that many but i guess alr"). The total has grown since then and he has not yet been asked about the larger figure. No question has been cut.
 
 Each finished chapter has a `notes.md` beside its `spec.md` and `papers.md`, with the full record of decisions, uncertain points and what it hands to other chapters. The sections below give the main points only.
 
@@ -81,7 +87,7 @@ Uncertain points:
 - Accept ranges for values read from graphs and drawings are ours, not AQA's.
 
 ## Chapter 5 notes
-154 pages, 110 questions, 794 marks. Eight sections (5.1 Current, potential difference and resistance, 5.2 Current-voltage characteristics, 5.3 Resistivity, 5.4 Temperature, thermistors and superconductors, 5.5 Series and parallel circuits, 5.6 Energy and power, 5.7 The potential divider, 5.8 Emf and internal resistance) and a mixed exercise of 14. Required practical 5 is in 5.3 and required practical 6 is in 5.8. `python chapters/ch5/verify.py` recalculates every answer and checks that every past paper question in `papers.md` is in exactly one table row. The full record is in `chapters/ch5/notes.md`.
+154 pages, 110 questions, 794 marks (the PDF is 177 pages, because Review exercise 1 follows the chapter's answers). Eight sections (5.1 Current, potential difference and resistance, 5.2 Current-voltage characteristics, 5.3 Resistivity, 5.4 Temperature, thermistors and superconductors, 5.5 Series and parallel circuits, 5.6 Energy and power, 5.7 The potential divider, 5.8 Emf and internal resistance) and a mixed exercise of 14. Required practical 5 is in 5.3 and required practical 6 is in 5.8. `python chapters/ch5/verify.py` recalculates every answer and checks that every past paper question in `papers.md` is in exactly one table row. The full record is in `chapters/ch5/notes.md`.
 
 Main points:
 - Checked by blind solving of every question (no wrong final answer found), two fact checks, two passes for closeness to the June 2019 to June 2025 papers, and a blind re-solve after each of three rounds of fixes. The last came back clean.
@@ -149,14 +155,14 @@ Uncertain points:
 - Some question data are invented to give clean physics, for example the radii in 8G 9 and the caesium ratio in the 8.4 challenge. The list is in `notes.md`.
 - Paper 2 June 2022 6.2: the mark scheme prints two accepted ranges far apart, one marked as still to be confirmed. The chapter never prints the lower one. `AGENTS.md` rule 1 should say that 1.67 × 10⁻²⁷ kg is for specific charge, density and total mass, not for a mass difference. `AGENTS.md` has not been changed.
 - Weaker table matches: Paper 2 June 2023 7.2, Paper 3A June 2025 3.4 and Paper 2 June 2023 4.3.
-- Choosing the scales for a log-log graph on a blank grid rests on Chapter 7. References to Chapters 4, 6 and 7 were written before those chapters were finished: check them in the whole-book pass.
+- Choosing the scales for a log-log graph on a blank grid rests on Chapter 7. References to Chapters 4, 6 and 7 were checked against the finished chapters in the whole-book pass and are right.
 - Nineteen pages are less than two-thirds full, because a worked example or a graph question would not split.
-- The Chapter 8 lead wrote a script that finds worked examples where two pointer lines run together (it found five in Chapter 8, all fixed). It has not been run on the other chapters.
+- The Chapter 8 lead wrote a script that finds worked examples where two pointer lines run together (it found five in Chapter 8, all fixed). A check of the same kind was then run on every chapter: see "Whole book".
 
 ## Chapter 9 notes
-201 pages, 145 questions, 1077 marks, 69 worked examples. Twelve sections (9.1 The refracting telescope, 9.2 Reflecting telescopes and aberrations, 9.3 Resolving power, collecting power and detectors, 9.4 Telescopes for other wavelengths, 9.5 Magnitudes and distances, 9.6 Black-body radiation and stars, 9.7 Spectral classes, 9.8 The Hertzsprung-Russell diagram, 9.9 Supernovae, neutron stars and black holes, 9.10 The Doppler effect and binary stars, 9.11 Hubble's law, the Big Bang and quasars, 9.12 Exoplanets) and a mixed exercise of 14. The option has no required practicals. `python chapters/ch9/verify.py` recalculates every answer and checks that every Paper 3B question part in `papers.md` is in exactly one table row. The full record is in `chapters/ch9/notes.md`.
+201 pages, 145 questions, 1077 marks, 69 worked examples (the PDF is 225 pages, because Review exercise 2 follows the chapter's answers). Twelve sections (9.1 The refracting telescope, 9.2 Reflecting telescopes and aberrations, 9.3 Resolving power, collecting power and detectors, 9.4 Telescopes for other wavelengths, 9.5 Magnitudes and distances, 9.6 Black-body radiation and stars, 9.7 Spectral classes, 9.8 The Hertzsprung-Russell diagram, 9.9 Supernovae, neutron stars and black holes, 9.10 The Doppler effect and binary stars, 9.11 Hubble's law, the Big Bang and quasars, 9.12 Exoplanets) and a mixed exercise of 14. The option has no required practicals. `python chapters/ch9/verify.py` recalculates every answer and checks that every Paper 3B question part in `papers.md` is in exactly one table row. The full record is in `chapters/ch9/notes.md`.
 
-**For the owner to decide: Paper 3B June 2025 question 3.3.** Its mark scheme credits a statement that type 1a supernovae are brighter than expected. The accepted evidence is the other way round (distant ones are dimmer than expected), and the chapter teaches that. The main session read the question paper and the mark scheme and confirms it. What the chapter does now: a three-sentence note at the very end of the answers (page 201), headed "A note to read only after you have sat Paper 3B June 2025", and a sentence under the past paper tables (page 167) that sends the student there before marking the question. The other choices are to take both out and tell the student in person, or to leave them.
+**For the owner to decide: Paper 3B June 2025 question 3.3.** Its mark scheme credits a statement that type 1a supernovae are brighter than expected. The accepted evidence is the other way round (distant ones are dimmer than expected), and the chapter teaches that. The main session read the question paper and the mark scheme and confirms it. What the chapter does now: a three-sentence note at the end of the chapter's own answers (page 201, just before Review exercise 2), headed "A note to read only after you have sat Paper 3B June 2025", and a sentence under the past paper tables (page 167) that sends the student there before marking the question. The other choices are to take both out and tell the student in person, or to leave them.
 
 Main points:
 - Checked by blind solving of every question in two stages, a fact check, two checks of every row of the checklist and tables, and five passes for closeness to the June 2019 to June 2025 papers. No blind check found a wrong final answer in a section. The mixed exercise, summary and checklist had five errors at first; all were fixed and checked again.
@@ -211,7 +217,39 @@ Uncertain points:
 Done. Absorption of alpha, beta and gamma, safe handling and the background count are in 8.2, and half-life is in 8.4. Paper 2 June 2019 Q18 and Paper 3A June 2019 1.1 are in Chapter 8's tables.
 
 ## Whole book
-- [ ] Review exercise after Chapter 5
-- [ ] Review exercise after Chapter 9
+- [x] Review exercise after Chapter 5
+- [x] Review exercise after Chapter 9
 - [x] Chapter 2 list finished
-- [ ] Merged PDF
+- [x] Notation, colours and headings match in every chapter
+- [x] Merged PDF
+
+### Whole-book checks (24 December)
+Run by script from the main session on the finished book:
+- Every one of the 1,233 question parts of Papers 1, 2 and 3A is in at least one chapter's past paper tables, and all 141 parts of Paper 3B are in Chapter 9's. One part was in none (Paper 3A June 2023 1.1) and was added to Chapter 1.
+- Every past paper question that one chapter sends the student to another chapter for is in that chapter's tables (12 groups of questions).
+- Every skill that Chapter 1 page 66 promises for a later chapter is taught there.
+- Every section or exercise of another chapter that a chapter names exists.
+- The stylesheet is the same in all nine chapters, every chapter has the same standard headings, and every section heading carries its spec number. Notation matches (× 10 for powers of ten, "pd", "(1)" for a mark). Chapter 4 had "p.d." in six places and was changed. Chapter 9 keeps "ionized" in one table, which is the specification's own spelling.
+- `verify.py` gives 0 differences for all nine chapters, and `tools/check_marks.py` gave only the expected lines for levels-marked questions at each chapter's last build.
+
+Known and left:
+- **Pointer lines in worked examples.** In some worked examples two of the red pointer lines run close together or share a short stretch, which makes them a little harder to follow. Nothing is hidden or wrong. It comes from the helper that draws them, which Chapter 2 also uses, and it was not changed. The examples are: Chapter 1: 2, 25, 28, 30. Chapter 2: 19. Chapter 3: 1, 13, 32. Chapter 4: 1, 5, 9, 10, 13, 27, 29, 34, 38, 39, 44, 64. Chapter 5: 9, 13, 49. Chapter 6: 7, 8, 15, 17, 27, 35, 58, 64. Chapter 7: 28, 40, 43, 76, 77, 78, 79. Chapter 8: 16, 66. Chapter 9: 28, 40, 67.
+- The whole-book checks are by script and by keyword. They show that a named section or table entry exists, not that every sentence about another chapter is right. The main session read Chapter 8's sentences about Chapters 4, 6 and 7 and found them right.
+
+### Review exercise notes
+Both exercises sit after the answers of their chapter, with their own answers after them, and are recalculated by that chapter's `verify.py`. Neither names a past paper or says what a mark scheme credits.
+
+**Review exercise 1 (end of Chapter 5; Chapters 1 to 5):** 30 questions, 210 marks (10 multiple choice, 16 structured, 2 in the style of Paper 3A, 2 marked by levels). With it Chapter 5 is 177 pages, 140 questions and 1,004 marks.
+- Checked by blind solving in six rounds, a fact check, and a comparison with the final text of Chapters 1 to 5. The last check found nothing, and nothing was changed after it.
+- The comparison with the chapters found seven questions or parts that repeated a chapter question (two of them created by the questions added to Chapter 2 on the same day). All were replaced.
+- It is more mixed than a real paper. A study of Papers 1 and 3A found that a question joining two physics chapters is uncommon, so the introduction says so.
+- Not checked against a published source, because there was no network access: curium-244 as an alpha source and its alpha energy, antiprotons stopping in liquid hydrogen, and the two graphite spacings. Every value is given in its question.
+
+**Review exercise 2 (end of Chapter 9; Chapters 1 to 9):** 30 questions, 241 marks (10 multiple choice, 16 structured, 2 in the style of Paper 3A on required practicals 7 and 9, 2 marked by levels). Most of the weight is on Chapters 6 to 9. With it Chapter 9 is 225 pages, 175 questions and 1,318 marks.
+- Checked by blind solving in four rounds, an arithmetic check of all 30 answers, a fact check against every paper from June 2019, and a comparison with the final text of all nine chapters. Every fix had its own independent check, and nothing in the exercise was changed after the last one.
+- One wrong value was found and corrected along the way (the energy released in question 13e). No blind check found another wrong final answer.
+- Closeness: one multiple-choice question was too close to two unseen papers and was replaced. Twelve questions or parts repeated a chapter question, worked example or challenge (three of them from Chapter 6) and were rewritten or replaced, and question 8 was given new data.
+- Partial overlaps with chapter questions were judged acceptable and kept: 25a and 25b (Chapter 7 mixed question 10), 23 (9I question 3), 21a and 21b (7C question 9), 24a and 24b (8B question 10) and 11a to 11c (6A question 10). The first mark of 15c is the same demand as Paper 2 June 2019 2.4, in a different setting.
+- Not confirmed: the searches for repeats and near copies of the three questions written last (1, 7 and 15) were by keyword. The nuclear data in question 13 are from memory. Every value is given in its question.
+- Changed by the main session after the exercise was attached: one sentence on Chapter 9's past paper page, which now says the June 2025 note is at the end of the chapter's own answers, just before Review exercise 2.
+
