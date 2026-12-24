@@ -8,7 +8,7 @@
 | 4 Mechanics and materials | 31 Dec | see "Chapter 4 notes" below | done 24 Dec (v1) |
 | 5 Electricity | 3 Jan | see "Chapter 5 notes" below | done 24 Dec (v1) |
 | 6 Further mechanics and thermal physics | 5 Jan | | |
-| 7 Fields and their consequences | 8 Jan | | |
+| 7 Fields and their consequences | 8 Jan | see "Chapter 7 notes" below | done 24 Dec (v1) |
 | 8 Nuclear physics | 16 Jan | see "Chapter 8 notes" below | done 24 Dec (v1) |
 | 9 Astrophysics | 20 Jan | see "Chapter 9 notes" below | done 24 Dec (v1) |
 
@@ -93,7 +93,26 @@ Main points:
 Uncertain points:
 - AQA's documents disagree in eight places (listed in `chapters/ch5/papers.md`). The chapter teaches the wording that is safe in all of them.
 - Five rows of the past paper tables are weaker matches: Paper 3A June 2025 4.1, Paper 1 June 2019 7.2, Paper 3A June 2024 1.8, Paper 1 June 2023 Q29 and Paper 1 June 2024 6.2.
-- Chapter 5's tables promise that natural log graphs and log-log graphs are taught in Chapter 7. Check this when Chapter 7 is finished.
+- Chapter 5's tables promise that natural log graphs and log-log graphs are taught in Chapter 7. Checked when Chapter 7 was finished: they are in 7.4, 7.10 and 7.11.
+
+## Chapter 7 notes
+347 pages, 255 questions, 1582 marks. Seventeen sections (7.1 Gravitational fields, 7.2 Gravitational potential, 7.3 Orbits of planets and satellites, 7.4 Logarithmic graphs and power laws, 7.5 Coulomb's law, 7.6 Electric field strength, 7.7 Electric potential, 7.8 Capacitance and energy stored, 7.9 The parallel plate capacitor, 7.10 Capacitor charge and discharge, 7.11 Required practical 9: finding a time constant, 7.12 Magnetic flux density, 7.13 Moving charges in a magnetic field, 7.14 Magnetic flux and electromagnetic induction, 7.15 The rotating coil and the search coil, 7.16 Alternating currents and the oscilloscope, 7.17 The transformer) and a mixed exercise of 15. Required practical 9 is Section 7.11, required practical 10 is in 7.12 and required practical 11 is in 7.15. `python chapters/ch7/verify.py` recalculates every answer (2,075 checks). The full record is in `chapters/ch7/notes.md`.
+
+Main points:
+- Checked by blind solving of every question (no wrong final answer or multiple-choice key was found in any round), a fact check of about 130 Mark scheme and Examiner report boxes, a check of every changed item after each of two rounds of fixes, a check of the summary, checklist and tables by four checkers, and a check of all 65 statements about the data sheet.
+- Closeness was by far the commonest fault. About 80 questions and worked examples followed a real question too closely, most of them June 2019 to June 2025 questions, and were replaced or rewritten. No question was dropped. Ten cases were judged far enough from the source and left; they are listed in `notes.md`.
+- Changed after the last independent check: two sentences that repeated AQA wording, reworded by the main session (the opening of 7G question 12 and one Examiner report box in Section 7.6), and five notes in `papers.md` paraphrased for the same reason.
+- The past paper tables list 358 question parts: all 322 with this chapter as the main physics, 28 from other chapters whose marks need a skill taught here, and 8 Paper 2 nuclear questions that the student is told to leave until Chapter 8. Chapter 8's tables list those eight.
+- Promises from other chapters are kept. The oscilloscope as a voltmeter, peak, peak-to-peak and rms values are in 7.16, and the oscilloscope questions Chapter 3 left are in the tables. Log scales and log-log graphs are in 7.4, natural log graphs in 7.10 and 7.11. The tangent and the area under a curve are recapped in 7.2, 7.7, 7.10 and 7.14. The main session checked by script that every past paper question one chapter sends to another is in that chapter's tables.
+- Wording taught is the wording every mark scheme we read credits, for example "induced emf" in Lenz's law and Faraday's law, and "fewer volts per division" in place of "increase the Y-gain".
+- "Not on the data sheet" means not in the part of the data sheet for this topic. The Turning points option list prints r = mv/Be and ½mv² = eV, and Section 7.13 says so.
+
+Uncertain points:
+- AQA's documents disagree or contain faults in about 60 places (listed in `chapters/ch7/papers.md`). The chapter teaches the answer that is right and safe in each case and never repeats the fault.
+- Weaker table matches, where the skill is taught but the listed questions practise only part of it: Paper 2 June 2023 3.4 and 4.3, Specimen 2.4, June 2018 3.5, June 2021 1.2, 1.5 and 5.4, June 2022 Q17, June 2024 2.4 and June 2020 4.4; Paper 3A Specimen 2.5, June 2017 2.5 and 2.6, June 2020 2.6, June 2021 1.5 and 3.5, June 2023 3.2, 3.4, 3.5 and 3.6.
+- Three checklist rows have no exercise question (the definition of a force field, the three sources of fields, plotting field patterns with conducting paper).
+- Not checked against a published source, because there was no network access: the real-world values used as question data (planets, satellites, accelerators, power lines). Every value a question needs is given in the question.
+- Accept ranges for values read from figures are ours, not AQA's.
 
 ## Chapter 8 notes
 198 pages, 122 questions, 840 marks, 78 worked examples. Nine sections (8.1 Rutherford scattering, 8.2 Alpha, beta and gamma radiation, 8.3 The inverse-square law for gamma radiation, 8.4 Radioactive decay, 8.5 Decay graphs, models and uses, 8.6 Nuclear instability, 8.7 Nuclear radius, 8.8 Mass and energy, 8.9 Induced fission and safety) and a mixed exercise of 15. Required practical 12 is in 8.3. `python chapters/ch8/verify.py` recalculates every answer and checks that every question in `papers.md` is in a past paper table. The full record is in `chapters/ch8/notes.md`.
