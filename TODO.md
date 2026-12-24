@@ -2,7 +2,7 @@
 
 | Chapter | Ready by | Uncertain points | Status |
 |---|---|---|---|
-| 2 Particles and radiation | done | | usable now; finish the list below after Chapter 9 |
+| 2 Particles and radiation | done | see "Chapter 2 notes" below | done; its list was finished on 24 Dec (v4) |
 | 1 Measurements and their errors | 28 Dec | see "Chapter 1 notes" below | done 24 Dec (v1); the owner approved the standard |
 | 3 Waves | 29 Dec | see "Chapter 3 notes" below | done 24 Dec (v1) |
 | 4 Mechanics and materials | 31 Dec | | |
@@ -85,14 +85,32 @@ Uncertain points:
 - **Chapter 8:** AGENTS.md rule 1 says mark schemes accept 1.67 × 10⁻²⁷ kg per nucleon. That is not safe for a mass defect: Paper 2 June 2022 6.2 does not accept it for the final marks.
 - **All chapters:** the build needs the Fira Sans and Liberation Serif fonts installed on the computer (README step 2). Chapter 1's build prints `FONT MISSING` if one is absent. Chapter 2's build does not check.
 
-## Chapter 2, still to do
-- Expand the mixed exercise from 6 questions to 12-15.
-- Add partly completed interaction diagrams.
-- Say which equations are on the data sheet.
-- Add question numbers to the examiner report boxes.
-- Put spec numbers in the section headings.
-- Recheck Papers 2 and 3A. Only Paper 2 June 2018 has been fully rechecked.
-- Three Examiner report boxes quote June 2024 reports: annihilation ("fewer than 35%"), exchange particles ("most students named the virtual photon") and the photoelectric effect ("fewer than 12%"). AQA's website has no 2024 or 2025 reports, so these could not be checked on 24 December 2026. The owner left the choice to us. Decision: remove the three boxes when this list is done, unless the report has been published by then and they can be checked.
+## Chapter 2 notes
+The list that was here is finished (24 December). The chapter is now 59 pages, 92 questions, 553 marks (it was 45 pages, 70 questions, 363 marks), and the PDF is v4. `python chapters/ch2/verify.py` recalculates every answer (721 checks). The full record is in `chapters/ch2/notes.md`.
+
+What was done:
+- Mixed exercise: 14 questions (was 6). The first six are unchanged.
+- Partly completed diagrams: interaction diagrams (2D 8, 9), photoelectric graphs (2F 9, 10), energy levels and spectra (2G 10, 12) and electron diffraction (2H 9). Each answer shows the finished figure.
+- Every equation, constant and table says whether it is on the data sheet. Every box that cites a mark scheme or report names the paper and question. Every section heading has its spec number.
+- Papers 1, 2 and 3A were read again in full. The tables now list 133 questions (12 more). 22 questions were added for skills with no practice, at the end of each exercise, so no existing question number changed.
+- The three boxes that quoted June 2024 examiner reports: the statistics were removed, because AQA has published no 2024 or 2025 report. Two became Mark scheme boxes (Paper 1 June 2024 2.4 and 1.4) and one became a Watch out box.
+
+Changes to the pages that were already there:
+- The whole chapter had a blind check for the first time. No printed final answer was wrong.
+- Ten small changes were made, each listed with its evidence in `notes.md`: a missing assumption or value added (2C 3, Example 22, 2F 5e, Mixed 5c); an ambiguity removed (2E challenge b, 2G 3); wording made safe against the mark schemes (answers to 2D 3b and 2D 7b, "strong nuclear force", "neutron-rich"); two table labels changed; and one intermediate value in the 2A challenge answer (1.67 is now 1.68 × 10⁻²⁶ kg, from unrounded working; the final answer is the same).
+
+For the owner to decide (left as written):
+- Some existing questions are close to a question in an unseen paper. The closest are 2C 8 (Paper 1 June 2024 2.3, 2.4), 2G 6a and 6b (June 2025 8.1, 8.2), Example 16 with 2D 5a (June 2024 1.4), Example 9 with 2B 6a (June 2022 2.2) and 2H 3 (June 2023 Q13). The full list is in `notes.md`.
+- The row labels "Strangeness" and "Weak decays" in the past paper tables hint at the first mark of an unseen question.
+
+Uncertain points:
+- Seven rows of the past paper tables are fair or weak matches (listed in `chapters/ch2/papers.md`). Paper 1 Specimen 1.5 is the weak one: its safety argument belongs to Chapter 8.
+- Six new questions were rewritten because a checker judged them too close to an unseen paper. After that every new question was classed as the same type or distinct.
+- 2D 9 uses an interaction the specification does not name (a neutrino and a neutron). The student needs only the charge at each junction.
+- Data in the new questions were recalled, not looked up (lithium lines, positronium levels, beta energies). The answers depend only on the values printed in the questions.
+- Some marking points and accept ranges in new answers are ours, where AQA's nearest questions are multiple choice.
+- Changed after the last independent check: one sentence on the answers page about 1.67 × 10⁻²⁷ kg, one sentence in the answer to 2F 9d, two table cells and the position of one empty box in the 2D 8a figure.
+- Chapter 2's build still does not print `FONT MISSING`.
 
 ## Saved for Chapter 8 (nuclear)
 Absorption of alpha, beta and gamma; safe handling; background count; half-life. Past paper questions: Paper 2 June 2019 Q18, Paper 3A June 2019 1.1.
@@ -100,5 +118,5 @@ Absorption of alpha, beta and gamma; safe handling; background count; half-life.
 ## Whole book
 - [ ] Review exercise after Chapter 5
 - [ ] Review exercise after Chapter 9
-- [ ] Chapter 2 list finished
+- [x] Chapter 2 list finished
 - [ ] Merged PDF
