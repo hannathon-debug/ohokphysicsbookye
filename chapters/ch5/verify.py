@@ -64,7 +64,7 @@ ck('6b R',3.9/.26,'15'); ck('6b Q',.26*300,'78'); ck('6b W',.26*300*3.9,'304')
 yes('6 lamp pd positive with the given readings',6.0-3.9>0)
 I=9.0/200e3; ck('7a I',I*1e6,'45'); ck('7a /1e-5',I/1e-5,'4.5'); yes('7b 50 uA is the smallest that fits',min(m for m in (40,50,100,500) if m>=45)==50); ck('7b 100',100/50,'2'); ck('7b 500',500/50,'10'); ck('7c %',1/45*100,'2.2'); ck('7f X',9.0/I/1e3-25,'175'); yes('7f more than 150',9.0/I/1e3-25>150); ck('7f I',9.0/175e3*1e6,'51')
 m=[int(x) for x in re.findall(r'f51_meter\((-?\d+)\)',S)]; yes('8 needle positions in the figure',sorted(set(m))==[-3,38])
-z,g=m[0]*.1,m[1]*.1; ck('8a zero',-z,'0.3'); ck('8b reading',g,'3.8'); ck('8b I',g-z,'4.1'); R=6.2/(g-z)*1e3; ck('8c R /1e3',R/1e3,'1.51'); ck('8d wrong /1e3',6.2/g,'1.63'); ck('8d wrong',6.2/g*1e3,'1632'); ck('8d right',R,'1512'); ck('8d %',(6.2/g*1e3-R)/R*100,'7.9'); w=[(a-b)/b*100 for a in (1600,1630,1632) for b in (1500,1510,1512)]; yes(f'8d rounded values give {min(w):.1f}% to {max(w):.1f}%, which round to 6% to 9%',round(min(w))==6 and round(max(w))==9 and 'accept 6% to 9%' in T)
+z,g=m[0]*.1,m[1]*.1; ck('8a zero',-z,'0.3'); ck('8b reading',g,'3.8'); ck('8b I',g-z,'4.1'); R=6.2/(g-z)*1e3; ck('8c R /1e3',R/1e3,'1.51'); ck('8c R /1e3 to 2 sf',R/1e3,'1.5'); yes('8c accepts the 2 sf value','(accept 1.5{x10(3)} Ω)' in T); ck('8d wrong /1e3',6.2/g,'1.63'); ck('8d wrong',6.2/g*1e3,'1632'); ck('8d right',R,'1512'); ck('8d %',(6.2/g*1e3-R)/R*100,'7.9'); w=[(a-b)/b*100 for a in (1600,1630,1632) for b in (1500,1510,1512)]; yes(f'8d rounded values give {min(w):.1f}% to {max(w):.1f}%, which round to 6% to 9%',round(min(w))==6 and round(max(w))==9 and 'accept 6% to 9%' in T)
 P=data('P51'); ck('9a first',area(P[:2])*60,'4800'); ck('9a second',area(P[1:])*60,'3240'); Q=area(P)*60; ck('9a Q',Q,'8040'); i=at(P,80); ck('9b I',i,'0.90'); ck('9b N /1e18',i/e/1e18,'5.6'); ck('9b low',.88/e/1e18,'5.5'); ck('9b high',.92/e/1e18,'5.8'); ck('9c W /1e4',Q*4.2/1e4,'3.4')
 F=2.4*3600; ck('9d full',F,'8640'); ck('9d %',(F-Q)/F*100,'6.9'); ck('9d from 8000',(F-8000)/F*100,'7.4'); ck('9e Q',.95*F,'8208'); ck('9e t /h',.95*F/.35/3600,'6.5'); yes('9e t is 23 500 s to 3 sf',float(f'{.95*F/.35:.3g}')==23500)
 I=1.5e-13*9e4; ck('10a I /1e-8',I/1e-8+1e-9,'1.4'); ck('10a long',I/1e-8,'1.35'); ck('10b /1e5',1.5e-13/e/1e5,'9.4'); W=1.5e-13*2500; ck('10c W /1e-10',W/1e-10,'3.75'); k=.5*6.5e-11*256; ck('10c KE /1e-9',k/1e-9,'8.32'); ck('10c final',(k+W)/1e-9,'8.695'); ck('10c v',math.sqrt(2*(k+W)/6.5e-11),'16.4'); ck('10d I',(I/9e4/2)*18e4/1e-8,'1.35'); yes('10d slower',k+W/2<k+W)
@@ -102,7 +102,7 @@ lamp,lamp2,lamp3,dio,led,ir,var=[fig('f52_'+k) for k in ('lamp','lamp2','lamp3',
 print('Teaching figures and worked examples')
 yes('diode curve in question 11 starts at the origin',dio(0)==0 and 'f52_dpts=[(0,0)]' in S); yes('silicon diode: under 1 mA at 0.45 V, over 5 mA at 0.6 V',inv(dio,.45,0,60)<1 and inv(dio,.6,0,60)>5)
 ck('lamp V at 1.00 A',lamp(1),'12'); ck('lamp R at P',lamp(1)/1,'12'); I4=inv(lamp,4,0,1); ck('lamp I at 4 V',I4,'0.62'); ck('lamp R at 4 V',4/.62,'6.5'); G=1/slope(lamp,1); ck('tangent gradient',G,'0.033'); yes('tangent drawn: gradient 1/30 through P and (3.0, 0.70)',math.isclose(G,1/30,rel_tol=1e-4) and math.isclose(1-9*G,.70,rel_tol=1e-4) and '(1/30,.6,3,14' in S); ck('1/gradient',1/G,'30'); ck('ratio to true R',(1/G)/12,'2.5')
-b=led(3.29)-led(3.2); g=b/.09; ck('LED turn-on',3.2-led(3.2)/g,'2.80'); V20=inv(led,20,2,3.3); ck('LED V at 20 mA',V20,'3.00'); ck('LED R',V20/.020,'150'); V30=inv(led,30,2,3.3); ck('two LEDs: V at 30 mA',V30,'3.10'); ck('two LEDs: resistor pd',.03*68,'2.04'); ck('two LEDs: supply',2*V30+.03*68,'8.2'); ck('two LEDs: pd each at 5.0 V',5/2,'2.5'); yes('two LEDs: under 0.1 mA at 2.5 V, a tenth of a small square',led(2.5)<.1); ck('LED square',.4/10,'0.04')
+yes('LED dashed line is the straight part of the curve','lines=[(100,-280,2.8,3.02' in S and all(abs(led(v)-(100*v-280))<.1 for v in (3,3.1,3.2,3.29))); ck('LED 1/gradient',(3.2-3)/((led(3.2)-led(3))*1e-3),'10'); yes('LED points (3.00 V, 20 mA) and (3.20 V, 40 mA) are on the curve',abs(led(3)-20)<.2 and abs(led(3.2)-40)<.2); V20=inv(led,20,2,3.3); ck('LED V at 20 mA',V20,'3.00'); ck('LED R',V20/.020,'150'); V30=inv(led,30,2,3.3); ck('two LEDs: V at 30 mA',V30,'3.10'); ck('two LEDs: resistor pd',.03*68,'2.04'); ck('two LEDs: supply',2*V30+.03*68,'8.2'); ck('two LEDs: pd each at 5.0 V',5/2,'2.5'); yes('two LEDs: under 0.1 mA at 2.5 V, a tenth of a small square',led(2.5)<.1)
 ck('three lamps pd',12/3,'4.0'); yes('0.62 is more than a third of 1.0',I4>1/3)
 print('Exercise 5B')
 D={'A':(.30,.50,.70),'B':(.15,.30,.45),'C':(.20,.36,.50),'D':(.10,.40,.90)}; r={k:[v/i for v,i in zip((2,4,6),x)] for k,x in D.items()}
@@ -114,10 +114,10 @@ ck('7a R /1e5',5/5.25e-6/1e5,'9.52'); iv=5/1e6; ck('7b I voltmeter',iv*1e6,'5.00
 e1=(35e-3/(35e-3+.7e-6)); yes('7d circuit 1 within 0.01%, circuit 2 eleven times too large',1-e1<1e-4 and 7.7/.7>10.9)
 i2=inv(lamp2,2,0,1); i12=inv(lamp2,12,0,1); ck('8b I at 2 V',i2,'0.36',2) if round(i2,2)==.36 else yes(f'8b 0.36 is within half a square of {i2:.4f}',abs(i2-.36)<.01); ck('8b R at 2 V',2/.36,'5.6'); ck('8b low',2/.38,'5.3'); ck('8b high',2/.35,'5.7'); ck('8b I at 12 V',i12,'0.79'); ck('8b R at 12 V',12/i12,'15'); yes('8b 0.78 to 0.80 A gives 15 ohm',round(12/.78)==15==round(12/.80))
 ix=inv(lambda i:lamp2(i)-10*i,0,.2,1); ck('8c I',ix,'0.60'); ck('8c V',10*ix,'6.0'); ck('8d lamp',lamp2(.5),'3.9'); ck('8d total',lamp2(.5)+5,'8.9'); g=1/slope(lamp2,i12); ck('8e gradient',g,'0.025'); ck('8e wrong R',1/.025,'40'); yes('8e too large',1/g>12/i12)
-D=fig('D52'); d=[b-a for (_,a),(_,b) in zip(D,D[1:])]; ck('9a step',d[3],'0.03'); ck('9a next step',d[4],'0.15'); dev=[abs(i-inv(lamp,v,0,2)) for v,i in D]; yes('9a only 8.0 V is off the curve',[v for (v,i),x in zip(D,dev) if x>.012]==[8]); ck('9b first step',d[0],'0.43'); ck('9b second step',d[1],'0.19'); yes('9b the two largest steps are below 4 V',sorted(d)[-2:]==sorted(d[:2])); ck('9d hot',12/D[-1][1],'12.0'); ck('9d cold',12/3.6,'3.33'); ck('9d ratio',3.6/1.00,'3.6')
+D=fig('D52'); d=[b-a for (_,a),(_,b) in zip(D,D[1:])]; ck('9a step',d[3],'0.03'); ck('9a next step',d[4],'0.15'); dev=[abs(i-inv(lamp,v,0,2)) for v,i in D]; yes('9a only 8.0 V is off the curve',[v for (v,i),x in zip(D,dev) if x>.012]==[8]); yes('9b printed values fit the rule','at least two below 2.0 V, such as 0.5 V, 1.0 V and 3.0 V' in T and d[0]==max(d)); ck('9b first step',d[0],'0.43'); ck('9b second step',d[1],'0.19'); yes('9b the two largest steps are below 4 V',sorted(d)[-2:]==sorted(d[:2])); ck('9d hot',12/D[-1][1],'12.0'); ck('9d cold',12/3.6,'3.33'); ck('9d ratio',3.6/1.00,'3.6')
 E=fig('E52'); n=[x for x in E if x[0]>=1.25]; mx=sum(a for a,_ in n)/4; my=sum(b for _,b in n)/4; m=sum((a-mx)*(b-my) for a,b in n)/sum((a-mx)**2 for a,_ in n); ck('10b turn-on',mx-my/m,'1.16'); yes('10b lines through any two of the last four points spaced 0.10 V or more meet the axis at 1.15 to 1.17 V',all(1.15<=a-b*(c-a)/(d-b)<=1.17 for a,b in n for c,d in n if c-a>.099)); yes('10 curve in the answer passes within 0.5 mA of every point',all(abs(ir(a)-b)<=.5 for a,b in E)); yes('10 dashed line drawn is the straight part',math.isclose(180*1.4-208.8,ir(1.4),abs_tol=.05))
 R=dict(E); ck('10c R at 1.20',1.2/R[1.2]*1e3,'133'); ck('10c R at 1.40',1.4/R[1.4]*1e3,'32'); G=ir(1.4)/(1.4-1.16); ck('10d I',ir(1.4),'43'); ck('10d gradient',.043/.24,'0.18'); ck('10d 1/gradient',1/(.043/.24),'5.6'); ck('10d low',1/.1925,'5.2'); yes('10d least-squares value inside 5.2 to 6.0',5.2<1e3/m<6.0); yes('10d not the resistance at any point',min(a/b*1e3 for a,b in E)>6)
-vd=dio(30); ck('11a diode',vd,'0.70'); ck('11a sensor',.03*82,'2.46'); ck('11a supply',.03*82+.70,'3.16'); ck('11a supply rounded',.03*82+.70,'3.2'); ck('11b from 3.2 V',(4.5-3.2)/.03,'43'); ck('11b pd',4.5-2.46-.70,'1.34'); ck('11b R',1.34/.03,'45'); ck('11c 10 mA',dio(10),'0.61'); ck('11c 90 mA',dio(90),'0.87'); ck('11c factor',.87/.61,'1.4'); ck('11c R10',.61/.01,'61'); ck('11c R90',.87/.09,'9.7')
+vd=dio(30); ck('11a diode',vd,'0.70'); ck('11a sensor',.03*82,'2.46'); ck('11a supply',.03*82+.70,'3.16'); ck('11a supply rounded',.03*82+.70,'3.2'); ck('11b resistor pd',.03*39,'1.17'); ck('11b total',dio(30)+.03*(82+39),'4.33'); ck('11b total from 3.2 V',3.2+.03*39,'4.37'); i4=inv(lambda i:dio(i)+i*1e-3*(82+39),4.5,1,99); yes(f'11b the current is {i4:.1f} mA, more than 30 mA',i4>30.5); ck('11c 10 mA',dio(10),'0.61'); ck('11c 90 mA',dio(90),'0.87'); ck('11c factor',.87/.61,'1.4'); ck('11c R10',.61/.01,'61'); ck('11c R90',.87/.09,'9.7')
 W=fig('W52'); yes('12 curve passes within 0.3 mA of every point',all(abs(var(a)-b)<=.3 for a,b in W)); ck('12b I',var(35),'86'); ck('12c R10',10/W[1][1]*1e3,'5000'); ck('12c R35',35/.086,'407'); ck('12c low',35/.092,'380',2); ck('12c high',35/.080,'440',2); yes('12c whole range under 500',35/.080<500)
 P=W[-3:]; q=sum(b*math.prod((35-c)/(a-c) for c,_ in P if c!=a) for a,b in P); yes(f'12b a parabola through the last three points gives {q:.1f} mA, inside 80 to 92',80<=q<=92)
 ic=inv(lambda i:lamp2(i)+8*i,12,0,1); ck('Ch b I',ic,'0.64'); ck('Ch b V',12-8*ic,'6.9'); yes('Ch line drawn is V = 12 - 8I','ln=[(-1/8,1.5,4,12' in S); ck('Ch c R',12/i12,'15.2'); ck('Ch c I',12/(12/i12+8),'0.52'); ck('Ch c true R',(12-8*ic)/ic,'10.8',3) if f'{(12-8*ic)/ic:.1f}'=='10.8' else ck('Ch c true R from rounded values',6.9/.64,'10.8'); id4=inv(lambda i:lamp2(i)+4*i,12,0,1); yes('Ch d larger current and pd',id4>ic and 12-4*id4>12-8*ic); yes('Ch d (8.0 V, 1.0 A) on the new line',12-4*1.0==8.0)
@@ -152,6 +152,7 @@ def mic(r):
 mics=[float(m) for m in re.findall(r'f53_mic\((-?[\d.]+)',S)]
 yes('Micrometers drawn: -0.03, 0.91, 2.87, 0.02, 1.86',{-.03,.91,2.87,.02,1.86}<=set(mics))
 yes('Teaching micrometer reads 2.5 + 0.37',mic(2.87)==(2.5,37) and '2.5 + 0.37 = 2.87' in T)
+ck('Vernier with 0.1 mm divisions',3.2+6*.1/10,'3.26'); ck('Vernier with 0.1 mm divisions, line 6',6*.1/10,'0.06')
 yes('Example micrometer reads 1.5 + 0.36, zero error 2 divisions',mic(1.86)==(1.5,36) and mic(.02)==(0,2) and '1.5 + 0.36 = 1.86' in T)
 ck('Ex micrometer d',1.86-.02,'1.84')
 
@@ -235,6 +236,8 @@ a,b=2*.01/.28*100,2*.01/.71*100; p,q_=1/.28**2,1/.71**2
 ck('Q12c thinnest d %',a/2,'3.6'); ck('Q12c thinnest %',a,'7.1'); ck('Q12c thickest d %',b/2,'1.4'); ck('Q12c thickest %',b,'2.8'); ck('Q12c 1/d2 thinnest',p,'12.8'); ck('Q12c 1/d2 thickest',q_,'1.98')
 ck('Q12c bar thinnest',p*a/100,'0.9'); ck('Q12c bar thickest',q_*b/100,'0.06'); ck('Q12c ratio',p*a/(q_*b),'16')
 ext=lambda d:1/(d-.01)**2-1/(d+.01)**2
+ug=(8.82-8.40)/8.40*100; ul=.01/1.50*100
+ck('Q12d gradient %',ug,'5.0'); ck('Q12d L %',ul,'0.67'); ck('Q12d total %',ug+ul,'5.7')
 yes(f'Q12c accepted 15 to 17: rounded {.9/.06:.1f}, from the extreme diameters {ext(.28)/ext(.71):.1f}',15<=round(.9/.06,1)<=17 and 15<=ext(.28)/ext(.71)<=17)
 
 L=math.sqrt(8.6*.25/(1.7e-8*8960)); A=1.7e-8*L/8.6
@@ -274,8 +277,9 @@ ck('Ex calibration change, cold',6.5-4.1,'2.4'); ck('Ex calibration change, hot'
 yes('Ex calibration more than 20 times, from the readings and from the curve',2.4/.1>20 and (ntc(0,cal)-ntc(10,cal))/(ntc(90,cal)-ntc(100,cal))>20)
 
 ck('Ex motor ratio',1.56/1.25,'1.248'); ck('Ex motor rise',(1.56/1.25-1)/3.9e-3,'64'); ck('Ex motor T',20+(1.56/1.25-1)/3.9e-3,'84')
-l=math.log(10/3.6); d=1/298-1/323
-ck('Ex B ln',l,'1.0217'); ck('Ex B difference /1e-4',d/1e-4,'2.5973'); ck('Ex B',l/d,'3934'); ck('Ex B from the printed figures',1.0217/2.5973e-4,'3934'); ck('Ex B 3 sf',l/d,'3930',sf=3)
+it=1/298+math.log(.5)/3600
+ck('Ex half ln 0.5',-math.log(.5),'0.6931'); ck('Ex half 1/T /1e-3',it/1e-3,'3.163'); ck('Ex half T',1/it,'316'); ck('Ex half T in C',1/it-273,'43')
+yes('Ex half: R at 43 C is half of R at 25 C',abs(math.exp(3600*(1/316.13-1/298))-.5)<.001)
 R=1.7e-8*1.2e3/5.0e-6
 ck('Ex accelerator coil R',R,'4.08'); ck('Ex accelerator coil P /1e7',2000**2*R/1e7,'1.6'); ck('Ex accelerator coil P in MW',2000**2*R/1e6,'16')
 
@@ -304,14 +308,23 @@ m,c0=re.search(r'lines=\[\((\.\d+),([\d.]+)-\.1875\*290,290,370',S).groups(); m=
 yes('Q8a readings (290, 51.5) and (370, 66.5) are on the drawn line',(at(290),at(370))==(51.5,66.5) and '(290, 51.5) and (370, 66.5)' in T)
 g=15.0/80; R0=51.5-17*g; al=g/R0
 ck('Q8a gradient',g+1e-12,'0.188'); ck('Q8b R0',R0,'48.3'); ck('Q8c alpha /1e-3',al/1e-3,'3.9'); ck('Q8c alpha 3 sf /1e-3',al/1e-3,'3.88')
-ck('Q8d R',.450/5e-3,'90.0'); ck('Q8d ratio less 1',90/R0-1,'0.863'); ck('Q8d T',273+(90/R0-1)/al,'495')
+r=R0*(1+al*250)
+ck('Q8d R',r,'95.2'); ck('Q8d R from the printed figures',48.3*(1+3.88e-3*250),'95.2'); ck('Q8d %',(r-51.5)/51.5*100,'85')
+yes('Q8d accepted 82% to 88% covers 94 to 97 ohm',82<=(94/51.5-1)*100 and (97/51.5-1)*100<=88.5)
+yes('Q8e measured 93.6 is below every accepted prediction and is printed',93.6<94 and '93.6' in T)
 yes('Q8b accepted 48.0 to 48.6 covers gradients 0.185 to 0.190 and a read-off error of half a small square',48.0<=51.5-17*.19 -.25 and 51.5-17*.185+.25<=48.65)
-ts=[273+(90/r-1)/(k*1e-3) for r in (48.0,48.3,48.6) for k in (3.8,3.88,3.9,4.0)]
-yes(f'Q8d accepted 485 to 505 covers the accepted R0 and alpha ({min(ts):.0f} to {max(ts):.0f})',485<=min(ts) and max(ts)<=505.5)
+ps=[51.5+k*233 for k in (.185,.1875,.190)]+[r0*(1+a*1e-3*250) for r0 in (48.0,48.3,48.6) for a in (3.88,3.9)]+[48.6*(1+3.9e-3*250),48.3*2]
+yes(f'Q8d accepted 94 to 97 covers the predictions ({min(ps):.1f} to {max(ps):.1f})',94<=min(ps) and max(ps)<=97)
 
-R=1.5/.25e-3; it=1/298+math.log(.6)/3950
-ck('Q9b R',R,'6000'); ck('Q9b ln',-math.log(.6),'0.511'); ck('Q9b 1/T /1e-3',it/1e-3,'3.226'); ck('Q9b T',1/it,'310'); ck('Q9b in C',1/it-273,'37')
-f=math.exp(3950*(1/299-1/298)); ck('Q9c ratio',f,'0.957'); ck('Q9c fall %',(1-f)*100,'4.3'); yes('Q9d about ten times 0.4%',9<(1-f)*100/.4<12)
+cc_=10e3/math.exp(3950/298); T9=3950/math.log(2500/cc_); p9=(.6e-3)**2*10e3
+ck('Q9a C',cc_,'0.0175'); ck('Q9a C in kilohms /1e-5',cc_/1e3/1e-5,'1.75'); ck('Q9b T',50+273,'323'); ck('Q9b R /1e3',cc_*math.exp(3950/323)/1e3,'3.6'); ck('Q9b R from the printed C /1e3',.0175*math.exp(3950/323)/1e3,'3.6')
+ck('Q9c ln',math.log(2500/cc_),'11.87'); ck('Q9c ln from the printed C',math.log(2500/.0175),'11.87'); ck('Q9c T',T9,'333'); ck('Q9c T from the printed ln',3950/11.87,'333'); ck('Q9c T in C',T9-273,'60')
+ck('Q9d P in mW',p9/1e-3,'3.6'); ck('Q9d rise',p9/2e-3,'1.8')
+lg=4.48-.0192*50
+ck('Q9e log',lg,'3.52'); ck('Q9e R /1e3',10**lg/1e3,'3.3'); ck('Q9e wrong base',math.exp(lg),'34'); yes('Q9e equation gives 10.0 kilohms at 25 C and is within 10% of part b at 50 C',math.isclose(4.48-.0192*25,4) and .9<10**lg/(cc_*math.exp(3950/323))<1)
+rise=1.8
+for _ in range(50): rise=(.6e-3)**2*cc_*math.exp(3950/(298+rise))/2e-3
+yes(f'Q9d still not suitable when the fall in resistance is included ({rise:.2f} C)',rise>1)
 
 yes('Q10 answer figure: the drop is at 3.7 K','X(3.7)' in S and 'critical temperature of 3.7' in T)
 
@@ -427,6 +440,8 @@ V=14.4-20*0.060; ck('Q8f V',V,'(20 × 0.060) = [13.2] V'); i2=(V-12.4)/R2; ck('Q
 v=net({'g':14.4,'b':12.4,'0':0},[('g','j',0.060),('b','j',R2),('j','0',V/(20-i2))]); i1=(14.4-v['j'])/0.060; say(abs(i1-20)<1e-6 and (v['j']-12.4)/R2>I2,'Q8e charging current rises when I1 falls',f'I1 = {i1:.2f} A')
 RX=0.60/0.40**2; RY=0.30/0.20**2; iq=3/(RX+RY); ck('Q9a',(iq*RY/0.30)/(iq*RX/0.60),'the ratio is [4.0]'); ck('Q9b',RY/RX,'0.50 × 4 = [2.0]'); ck('Q9c',3*RY/(RX+RY),'3.0 × 2/3 = [2.0] V'); ck('Q9d pd',3-1.8,'3.0 − 1.8 = [1.2] V')
 pair=RX*1.2/1.8; say(math.isclose(pair/RX,2/3),'Q9d pair',f'{pair/RX:.4f} of RX'); RZ=1/(1/pair-1/RY); say(math.isclose(RZ,RX),'Q9d RZ = RX',f'{RZ/RX:.4f}'); ck('Q9d ratio',RZ/RY,'ratio of the resistivities is [0.50]')
+ay,ac=(math.pi*x**2/4 for x in (0.20e-3,0.30e-3)); ry=4.9e-7*0.30/ay; rc=1.7e-8*1.2/ac; ck('Q9e area Y',ay*1e8,'0.30 ÷ ([3.14] × 10^-8)'); ck('Q9e area copper',ac*1e8,'1.2 ÷ ([7.07] × 10^-8)'); ck('Q9e RY',ry,'= [4.68] Ω'); ck('Q9e R copper',rc,'= [0.289] Ω'); ck('Q9e total',ry+rc,'total resistance = [4.97] Ω'); ck('Q9e I',3/(ry+rc),'3.0 ÷ 4.97 = [0.604] A')
+ck('Q9e pd',3-net({'p':3.,'0':0},[('p','j',rc),('j','0',ry)])['j'],'0.604 × 0.289 = [0.17] V'); say('length 1.2 m and diameter 0.30 mm' in T and 'constantan is 4.9 × 10^-7 Ω m' in T and 'copper is 1.7 × 10^-8 Ω m' in T,'Q9e data','as printed')
 ck('Q10b pd',9-2*2.1,'9.0 − (2 × 2.1) = [4.8] V'); ck('Q10b R',4.8/0.015,'4.8 ÷ 0.015 = [320] Ω'); ck('Q10b one LED',(9-2.1)/0.015,'([460] Ω comes from')
 ck('Q11a min',24/1.5,'24 ÷ 1.5 = [16] Ω'); ck('Q11a max',24/0.5,'24 ÷ 0.50 = [48] Ω'); ck('Q11a',16-8,'gives [8.0] Ω and 40 Ω'); ck('Q11a',48-8,'8.0 Ω and [40] Ω'); ck('Q11b',40-8,'fixed 8.0 Ω, variable 0 to [32] Ω'); ck('Q11c',par(8,32),'0 to [6.4] Ω'); say(24/(8+par(8,32))>1.5,'Q11c current above 1.5 A',f'{24/(8+par(8,32)):.3f} A')
 ck('Q11d',par(24,12),'so R = [8.0] Ω'); ck('Q11e',36,'[36] Ω, 18 Ω and 4.0 Ω'); ck('Q11e',12+par(12,12),'36 Ω, [18] Ω and 4.0 Ω'); ck('Q11e',par(12,12,12),'18 Ω and [4.0] Ω')
@@ -489,13 +504,13 @@ r=1.7e-8*15/1.5e-6; I=24/(4+2*r); ck('Cable r',r,'= [0.17] Ω'); ck('Cable 2r',2
 for V,i,w,pc in ((20e3,'100','50','2.5'),(200e3,'10','0.50','0.025')):
     a=2e6/V; say(f"'{V/1e3:.0f} kV','{i} A','{w} kW','{pc}%'" in S.replace('&nbsp;',' ') and math.isclose(a,float(i)) and math.isclose(a*a*5/1e3,float(w)) and math.isclose(a*a*5/2e6*100,float(pc)),f'Line {V/1e3:.0f} kV',f'{a:.0f} A, {a*a*5/1e3:.3g} kW, {a*a*5/2e4:.3g}%')
 Vs,Is=[1.01,1.98,3.02,3.99,5.02],[.1,.2,.3,.4,.5]; P=[f'{v*i:#.3g}' for v,i in zip(Vs,Is)]
-table('P table','given',"'0.101','0.396','','','2.51'"); say(P==['0.101','0.396','0.906','1.60','2.51'],'P table values',' '.join(P)); ck('P table',3.02*.3,'3.02 × 0.300 = [0.906] W'); ck('P table',3.99*.4,'3.99 × 0.400 = [1.60] W')
+table('P table','given',"'0.101','0.396','0.906','1.60','2.51'"); say(P==['0.101','0.396','0.906','1.60','2.51'],'P table values',' '.join(P))
 plotted=eval(re.search(r'def f56_pcurve\(\):\s+P=(\[.*?\])\n',S)[1]); say([f'{p:#.3g}' for _,p in plotted]==P and [i for i,_ in plotted]==Is,'P graph points',str(plotted))
 env={'math':math}; exec(re.search(r'^def f56_p\(i\):.*$',S,re.M)[0],env); g=env['f56_p']; ck('P graph read-off',g(.6),'P = [3.6] W'); say(all(abs(g(i)-p)<.05/2 for i,p in plotted),'P curve passes within half a small square of each point','max '+f'{max(abs(g(i)-p) for i,p in plotted):.3f} W')
 say('3.55 to 3.65 W' in T and 3.55<=g(.6)<=3.65,'P range',f'{g(.6):.2f} W'); say('within one small square: 3.55' in T and math.isclose(3.65-3.6,.5/10),'P range is one small square','0.05 W'); ck('s.f. line',3.99*.4,'1.596 W is written as [1.60] W')
 
 mc('Q1','C',1/(2/2**2),[.5,1,2,4],{'A':2/4,'B':1/(2/2),'D':4},"mcq([fr('<i>P</i>','2'),'<i>P</i>','2<i>P</i>','4<i>P</i>'])"); key('Q1','C','R {PROP} L/d2')
-mc('Q2','D',1.2**2,[.69,1.2,1.4,1.44],{'A':1/1.44,'B':1.2,'C':1+2*.2},"mcq(['It is 31% smaller.','It is 20% greater.','It is 40% greater.','It is 44% greater.'])"); key('Q2','D','R = V2/P')
+mc('Q2','A',round(100*(math.sqrt(1.5)-1)),[22,25,50,125],{'B':50/2,'C':50,'D':100*(1.5**2-1)},"mcq(['22%','25%','50%','125%'])"); key('Q2','A','P = I2R'); ck('Q2 factor',math.sqrt(1.5),'√1.50 = [1.22]'); ck('Q2 option D',1.5**2,'1.502 = [2.25]')
 d=86400; mc('Q3','C',150*1.5/25e-6/d,[46,69,104,2500],{'A':150/1.5/25e-6/d,'B':150/25e-6/d,'D':150*1.5/25e-6/3600},"mcq(['46 days','69 days','104 days','2500 days'])"); key('Q3','C','Energy = QV')
 ck('Q3 E',150*1.5,'150 × 1.5 = [225] J'); ck('Q3 t',225/25e-6/1e6,'= [9.0] × 10^6 s')
 e,m,v,V=.6,2.,.5,12.; o=[e*m*9.81*v/V,m*9.81*v/(e*V),(1-e)*m*9.81*v/V,e*V/(m*9.81*v)]; mc('Q4','B',m*9.81*v/e/V,o,{'A':e*m*9.81*v/V,'C':(1-e)*m*9.81*v/V,'D':1/(m*9.81*v/e/V)},"mcq([fr('<i>emgv</i>','<i>V</i>'),fr('<i>mgv</i>','<i>eV</i>'),fr('(1 − <i>e</i>)<i>mgv</i>','<i>V</i>'),fr('<i>eV</i>','<i>mgv</i>')])"); key('Q4','B','Useful power')
@@ -556,17 +571,16 @@ ck('ex load b combination',par(360,360),'180')
 ck('ex load b',div(12,180,180),'6.0',ctx='= 6.0 V')
 c=180*7.6/(12-7.6); ck('ex load c combination',c,'310.9'); ck('ex load c combination 3 sf',c,'311',ctx='= 311 Ω')
 rl=1/(1/c-1/360); ck('ex load c',rl/1000,'2.3',ctx='= 2.3 kΩ'); ck('ex load c gives 7.6 V',div(12,180,par(360,rl)),'7.6')
-ck('ex heater minimum',div(9,50,20),'2.6',ctx='= 2.6 V')
+ck('ex heater minimum',div(9,50,20),'2.6',ctx='= 2.6 V'); ck('ex heater pd across R',9-1.5,'7.5',ctx='= 7.5 V'); R=20*7.5/1.5; ck('ex heater R for 1.5 V',R,'100',ctx='= 100 Ω'); ck('ex heater check',div(9,R,20),'1.5')
 ck('ex wires join',6/5,'1.2',ctx='= 1.2 V'); g=(6-1.2)/50; ck('ex wires gradient',g,'0.096')
 ck('ex wires past join',(3-1.2)/g,'18.75'); ck('ex wires distance',50+(3-1.2)/g,'69',ctx='= 69 cm')
 a,b=map(float,re.search(r"'two':\[\((\.\d+),0,0,50\),\((\.\d+),-3\.6",D).groups()); tr('graph C drawn from the same values',math.isclose(a*50,1.2) and math.isclose(b,g) and math.isclose(b*100-3.6,6))
 tr('graph B top is 6.0 x 1/1.5',math.isclose(.04*100,6/1.5),'can\\\'t rise above 4.0 V')
 ck('ex frost R',8.1*1.5/4.5,'2.7',ctx='= 2.7 kΩ'); ck('ex frost 20 C',div(6,2.7,3.0),'3.2',ctx='= 3.2 V')
-ck('ex LDR 20 lux',f57_L(20)/1e3,'50',ctx='= 50 kΩ'); ck('ex LDR 400 lux',f57_L(400)/1e3,'4.0',ctx='= 4.0 kΩ')
-ck('ex LDR V1',div(12,50,22),'3.7',ctx='= 3.7 V'); ck('ex LDR V2',div(12,4,22),'10',ctx='= 10 V')
+ck('ex LDR pd',9-3,'6.0',ctx='9.0 − 3.0 = 6.0 V'); R=25*6/3; ck('ex LDR R',R,'50',ctx='= 50 kΩ'); lux=20*(R*1e3/5e4)**(-math.log(20)/math.log(12.5)); ck('ex LDR illuminance',lux,'20',ctx='illuminance = 20 lux'); tr('ex LDR read-off is on the curve',math.isclose(f57_L(lux),R*1e3)); ck('ex LDR 400 lux',f57_L(400)/1e3,'4',ctx='At 400 lux, R = 4{x10(3)} Ω')
 ck('log halfway',10**3.5/1e3,'3'); tr('LDR range',f57_L(1)>1e5 and f57_L(1e4)<1e3)
 ck('ex bridge X',div(9,3,6),'6.0'); ck('ex bridge Y cold',div(9,4,8),'6.0'); ck('ex bridge Y warm',div(9,4,5),'5.0',ctx='= 5.0 V')
-ck('ex bridge reading',div(9,3,6)-div(9,4,5),'1.0',ctx='= 1.0 V'); ck('ex bridge new R',5*3/6,'2.5',ctx='= 2.5 kΩ')
+ck('ex bridge reading',div(9,3,6)-div(9,4,5),'1.0',ctx='= 1.0 V'); tr('ex bridge sign',div(9,3,6)>div(9,4,5),'Positive terminal to X')
 ck('ex battery r',6*36/60,'3.6',ctx='= 3.6 V'); ck('ex battery r ignored',div(6,20,36),'3.9',ctx='3.9 V')
 
 lo,hi=9*1/9,9*7/9
@@ -586,12 +600,12 @@ g1,g2=I*AM/20,I*NB/10; tr('Q7b twice as steep',math.isclose(g2,2*g1)); ck('Q7c g
 ck('Q7d current',9/400*1e3,'22.5'); ck('Q7d flat part',9/400*200,'4.5',ctx='at 4.5 V')
 ck('Q8c',1.2*4/2,'2.4',ctx='= 2.4 kΩ')
 ck('Q9a',div(10,2.2,3.3),'6.0'); ck('Q9a Y',div(10,2,3),'6.0'); vb=6-1.5; ck('Q9b pd',vb,'4.5'); th=2*vb/(10-vb); ck('Q9b',th,'1.6',ctx='= 1.6 kΩ')
-r=lambda V,t:abs(div(V,2.2,3.3)-div(V,2,t)); ck('Q9c per cent',(1-r(9,th)/r(10,th))*100,'10',ctx='10% smaller'); tr('Q9c still zero at 20 C',r(9,3)<1e-9)
+r=lambda V,t:abs(div(V,2.2,3.3)-div(V,2,t)); ck('Q9c per cent',(1-r(9,th)/r(10,th))*100,'10',ctx='10% smaller'); tr('Q9c still zero at 20 C',r(9,3)<1e-9); ck('Q9d',10-div(10,2.2,3.3),'4.0',ctx='10.0 − 6.0 = 4.0 V')
 inv=lambda R:.5*(R/6e4)**(-math.log(40)/math.log(30))
 ck('Q10a R',f57_F(.5)/1e4,'6.0'); ck('Q10a F',inv(2e3),'20',ctx='= 20 N'); tr('Q10a ranges',5.5e4<f57_F(.5)<6.5e4 and 18<inv(2e3)<22,'accept 18 to 22 N')
 Is=6/6700; ck('Q10b',Is*1e3,'0.896',ctx='= 0.896 mA'); ck('Q10c',Is*4700,'4.2',ctx='= 4.2 V'); ck('Q10d',inv(4700),'8',ctx='= 8 N'); tr('Q10d range',7<inv(4700)<9,'accept 7 to 9 N')
 R100=f57_F(100); ck('Q10e R',R100,'450',2,'about 450 Ω'); tr('Q10e range',400<R100<500,'accept 400 to 500 Ω'); ck('Q10e V',div(6,450,47),'0.57',ctx='= 0.57 V')
-ck('Q11a min',6/33,'0.18',ctx='= 0.18 A'); ck('Q11a max',6/8,'0.75',ctx='= 0.75 A'); pp=par(8,12.5); ck('Q11d combination',pp,'4.88'); v=div(6,12.5,pp); ck('Q11d pd',v,'1.68'); ck('Q11d I',v/8,'0.21',ctx='= 0.21 A')
+ck('Q11a total',6/.1,'60',ctx='6.0/0.10 = 60 Ω'); ck('Q11a',6/.1-8,'52',ctx='= 52 Ω'); ck('Q11b total',6/.5,'12',ctx='6.0/0.50 = 12 Ω'); ck('Q11b',6/.5-8,'4.0',ctx='12 − 8.0 = 4.0 Ω'); pp=par(8,12.5); ck('Q11d combination',pp,'4.88'); v=div(6,12.5,pp); ck('Q11d pd',v,'1.68'); ck('Q11d I',v/8,'0.21',ctx='= 0.21 A')
 ck('Q12a',div(9,3,5.6),'5.9',ctx='= 5.9 V'); ch={}
 for R,s in ((.3,('8.54','7.58','0.96')),(3,('5.86','3.13','2.73')),(30,('1.42','0.46','0.96'))):
     u,w=div(9,R,5.6),div(9,R,1.6); ch[R]=u-w; ck(f'Q12d {R}k cold',u,s[0]); ck(f'Q12d {R}k hot',w,s[1]); ck(f'Q12d {R}k change',u-w,s[2],ctx=f'{s[0]} − {s[1]} = {s[2]} V')
@@ -646,7 +660,7 @@ k=2/(3+1); opt={'A':2/7,'B':1/2,'C':4/7,'D':2/3}; tr('Q3 key B only',[a for a,v 
 r=3/1.5; ck('Q4 key C',6*10/(10+r),'5.0',ctx='= 5.0 V'); ck('Q4 A',6*r/(10+r),'1.0'); ck('Q4 B',6-.6*r,'4.8',ctx='= 4.8 V')
 p=par(15,30); I=4.5/(p+1.5); ck('Q5c combination',p,'10',ctx='= 10 Ω'); ck('Q5c I',I,'0.391',ctx='= 0.391 A'); ck('Q5c V',I*p,'3.9',ctx='= 3.9 V'); ck('Q5d',I*I*1.5*600,'138',ctx='140 J (138 J)')
 I=4+11.4/7.6; ck('Q6a I',I,'5.5',ctx='= 5.5 A'); e=11.4+I*.25; ck('Q6a',e,'12.775',ctx='12.8 V (12.775 V)'); I2=e/7.85; ck('Q6b I',I2,'1.63',ctx='= 1.63 A'); ck('Q6b',I2*7.6,'12.4',ctx='= 12.4 V'); ck('Q6b from the rounded emf',12.8/7.85*7.6,'12.4')
-G=1/7.6+1/(11.4/4); tr('Q6d terminal pd rises with half r',e/(1+.125*G)>e/(1+.25*G))
+rp=.25/2; I3=e/(7.6+rp); ck('Q6d r',rp,'0.125',ctx='= 0.125 Ω'); ck('Q6d I',I3,'1.65',ctx='= 1.65 A'); ck('Q6d unrounded I',I3,'1.654'); ck('Q6d V',I3*7.6,'12.6',ctx='= 12.6 V'); ck('Q6d each battery',I3/2,'0.83',ctx='= 0.83 A'); tr('Q6d from the rounded emf',f'{12.8/7.725*7.6:.1f}'=='12.6' and f'{12.8/7.725/2:.2f}'=='0.83')
 I=3.6/24; r=6/I-36; ck('Q7a I',I,'0.15',ctx='= 0.15 A'); ck('Q7a',r,'4.0',ctx='= 4.0 Ω'); w=6*24/36; ck('Q7b',w,'4.0',ctx='= 4.0 V'); ck('Q7b per cent',(w-3.6)/3.6*100,'11',ctx='= 11%'); I2=6/(24+r); ck('Q7c total',24+r,'28',ctx='= 28 Ω'); ck('Q7c',I2*12,'2.6',ctx='= 2.6 V'); ck('Q7d before',6-I*r,'5.4'); ck('Q7d after',6-I2*r,'5.1',ctx='from 5.4 V to 5.1 V')
 i=lambda n,m:1.5*n/(4+n/m); ck('Q8a X',i(3,1),'0.64',ctx='= 0.64 A'); ck('Q8b Y',i(3,2),'0.82',ctx='= 0.82 A'); ck('Q8b Z',i(6,1),'0.90',ctx='= 0.90 A'); tr('Q8 suitability',i(3,1)<.8<=min(i(3,2),i(6,1)))
 ck('Q8c Y cell',i(3,2)/2,'0.41'); ck('Q8c Y time',7200/(i(3,2)/2)/1e4,'1.8'); ck('Q8c Z time',7200/i(6,1)/1e3,'8.0'); N=6*math.ceil(2.4/.5); ck('Q8d',N,'30',ctx='= 30 cells'); ck('Q8d 4 rows',2.4/4,'0.60')
@@ -656,7 +670,7 @@ ck('Q10c per cent',(1.52-1.38)/1.38*100,'10',ctx='= 10%'); ck('Q10c low',1.38-.1
 g,c,a,b=line('f58_coin'); ck('Q11b gradient',90/31,'2.9',ctx='= 2.9 V'); tr('Q11b ranges',2.85<g<2.95 and 14<-c<18,'accept 14 to 18 Ω'); ck('Q11b r',-c,'16',ctx='r = 16 Ω'); ck('Q11 line starts at 9.0',a,'9.0'); ck('Q11 line ends at R = 100',g*b+c,'100'); ck('Q11c max',1/9*1e3,'110',2,'= 110 mA'); ck('Q11c min',1/b*1e3,'25',ctx='= 25 mA'); ck('Q11d',-c-2,'14',ctx='about 14 Ω')
 for R,s in ((2,'0.50'),(4,'0.25'),(6,'0.17'),(8,'0.13'),(10,'0.10'),(2.5,'0.40'),(3.3,'0.30'),(5,'0.20')): ck(f'Q12a 1/{R}',1/R+1e-9,s)
 g,c,a,b=line('f58_1v'); e=1/c; ck('Q12b emf',e,'4.4',ctx='= 4.4 V'); tr('Q12b ranges',4.35<e<4.55 and 1.7<g*e<1.9,'accept 1.7 to 1.9 Ω'); ck('Q12b gradient',(.425-.265)/.4,'0.40'); tr('Q12b read-offs lie on the line',math.isclose(c+g*.5,.425) and math.isclose(c+g*.1,.265)); ck('Q12b r',g*e,'1.8',ctx='= 1.8 Ω')
-y=c+g/3; ck('Q12c 1/V',y,'0.358'); ck('Q12c V',1/y,'2.8',ctx='= 2.8 V'); ck('Q12c I',1/y/3,'0.93',ctx='= 0.93 A'); tr('Q12c agrees with emf and r',math.isclose(1/y,e*3/(3+g*e)))
+y=1/2.5; x=(y-c)/g; ck('Q12c 1/V',y,'0.400'); ck('Q12c 1/R',x,'0.44',ctx='1/R = 0.44'); tr('Q12c range',.43<x<.45 and all(f'{1/t:.1f}'in('2.2','2.3') and f'{2.5*t:.1f}'=='1.1' for t in (.43,.45)),'accept 0.43 to 0.45'); tr('Q12c R range',True,'accept 2.2 to 2.3'); ck('Q12c R',1/x,'2.3',ctx='= 2.3 Ω'); ck('Q12c I',2.5*x,'1.1',ctx='= 1.1 A'); tr('Q12c agrees with emf and r',math.isclose(e*(1/x)/(1/x+g*e),2.5))
 def cross(n):
     lo,hi=0,6
     for _ in range(80):
@@ -730,16 +744,20 @@ def settle(p,k,T0=0):
     return t
 k0=.120*.667/th; ci=lambda R:.120**2*R; cv=lambda R:.667**2/R
 true('extra wind cools less at constant pd',settle(cv,1.3*k0)>settle(ci,1.3*k0)>0)
+true('α unit matches θ in °C','°C^-1' in QS[5] and 'K^-1' not in QS[5]); cT=lambda r:(.667/.120/r-1)/3.9e-3
+true('range from a rounded R0','(accept 200 to 220 °C,' in QS[5] and [f'{cT(r):.0f}' for r in (3.1,3)]==['203','219'] and 200<=round(th)<=220)
 at(7)
 ck('charge',2.5e4*80e-6,'2.0',2); ck('electrons',2.0/1.60e-19,'1.25 × 10^19',3); R=1.7e-8*24/(25e-3*3e-3); ck('R',R,'5.44 × 10^−3',3); ck('pd',2.5e4*R,'136',3,'('); ck('pd 2 sf',2.5e4*R,'140',2)
-E=(2.5e4)**2*R*80e-6; ck('energy',E,'270',2); w=circ(1e-3); Ew=(2.5e4)**2*1.7e-8*24/w*80e-6
+E=(2.5e4)**2*R*80e-6; ck('energy',E,'270',2); true('energy from 140 V',s2(2.0*140)==280 and 'accept 280 J, from 140 V' in QS[6]); w=circ(1e-3); Ew=(2.5e4)**2*1.7e-8*24/w*80e-6
 ck('ratio per volume',(Ew/(w*24))/(E/(75e-6*24)),'9.1 × 10^3',2); ck('wire area',w*1e6,'0.785',3,'area is ')
 at(8)
 f=fig['f_bee']; true('120 Ω at 35 °C',abs(f(35)-120)<1); ck('new',4.5*100/(120+100+5),'2.00',3); V=4.5*100/(120+100+20); ck('old',V,'1.875',4)
 Ra=4.5*100/V-105; ck('apparent R',Ra,'135',3,'resistance as '); t=solve(lambda x:f(x)-Ra,10,50); ck('apparent temperature',round(t*2)/2,'31.5',3,'temperature of '); true('inside 31 to 32',31<t<32)
 V=4.5*1000/(1200+1000+20); Rb=4500/V-1005; ck('apparent R, large',Rb,'1215',4,'resistance as '); t2=solve(lambda x:10*f(x)-Rb,10,50); true('error under 0.5 °C',0<35-t2<.5); true('about 10 times smaller',8<(35-t)/(35-t2)<11)
+L=[float(x) for x in re.search(r'opened, in °C, are ([\d., ]+)\. The',QS[7])[1].split(', ')]; span=(len(L)-1)/.10; steps=[round((a-b)*.10,3) for a,b in zip(L,L[1:])]
+ck('logged time',span,'70',2,'total time is '); ck('rate of fall',(L[0]-L[-1])/span,'0.040',2); true('neighbouring readings',(min(steps),max(steps))==(.03,.05) and 'between 0.03 and 0.05' in QS[7]); true('counting readings gives a different value',s2((L[0]-L[-1])/(len(L)/.10))!=.040)
 at(9)
-g=1.7e-8/circ(.5e-3); ck('area',circ(.5e-3),'1.96 × 10^−7',3); ck('per metre',g,'0.0866',3); x=(1200+(187-131)/(2*g))/2; ck('x',x,'760',2); ck('x kept',x,'762',3,'0.0866 × '); ck('Rf',187-2*g*x,'55',2); true('second reading',abs(2*g*(1200-x)+187-2*g*x-131)<1e-9)
+g=1.7e-8/circ(.5e-3); ck('area',circ(.5e-3),'1.96 × 10^−7',3); ck('per metre',g,'0.0866',3); x=(1200+(187-131)/(2*g))/2; ck('x',x,'760',2); ck('x kept',x,'762',3,'0.0866 × '); ck('Rf',187-2*g*x,'55',2); true('Rf from rounded values','(accept 50 to 55 Ω,' in QS[8] and [round(187-2*a*b) for a,b in ((.09,(1200+56/.18)/2),(.09,760),(g,x))]==[51,50,55]); true('second reading',abs(2*g*(1200-x)+187-2*g*x-131)<1e-9)
 at(10)
 R=1.6e-7*1.10/(.8e-3*.02e-3); ck('strip',R,'11.0',3); ck('pair',R/12,'0.917',3); I=12.6/(R/12+.1); ck('I',I,'12.4',3); P0=I*I*R/12; ck('P',P0,'141',3,'('); ck('P 2 sf',P0,'140',2)
 I11=12.6/(R/11+.1); true('others hotter with 11 strips',(I11/11)**2*R>(I/12)**2*R)
@@ -754,12 +772,12 @@ ck('% d',.01/.3*100,'3',1,'is about '); ck('% d squared',2*.01/.3*100,'7',1,'add
 at(13)
 m,c=fit(fig['LEM']); M,K=drawn('fb_lem'); true('drawn line fits the points',abs(m-M)<.02 and abs(c-K)<.01 and all(abs(M*x+K-y)<=.011 for x,y in fig['LEM']))
 true('table matches points',all(f"'{a:.2f}'" in QS[12] and f"'{b:.2f}'" in QS[12] for a,b in fig['LEM']))
-ck('emf',c,'0.96',2); ck('end of line',M*.6+K,'0.12',2,'('); ck('r',-m*1e3,'1.4 × 10^3',2); ck('largest R',.85/.08e-3,'1.1 × 10^4',2); ck('10 kΩ reading',.96*10/11.4,'0.84',2); ck('six cells, emf',6*.96,'5.8',2); ck('six cells, r',6*1.4,'8.4',2); ck('short circuit',6*.96/8400*1e3,'0.69',2); true('5 kΩ too small',.85/.08e-3>5000 and .29/.48e-3<20000)
+ck('emf',c,'0.96',2); ck('end of line',M*.6+K,'0.12',2,'('); ck('r',-m*1e3,'1.4 × 10^3',2); ck('largest R',.85/.08e-3,'1.1 × 10^4',2); ck('10 kΩ reading',.96*10/11.4,'0.84',2); ck('six cells, emf',6*.96,'5.8',2); ck('six cells, r',6*1.4,'8.4',2); ck('short circuit',6*.96/8400*1e3,'0.69',2); ck('lost volts at 5 mA',5e-3*8400,'42',2,'about '); true('5 kΩ too small',.85/.08e-3>5000 and .29/.48e-3<20000)
 at(14)
 S=fig['SEA']; true('table',all(f"'{1/l:.3g}'" in QS[13] or f"'{1/l:.1f}'" in QS[13] or f"'{1/l:.2f}'" in QS[13] or l==.08 for l,_ in S) and all(f"'{1000/r:.2f}'" in QS[13] or l==.08 for l,r in S))
 ck('1/L',1/.08,'12.5',3,' '); ck('1/R',1e3/267,'3.75',3,'and '); m,c=fit([(1/l,1e3/r) for l,r in S]); M,K=drawn('fb_sea'); true('drawn line fits',abs(m-M)<.002 and abs(c-K)<.02)
 ck('S',1e3/K,'1.5 × 10^3',2); ck('top of line',20*M+K,'5.57',3,'('); ck('gradient',(5.57-.67)/20*1e-3,'2.45 × 10^−4',3); ck('area',circ(8e-3),'5.03 × 10^−5',3); rho=circ(8e-3)/(M*1e-3); ck('rho',rho,'0.205',3)
-u=2*.1/8*100+2; ck('%',u,'4.5',2); ck('abs',u/100*rho,'0.009',1,'0.205 is '); ck('low',rho*(1-u/100),'0.196',3,'between '); ck('high',rho*(1+u/100),'0.214',3,'and '); true('normal value inside',rho*(1-u/100)<.212<rho*(1+u/100))
+u=2*.1/8*100+2; ck('%',u,'4.5',2); ck('abs',u/100*rho,'0.009',1,'0.205 is '); ck('low',rho*(1-u/100),'0.196',3,'between '); ck('high',rho*(1+u/100),'0.214',3,'and '); true('a lower ρ gives the other verdict',.200*(1+u/100)<.212<.205*(1+u/100) and 'accept a conclusion that matches your own range' in QS[13]); true('normal value inside',rho*(1-u/100)<.212<rho*(1+u/100))
 
 A_=src('ans_open.py'); O=src('opener.py'); n='P'
 for name,v,b in [('charge',.25*120,'30&nbsp;C'),('current',6/12,'0.50&nbsp;A'),('pd',.5*4,'2.0&nbsp;V'),('gradient',10/40e-3,'250&nbsp;'),('% d',2.5,'2.5%'),('% A',5.,'5.0%')]: true(f'prior knowledge {name}',b in A_ and math.isclose(v,float(re.match(r'[\d.]+',b)[0])))
