@@ -12,6 +12,18 @@
 | 8 Nuclear physics | 16 Jan | | |
 | 9 Astrophysics | 20 Jan | | |
 
+## Chapters 3 to 9: being written at the same time (started 24 December)
+Each of these chapters is being written on its own branch, `build/ch3` to `build/ch9`, and is merged into `main` when it has passed every check. A chapter is finished only when its row in the table above says done. Until then its branch can hold unfinished work.
+
+The branches are on the computer that started the build, not on GitHub. If a session ends before a chapter is merged, the next session should run `git branch --list "build/*"`, look at the newest commit on that chapter's branch, and carry on from there with the steps in `BUILD_BOOK.md`.
+
+Before the chapters were started, one pass over Papers 1, 2 and 3A gave every question part to one chapter: 1,233 parts in 30 papers, and every paper's marks add up. Each chapter's `papers.md` starts from its share of that list, then reads each question and mark scheme in full. Paper 3B is all Chapter 9.
+
+Decisions that cross chapters:
+- Oscilloscope: the spec puts it in 3.7.5.5, so its questions are listed in Chapter 7. Chapter 3 teaches reading a trace as far as waves need it (period, frequency, amplitude, phase difference).
+- Chapter 4 teaches how to read a micrometer and a vernier scale. Chapter 5 recaps the micrometer in the resistivity practical.
+- Chapter 4 teaches the gradient of a curve from a tangent and the area under a curve. Chapters 6 and 7 recap them.
+
 Whole book finished by the student: 27 January 2027. Papers from 2019 onwards are kept unseen for revision, so don't quote their questions to the student.
 
 ## Chapter 1 notes
