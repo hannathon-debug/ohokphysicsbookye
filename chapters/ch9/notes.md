@@ -52,11 +52,9 @@ Uncertain points:
 
 ## For other chapters
 - **Chapter 8:** its last page tells the student that Chapter 9 uses the inverse-square law again for the light from stars. Kept: section 9.6 teaches I = P ÷ (4πd²), says it is not on the data sheet for light, and states its two assumptions. Nothing for Chapter 8 to do.
-- **Chapter 2:** section 9.7 builds the Balmer absorption lines on Chapter 2's energy levels and refers to Chapter 2 by number. Chapter 2's lead has confirmed in `kit/handoffs.md` that its section 2.7 says an atom absorbs a photon only if it is already in the lower level. Paper 3B June 2019 2.2 and June 2021 question 3 are in Chapter 9's table only.
+- **Chapter 2:** section 9.7 builds the Balmer absorption lines on Chapter 2's energy levels and refers to Chapter 2 by number. Chapter 2's lead has confirmed that its section 2.7 says an atom absorbs a photon only if it is already in the lower level. Paper 3B June 2019 2.2 and June 2021 question 3 are in Chapter 9's table only.
 - **Chapters 5 and 8:** Paper 3A June 2024 2.4 and June 2025 3.4 are named in one sentence under Chapter 9's tables, which says that each belongs to a question from another chapter. Chapter 8 lists both. Chapter 9 does not teach log-log graphs.
 - **Chapter 1:** the page 66 promise that names Chapter 9 is kept (section 9.5), and the 12 skills are in the table on page 168.
-- **Review exercise 2:** `ch9parts/section_plan.md` has an "As built" table (questions, marks and levels-marked questions for each exercise) and says where the build differs from the plan. About thirty questions and examples were rewritten after the first draft, so a review question should be written from the part files, not from the plan. The list of rewritten items is in `kit/handoffs.md`.
-- The same lines are in `kit/handoffs.md`.
 
 ## Promises Chapter 9 makes to the student about later chapters
 None. Chapter 9 is the last chapter, and it points only backwards (to Chapters 1, 2, 3, 6, 7 and 8, by number). It makes one promise inside itself: the sentence on page 167 that sends the student to the note on page 201 after sitting Paper 3B June 2025. If the note is taken out, that sentence must go too.

@@ -118,7 +118,7 @@ After the rewrites every new question is classed as "same type" or "distinct": 1
 - AQA's documents disagree on five small points (reason for the weak interaction, an omitted antineutrino, strangeness values, cost as a reason, 1.67 × 10⁻²⁷ kg). The chapter teaches the wording that is safe in all of them. The evidence is in `chapters/ch2/papers.md`.
 - The fact-checker searched Papers 2 and 3A by keyword only. The readers had read them in full, and neither found a question missing from the tables.
 
-## For other chapters (also in the hand-over file)
+## For other chapters
 - **Chapter 8:** Chapter 2 lists Paper 2 Specimen Q27, June 2018 Q7.2, Q7.3 and Q7.4 (source 1), June 2019 Q17 and Q30, June 2020 Q5.1, June 2024 Q31 and June 2025 Q27. It does not list Paper 2 June 2018 Q7.4 source 2, Paper 3A June 2019 Q1.2 and Q1.3, or the safety argument of Paper 1 Specimen 1.5. 1.67 × 10⁻²⁷ kg per nucleon is not safe for a mass defect. "Neutron-rich" is the credited term.
 - **Chapter 9:** Chapter 2 does not list Paper 3B June 2019 Q2.2 or June 2021 Q3. Section 2.7 and 2G 11d and 12 cover absorption from the level an atom is in.
 - **Chapters 3 and 5:** of Paper 3A June 2021 Q2, Chapter 2 lists only part 2.4 (Mixed 10).

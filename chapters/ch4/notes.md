@@ -46,9 +46,7 @@ Uncertain points:
 - **Chapters 5 and 6:** a curve of best fit and extending it is first taught in 4.4. Chapter 4's closing table says it comes back in Chapters 5 and 6.
 - **Chapters 6 and 7:** the tangent and counting squares are taught in full in 4.3, including axes with prefixes, minutes or hours. Chapter 4's closing table says they come back in Chapters 6 and 7.
 - **Chapter 7:** section 4.10 says ΔE_p = mgΔh fails when Δh is not small compared with the radius of the planet, and points to Chapter 7. Chapter 4's table sends Paper 3A June 2020 2.5 and 2.6 (a logarithmic graph in a materials practical) to "after Chapter 7".
-- **Chapter 8:** section 4.8 says Chapter 8 uses "the largest fraction of kinetic energy is transferred between particles of similar mass" to choose a material that slows down neutrons. Chapter 8's lead has confirmed in `kit/handoffs.md` that section 8.9 keeps this promise and that the three Paper 2 multiple-choice questions on power from mass–energy (June 2020 Q31, June 2021 Q30, June 2023 Q31) are in Chapter 8's table.
-- **Review exercises:** `ch4parts/section_plan.md` has an "As built" table, and `matching.md` says which exercise question prepares for which past paper question. Both were updated after the closeness round.
-- The same lines are in `kit/handoffs.md`.
+- **Chapter 8:** section 4.8 says Chapter 8 uses "the largest fraction of kinetic energy is transferred between particles of similar mass" to choose a material that slows down neutrons. Chapter 8's lead has confirmed that section 8.9 keeps this promise and that the three Paper 2 multiple-choice questions on power from mass–energy (June 2020 Q31, June 2021 Q30, June 2023 Q31) are in Chapter 8's table.
 
 ## Promises Chapter 4 makes to the student about later chapters
 The closing table "Skills you will use again" (page 206) and the text make these promises. A later chapter must keep each one, or Chapter 4's page must change.
