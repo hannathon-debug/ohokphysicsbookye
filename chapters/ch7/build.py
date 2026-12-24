@@ -2531,7 +2531,7 @@ ex('An electron is moved from point A, where the potential is +300 V, to point B
  ('The potential energy increases, so the field opposes the movement.','An electron is pushed towards <b>higher</b> potential. Here it moves to a lower one, so work must be done on it.')])
 add('<h3 id="r77v">Charges accelerated through a potential difference</h3>','kwn')
 p('When a charge starts from rest in a vacuum and only the electric force acts, all the work done by the field becomes kinetic energy.')
-key('For a charge accelerated from rest through a potential difference <i>V</i>{}so <i>v</i> = √({})'.format(eq('<i>QV</i> = ½<i>mv</i><sup>2</sup>'),fr('2<i>QV</i>','<i>m</i>')),note('Watch out','This is not on the data sheet as one equation. Build it from Δ<i>W</i> = <i>Q</i>Δ<i>V</i> and <i>E</i><sub>k</sub> = ½<i>mv</i><sup>2</sup>.'))
+key('For a charge accelerated from rest through a potential difference <i>V</i>{}so <i>v</i> = √({})'.format(eq('<i>QV</i> = ½<i>mv</i><sup>2</sup>'),fr('2<i>QV</i>','<i>m</i>')),note('Watch out','This is not in the electric fields part of the data sheet. Build it from Δ<i>W</i> = <i>Q</i>Δ<i>V</i> and <i>E</i><sub>k</sub> = ½<i>mv</i><sup>2</sup>.'))
 p('In electronvolts this is quick. From Chapter 2, a charge of size <i>e</i> gains 1 eV for each volt, so an ion of charge +2<i>e</i> crossing 500 V gains 1000 eV. A charge that crosses the same potential difference several times gains the same energy each time.')
 ex('Two parallel plates in a vacuum are 4.0 cm apart, at potentials of +600 V and −200 V. A sodium ion of charge +<i>e</i> and mass 3.82'+x10(-26)+' kg is released from rest 1.0 cm from the positive plate. Calculate its speed when it reaches the negative plate.',[
  ('Total pd = 600 − (−200) = 800 V','Subtract a negative potential carefully.'),
@@ -3135,7 +3135,7 @@ ex(f'A proton moves at right angles to a uniform magnetic field in a vacuum. Exp
 add('<h3 id="r713r">The radius of the path</h3>','kwn')
 p('The magnetic force provides the centripetal force, so the two expressions for the force are equal:')
 add(eq(f'<i>F</i> = <i>BQv</i> = {fr("<i>mv</i><sup>2</sup>","<i>r</i>")} &emsp;so&emsp; <i>r</i> = {fr("<i>mv</i>","<i>BQ</i>")}'))
-add(note('Watch out',f'<i>r</i> = {fr("<i>mv</i>","<i>BQ</i>")} is <b>not</b> on the data sheet. <i>F</i> = <i>BQv</i> and <i>F</i> = {fr("<i>mv</i><sup>2</sup>","<i>r</i>")} are. Learn to derive it.')+f'<p>This equation tells you how the path depends on each quantity:</p><ul class="ul"><li>A faster or heavier particle has a larger circle. It is harder to turn.</li><li>A stronger field or a larger charge gives a smaller circle.</li></ul><p>Momentum is <i>p</i> = <i>mv</i>, so <i>p</i> = <i>BQr</i>. Measuring the radius of a track is a way to measure the momentum of a particle.</p>')
+add(note('Watch out',f'<i>r</i> = {fr("<i>mv</i>","<i>BQ</i>")} is <b>not</b> in the magnetic fields part of the data sheet. <i>F</i> = <i>BQv</i> and <i>F</i> = {fr("<i>mv</i><sup>2</sup>","<i>r</i>")} are. Learn to derive it. (The data sheet lists it for an electron, as <i>r</i> = <i>mv</i>/<i>Be</i>, under the Turning points option, which you don\'t take.)')+f'<p>This equation tells you how the path depends on each quantity:</p><ul class="ul"><li>A faster or heavier particle has a larger circle. It is harder to turn.</li><li>A stronger field or a larger charge gives a smaller circle.</li></ul><p>Momentum is <i>p</i> = <i>mv</i>, so <i>p</i> = <i>BQr</i>. Measuring the radius of a track is a way to measure the momentum of a particle.</p>')
 add(note('Mark scheme','In Paper 2, June 2020, question 3.3, the derivation had to show “<i>F</i> =”, so that the expressions were clearly forces.')+'<p>When you are asked to derive the equation, write both force equations first, starting each one with <i>F</i> =. Then say that the magnetic force is the centripetal force, equate them and rearrange.</p>')
 ex(f'An electron is accelerated from rest through a pd of 1.8 kV. It enters a uniform magnetic field of flux density 4.0 mT at right angles to the field. Calculate the radius of its path.',[
  ('<i>eV</i> = ½<i>mv</i><sup>2</sup>','The work done by the pd becomes kinetic energy (Section 7.7).'),
@@ -3704,10 +3704,13 @@ q(f'''<div class="figr">{fmx_scr()}</div>A student investigates how well alumini
     ('The student thinks that a metal with a lower resistivity is a better shield. Sheets of several non-magnetic metals of known resistivity are available. Plan an experiment to test this idea. Include the measurements, the variables that must be controlled and how the results are used.',4)]),
   fmx_s(fmx_al(True,290),'Part c')+f'''<b>a</b> Peak emf = 3.2 × 20 = 64&nbsp;mV (accept 62 to 66&nbsp;mV) {M}; one cycle is 5.0 divisions = 0.50&nbsp;ms, so <i>f</i> = 1 ÷ (0.50{x10(-3)}) = 2.0{x10(3)}&nbsp;Hz (accept 1.9{x10(3)} to 2.1{x10(3)}&nbsp;Hz) {M}<br><b>b</b> The alternating flux through the aluminium induces emfs in it, which cause eddy currents {M}. By Lenz’s law, the magnetic field of the eddy currents opposes the change in flux that produces them {M}. The peak flux linkage of the search coil is smaller, so its rate of change, and the emf, are smaller {M}.<br><b>c</b> A smooth curve that passes close to all the points {M}. Ratios for at least two equal steps in <i>x</i>, for example from 0 to 1.0&nbsp;mm, 37 ÷ 64 = 0.58, and from 1.0 to 2.0&nbsp;mm, 22 ÷ 37 = 0.59 (accept 0.54 to 0.64) {M}. The emf falls by the same fraction in equal steps, within the uncertainty of the readings, so the decrease is exponential {M}. (Or show that the thickness that halves the emf, about 1.3&nbsp;mm, is constant.)<br><b>d</b> 5&nbsp;{si("mV div^-1")}: the trace is 22 ÷ 5 = 4.4 divisions high. At 2&nbsp;{si("mV div^-1")} it would be 11 divisions and would not fit {M}. 0.2 ÷ 4.4 × 100 = 4.5% {M}<br><b>e</b> Put a sheet of each metal in turn between the coils, and measure the peak emf from the height of the trace each time {M}. Use the same thickness of each metal, checked with a micrometer {M}. Keep at least two of these constant: the current in the large coil (checked with an ammeter), the frequency, the positions of the coils, the angle between the coils {M}. Plot peak emf against resistivity. The idea is supported if the peak emf is smaller for metals of lower resistivity {M}.''',True)
 B.append('<div class="blk brk"></div>')
+# head.py's ck needs a plain space after each colon, so the no-break space goes in after it has run
+tb_tab=tab
+def tab(head,rows): tb_tab(head,[[*r[:-1],r[-1].replace(': ',':&nbsp;')] for r in rows])
 tb_pr='<span style="font-size:1.5em;line-height:0;vertical-align:-.06em">∝</span>'
 def tb_sum(title,items):
     add(f'<div class="sum"><span class="pill">Summary of key points: {title}</span><ol>'+''.join(f'<li>{i}</li>' for i in items)+'</ol></div>')
-add('<p>The equations in these boxes are <b>not</b> on the data sheet. Learn them, or learn how to derive them.</p>','kwn')
+add('<p>Unless a point says so, the equations in these boxes are <b>not</b> in the parts of the data sheet for this topic. Learn them, or learn how to derive them.</p>','kwn')
 tb_sum('gravitational fields',[
 'A force field is a region in which a body experiences a non-contact force.',
 'The gravitational force between two point masses is proportional to the product of the masses and inversely proportional to the square of their separation, which is measured between their centres.',
@@ -3724,7 +3727,8 @@ f'For a circular orbit, gravitational force = centripetal force, which gives <i>
 'A satellite in a higher orbit moves more slowly and takes longer to go round.',
 'A satellite in a circular orbit has kinetic energy <i>GMm</i>/2<i>r</i> and total energy −<i>GMm</i>/2<i>r</i>.',
 'The escape velocity is the least speed at which an unpowered object must leave the surface of a body to reach infinity, if there is no air resistance: √(2<i>GM</i>/<i>R</i>) = √(2<i>gR</i>).',
-'A geostationary orbit is in the plane of the equator, goes from west to east and has a period of 24 hours.',
+'A synchronous orbit has a period equal to the time the planet takes to rotate once.',
+'A geostationary orbit is in the plane of the equator, goes from west to east and has a period of 24 hours. Its radius is about 4.2 × 10<sup>7</sup> m.',
 'If <i>y</i> = <i>kx<sup>n</sup></i>, a graph of log <i>y</i> against log <i>x</i> is a straight line with gradient <i>n</i> and intercept log <i>k</i>.'])
 tb_sum('electric field strength',[
 'The force between two point charges is directly proportional to the product of the charges and inversely proportional to the square of the distance between them.',
@@ -3747,7 +3751,7 @@ tb_sum('capacitors and stored energy',[
 'The energy stored is the area between the line and the charge axis on a graph of charge and pd.',
 'When a battery of constant emf charges a capacitor fully from zero, half of the energy it supplies is stored and half is dissipated.',
 'The relative permittivity (or dielectric constant) is the permittivity of the material divided by the permittivity of free space.',
-'Polar molecules line up with the field, with their positive ends facing the negative plate, and their own field reduces the field between the plates.',
+'Polar molecules line up with the field, with their positive ends facing the negative plate. Their own field is in the opposite direction, so for the same charge the field and the pd are smaller and the capacitance is larger.',
 'If a capacitor is isolated, its charge is constant; if it stays connected to the supply, its pd is constant.'])
 tb_sum('capacitor charge and discharge',[
 'A quantity decreases exponentially if it falls by the same fraction in equal time intervals.',
@@ -3764,15 +3768,16 @@ tb_sum('magnetic fields',[
 'One tesla is the magnetic flux density that gives a force of 1 N on a wire of length 1 m carrying a current of 1 A at right angles to the field.',
 'In a uniform magnetic field, the field lines are parallel and evenly spaced.',
 'On a top pan balance, the force on the wire is the change in the reading (in kg) × <i>g</i>, and the force on the magnets is equal and opposite.',
-'The magnetic force on a moving charge is always at right angles to its velocity, so the path is a circle and the speed does not change.',
+'The magnetic force on a moving charge is always at right angles to its velocity, so the speed does not change. If the charge moves at right angles to a uniform field, the path is a circle or part of one.',
 'The radius of the path is <i>r</i> = <i>mv</i>/<i>BQ</i>.',
 'The time for one circle is 2π<i>m</i>/<i>BQ</i>, which does not depend on the speed or the radius.',
 'A charge goes straight through crossed electric and magnetic fields if <i>v</i> = <i>E</i>/<i>B</i>.'])
 tb_sum('electromagnetic induction',[
 'Flux linkage is the number of turns × the flux through each turn, and its unit is the weber turn (Wb turns).',
+'In <i>NΦ</i> = <i>BAN</i> cos <i>θ</i>, which is on the data sheet, <i>θ</i> is the angle between the field and the <b>normal</b> to the plane of the coil.',
 "Faraday's law: the magnitude of the induced emf is equal to the rate of change of flux linkage.",
 "Lenz's law: the direction of an induced emf is such that it opposes the change in flux that produces it.",
-'The emf between the ends of a straight conductor that moves at right angles to itself and to the field is <i>ε</i> = <i>Blv</i>.',
+'The emf between the ends of a straight conductor is <i>ε</i> = <i>Blv</i>, when the field, the conductor and the velocity are all at right angles to each other.',
 'The magnitude of the induced emf is the gradient of a graph of flux linkage against time.',
 'The peak emf of a rotating coil is <i>BANω</i>, and it occurs when the flux linkage is zero.'])
 tb_sum('alternating current',[
@@ -3785,7 +3790,7 @@ tb_sum('transformers',[
 'In a transformer, the alternating current in the primary coil produces an alternating flux in the core, and the changing flux linkage induces an emf in the secondary coil.',
 'A transformer is less than 100% efficient because of eddy currents in the core, the resistance of the coils, magnetising and demagnetising the core, and flux leakage.',
 'Laminating the core reduces eddy currents, so less energy is wasted in heating the core.',
-'For the same power, a higher transmission pd means a smaller current, so less power (<i>I</i><sup>2</sup><i>R</i>) is wasted in the cables.',
+'For the same power, a higher transmission pd means a smaller current, so less power (<i>I</i><sup>2</sup><i>R</i>, from the data sheet) is wasted in the cables.',
 'To work back through several stages, divide the power by the efficiency of every stage, then find the current.'])
 add('<div class="sec"><span class="st np">Coverage checklist</span></div>','kwn')
 add('<p>Tick each row when you can answer its questions without looking back.</p>','kwn')
@@ -3799,45 +3804,45 @@ tab(CKH,ck([
 ['Differences: masses always attract, charges attract or repel','Section 7.7, Comparing gravitational and electric fields','7A: 11; 7F: 7; 7G: 18; Mixed: 7'],
 ["<b>3.7.2.1</b> Gravity as an attractive force between all matter","Section 7.1, Newton's law of gravitation",'7A: 6, 7'],
 [f"Newton's law, <i>F</i> = {fr('<i>Gm</i><sub>1</sub><i>m</i><sub>2</sub>','<i>r</i><sup>2</sup>')}; estimating the force","Section 7.1, Newton's law of gravitation; Ratios and estimates",'7A: 1, 6, 7'],
-['<b>3.7.2.2</b> Gravitational field lines','Section 7.1, Gravitational field lines; When the lines bend together','7A: 9, 10, 11']]))
-tab(CKH,ck([
+['<b>3.7.2.2</b> Gravitational field lines','Section 7.1, Gravitational field lines; When the lines bend together','7A: 9, 10, 11'],
 [f"<i>g</i> as force per unit mass, <i>g</i> = {fr('<i>F</i>','<i>m</i>')}",'Section 7.1, Gravitational field strength','7A: 5, 8, 13'],
 [f"<i>g</i> in a radial field, <i>g</i> = {fr('<i>GM</i>','<i>r</i><sup>2</sup>')}",'Section 7.1, Field strength in a radial field; Comparing planets','7A: 2, 3, 8, 12, 13, 14; Mixed: 7'],
-['<b>3.7.2.3</b> Definition of gravitational potential; zero at infinity','Section 7.2, Why potential is negative','7B: 6'],
+['<b>3.7.2.3</b> Definition of gravitational potential; zero at infinity','Section 7.2, first key point; Why potential is negative','7B: 6'],
 ['Gravitational potential difference','Section 7.2, Potential difference and work done','7B: 1, 5, 8'],
 ['Work done, Δ<i>W</i> = <i>m</i>Δ<i>V</i>','Section 7.2, Potential difference and work done','7B: 3, 7, 14'],
 ['Equipotential surfaces; no work done along one','Section 7.2, Equipotential surfaces','7B: 4, 7, 14'],
 [f"<i>V</i> = −{fr('<i>GM</i>','<i>r</i>')} and the meaning of the minus sign",'Section 7.2, Why potential is negative; Potential in a radial field','7B: 2, 6, 7, 9, 11; Mixed: 3, 6'],
-['Graphs of <i>g</i> and <i>V</i> against <i>r</i>','Section 7.2, Field strength from a potential graph; The potential of two bodies','7A: 13; 7B: 6, 10, 11, 13; Mixed: 6'],
-[f"<i>g</i> = −{fr('Δ<i>V</i>','Δ<i>r</i>')}",'Section 7.2, Field strength from a potential graph','7B: 4, 6, 8, 11, 14'],
+['Graphs of <i>g</i> and <i>V</i> against <i>r</i>','Section 7.2, Potential in a radial field; Field strength from a potential graph; The potential of two bodies','7A: 13; 7B: 6, 10, 11, 13; Mixed: 6'],
+[f"<i>g</i> = −{fr('Δ<i>V</i>','Δ<i>r</i>')}",'Section 7.2, Field strength from a potential graph','7B: 4, 6, 8, 11, 14; Mixed: 6'],
 ['Δ<i>V</i> from the area under a graph of <i>g</i> against <i>r</i>','Section 7.2, Potential difference from a field strength graph','7B: 10'],
 ['<b>3.7.2.4</b> Period and speed of a circular orbit; <i>T</i><sup>2</sup> '+tb_pr+' <i>r</i><sup>3</sup>','Section 7.3, Period and radius; Using the relationship','7C: 1, 3, 4, 5, 6; 7D: 1, 2; Mixed: 6'],
-['Energy, and total energy, of an orbiting satellite','Section 7.3, Energy of a satellite','7C: 9, 15; Mixed: 3, 6'],
-['Escape velocity','Section 7.3, Escape velocity','7C: 7, 8, 14; Mixed: 3'],
+['Energy, and total energy, of an orbiting satellite','Section 7.3, Energy of a satellite','7C: 3, 9, 15; Mixed: 3, 6'],
+['Escape velocity','Section 7.3, Escape velocity','7C: 7, 8, 14; Mixed: 3']]))
+tab(CKH,ck([
 ['Synchronous orbits','Section 7.3, Synchronous and geostationary orbits','7C: 10'],
-['Low orbits and geostationary orbits: plane, radius and uses','Section 7.3, Using low orbits and geostationary orbits','7C: 10, 11']]))
+['Low orbits and geostationary orbits: plane, radius and uses','Section 7.3, Synchronous and geostationary orbits; Using low orbits and geostationary orbits','7C: 10, 11']]))
 tab(CKH,ck([
 [f"<b>3.7.3.1</b> Coulomb's law, <i>F</i> = {fr('1','4π<i>ε</i><sub>0</sub>')} {fr('<i>Q</i><sub>1</sub><i>Q</i><sub>2</sub>','<i>r</i><sup>2</sup>')}, and <i>ε</i><sub>0</sub>",'Section 7.5, The law; Using the inverse square','7E: 1, 2, 4, 5, 8, 9; Mixed: 1'],
 ['Air treated as a vacuum','Section 7.5, What the law assumes','7E: 10'],
-['Charge on a sphere treated as being at its centre','Section 7.5, Where the charge is on a conductor','7E: 4, 6, 11, 12; Mixed: 7, 9'],
-['Comparing gravitational and electrostatic forces between subatomic particles','Section 7.5, Electrostatic and gravitational forces compared','7E: 3, 5'],
+['Charge on a sphere treated as being at its centre','Section 7.5, What the law assumes; Where the charge is on a conductor','7E: 4, 6, 11, 12; Mixed: 7, 9'],
+['Comparing gravitational and electrostatic forces between subatomic particles','Section 7.5, Electrostatic and gravitational forces compared','7E: 3, 5, 12'],
 ['<b>3.7.3.2</b> Electric field lines','Section 7.6, Electric field lines','7F: 4, 7, 8; Mixed: 9'],
-[f"<i>E</i> as force per unit charge, <i>E</i> = {fr('<i>F</i>','<i>Q</i>')}",'Section 7.6, first key point','7F: 7, 14'],
+[f"<i>E</i> as force per unit charge, <i>E</i> = {fr('<i>F</i>','<i>Q</i>')}",'Section 7.6, first key point','7F: 7, 9, 12'],
 [f"<i>E</i> = {fr('<i>V</i>','<i>d</i>')} in a uniform field, and its derivation from <i>Fd</i> = <i>Q</i>Δ<i>V</i>",'Section 7.6, The uniform field between parallel plates','7F: 1, 2, 9, 12, 13; Mixed: 11'],
-['Path of a charge that enters a uniform field at right angles','Section 7.6, A charge entering a uniform field at right angles','7F: 3, 9, 15; Mixed: 10']]))
-tab(CKH,ck([
+['Path of a charge that enters a uniform field at right angles','Section 7.6, A charge entering a uniform field at right angles','7F: 3, 9, 15; Mixed: 10'],
 [f"<i>E</i> = {fr('1','4π<i>ε</i><sub>0</sub>')} {fr('<i>Q</i>','<i>r</i><sup>2</sup>')} in a radial field",'Section 7.6, The field of a point charge; Combining electric fields','7F: 5, 6, 10, 11, 14; Mixed: 9'],
 ['<b>3.7.3.3</b> Definition of electric potential; zero at infinity; potential difference','Section 7.7, Electric potential at a point; Potential difference and work','7G: 7, 8'],
 ['Work done, Δ<i>W</i> = <i>Q</i>Δ<i>V</i>','Section 7.7, Potential difference and work','7G: 5, 6, 7, 8; Mixed: 9, 10'],
-['Equipotential surfaces; no work done along one','Section 7.7, Equipotentials','7G: 2, 6, 10'],
+['Equipotential surfaces; no work done along one','Section 7.7, Equipotentials','7G: 2, 6, 10; Mixed: 9'],
 [f"<i>V</i> = {fr('1','4π<i>ε</i><sub>0</sub>')} {fr('<i>Q</i>','<i>r</i>')} in a radial field",'Section 7.7, Potential in a radial field; The potential of several charges','7G: 1, 6, 8, 9, 12; Mixed: 7, 9'],
-['Graphs of <i>E</i> and <i>V</i> against <i>r</i>','Section 7.7, Field strength from a potential graph','7G: 12, 13, 15, 16'],
+['Graphs of <i>E</i> and <i>V</i> against <i>r</i>','Section 7.7, Potential in a radial field; Field strength from a potential graph','7G: 12, 13, 15, 16'],
 [f"<i>E</i> = {fr('Δ<i>V</i>','Δ<i>r</i>')}",'Section 7.7, Field strength from equipotentials; Field strength from a potential graph','7G: 12, 13, 15'],
 ['Δ<i>V</i> from the area under a graph of <i>E</i> against <i>r</i>','Section 7.7, Potential difference from a field strength graph','7G: 16']]))
 tab(CKH,ck([
 [f"<b>3.7.4.1</b> Capacitance, <i>C</i> = {fr('<i>Q</i>','<i>V</i>')}",'Section 7.8, Capacitance; Charging with a constant current','7H: 1, 2, 4, 5, 10; Mixed: 11'],
 [f"<b>3.7.4.2</b> Dielectric action, <i>C</i> = {fr('<i>Aε</i><sub>0</sub><i>ε</i><sub>r</sub>','<i>d</i>')}",'Section 7.9, first key point; Isolated or still connected?','7I: 1, 3, 6, 14, 16; Mixed: 2, 11, 13'],
-['Relative permittivity and dielectric constant','Section 7.9, Relative permittivity','7I: 2, 6, 10, 16; Mixed: 13'],
+['Relative permittivity and dielectric constant','Section 7.9, Relative permittivity','7I: 2, 6, 10, 16; Mixed: 13']]))
+tab(CKH,ck([
 ['How a polar molecule rotates in an electric field','Section 7.9, How a dielectric increases the capacitance','7I: 2'],
 ['<b>3.7.4.3</b> Area under a graph of charge against pd','Section 7.8, Energy stored','7H: 4'],
 [f"Energy stored, <i>E</i> = ½<i>QV</i> = ½<i>CV</i><sup>2</sup> = ½{fr('<i>Q</i><sup>2</sup>','<i>C</i>')}",'Section 7.8, Energy stored; Choosing the form and using ratios','7H: 3, 6, 11, 12, 14; 7I: 5, 7, 10, 12; Mixed: 11'],
@@ -3849,7 +3854,7 @@ tab(CKH,ck([
 ['Charge, <i>Q</i> = <i>Q</i><sub>0</sub>(1 − e<sup>−<i>t</i>/<i>RC</i></sup>)','Section 7.10, The charging equation','7J: 7, 9, 12'],
 ['<b>Required practical 9</b>: charge and discharge of capacitors, with a log–linear plot to find <i>RC</i>','Section 7.11, all','7K: 4, 5, 7, 10; Mixed: 13']]))
 tab(CKH,ck([
-['<b>3.7.5.1</b> Force on a wire at right angles to a field, <i>F</i> = <i>BIl</i>','Section 7.12, The force on a current in a magnetic field','7L: 3, 4, 5, 12; Mixed: 14'],
+['<b>3.7.5.1</b> Force on a wire at right angles to a field, <i>F</i> = <i>BIl</i>','Section 7.12, The force on a current in a magnetic field','7L: 4, 5, 11, 12; Mixed: 14'],
 ["Fleming's left-hand rule",'Section 7.12, The force on a current in a magnetic field; Forces on a coil','7L: 1, 2, 3, 6, 8; Mixed: 10'],
 ['Magnetic flux density and the definition of the tesla','Section 7.12, The force on a current in a magnetic field','7L: 5'],
 ['<b>Required practical 10</b>: how the force on a wire varies with flux density, current and length','Section 7.12, Measuring the force with a balance; Planning an experiment','7L: 6, 8, 9, 10; Mixed: 14'],
@@ -3860,12 +3865,13 @@ tab(CKH,ck([
 ['Flux linkage, <i>NΦ</i>','Section 7.14, Magnetic flux and flux linkage','7N: 1, 6, 16'],
 ['Coil at an angle, <i>NΦ</i> = <i>BAN</i> cos <i>θ</i>','Section 7.14, A coil at an angle to the field; Section 7.15, A coil rotating in a uniform field','7N: 1; 7O: 10'],
 ['<b>Required practical 11</b>: how the flux linkage of a search coil depends on its angle to the field','Section 7.15, The search coil; Uncertainties in the practical','7O: 7, 10, 11'],
-['<b>3.7.5.4</b> Simple experiments on electromagnetic induction','Section 7.14, Inducing an emf','7N: 2, 7'],
+['<b>3.7.5.4</b> Simple experiments on electromagnetic induction','Section 7.14, Inducing an emf','7N: 7, 11, 12'],
 ["Faraday's and Lenz's laws","Section 7.14, Faraday's law; Lenz's law; Two coils",'7N: 7, 11, 12; Mixed: 8, 15'],
-[f"Size of an induced emf, <i>ε</i> = <i>N</i>{fr('Δ<i>Φ</i>','Δ<i>t</i>')}","Section 7.14, Faraday's law; Graphs of flux linkage and emf",'7N: 6, 9, 10, 16; Mixed: 12'],
+[f"Size of an induced emf, <i>ε</i> = <i>N</i>{fr('Δ<i>Φ</i>','Δ<i>t</i>')}","Section 7.14, Faraday's law; Graphs of flux linkage and emf",'7N: 6, 9, 10, 16; Mixed: 12']]))
+tab(CKH,ck([
 ['A straight conductor moving in a magnetic field','Section 7.14, A straight conductor moving through a field','7N: 3, 4, 14, 15; Mixed: 5'],
 ['Emf of a coil that rotates uniformly, <i>ε</i> = <i>BANω</i> sin <i>ωt</i>','Section 7.15, A coil rotating in a uniform field; Changing the speed of rotation','7O: 2, 5, 8, 9; Mixed: 4'],
-['<b>3.7.5.5</b> Rms, peak and peak-to-peak values for sinusoidal waveforms','Section 7.16, The rms value','7P: 1, 2, 4, 5, 6; Mixed: 4'],
+['<b>3.7.5.5</b> Rms, peak and peak-to-peak values for sinusoidal waveforms','Section 7.16, first key point; The rms value','7P: 1, 2, 4, 5, 6; Mixed: 4'],
 ['Peak and peak-to-peak values of the mains pd','Section 7.16, The rms value','7P: 5'],
 ['Oscilloscope as a dc and ac voltmeter, for times and frequencies, and to show ac waveforms','Section 7.16, The oscilloscope; Measuring direct and alternating pds; Choosing the settings','7P: 7, 8, 9, 10, 11, 12, 13; Mixed: 15'],
 [f"<b>3.7.5.6</b> The transformer equation, <span style='white-space:nowrap'>{fr('<i>N</i><sub>s</sub>','<i>N</i><sub>p</sub>')} = {fr('<i>V</i><sub>s</sub>','<i>V</i><sub>p</sub>')}</span>",'Section 7.17, The transformer equation','7Q: 1, 8, 9, 14'],
@@ -3883,24 +3889,24 @@ tab([tb_w(205,'Mathematical skills'),tb_w(205,'Learn it'),tb_w(110,'Practise it'
 ['Tangents and rates of change (MS 3.6, 3.7)','Section 7.7, Field strength from a potential graph; Section 7.10, Three ways to find a time constant from a graph','7G: 12; 7J: 8; 7N: 16; 7O: 8; Mixed: 6'],
 ['Area under a graph (MS 3.8)','Section 7.2, Potential difference from a field strength graph; Section 7.10, Using a current–time graph','7B: 10; 7G: 16; 7H: 4; 7J: 10; Mixed: 11'],
 ['A rate of change proportional to what is left (MS 3.9)','Section 7.10, Discharging through a resistor; Equal fractions in equal times','7J: 5, 8'],
-['Testing power laws and exponentials with logarithmic graphs (MS 3.10, 3.11)','Section 7.4, What a straight line tells you; Section 7.11, Turning a discharge into a straight line; What a straight line shows','7D: 4, 5, 6, 10; 7K: 4, 6, 9, 11; Mixed: 13, 14'],
-['Sketching standard graph shapes (MS 3.12)','Section 7.2, Field strength from a potential graph; Section 7.10, The six graphs','7A: 13; 7I: 13; 7J: 7; 7P: 6'],
-['Two and three dimensions; field into or out of the page (MS 4.2, 4.3)','Section 7.12, The force on a current in a magnetic field','7L: 3, 6, 8; 7M: 7, 11'],
+['Testing power laws and exponentials with logarithmic graphs (MS 3.10, 3.11)','Section 7.4, What a straight line tells you; Section 7.11, Turning a discharge into a straight line; What a straight line shows','7D: 4, 5, 6, 10; 7K: 4, 6, 9, 11; Mixed: 13, 14']]))
+tab([tb_w(205,'Mathematical skills'),tb_w(205,'Learn it'),tb_w(110,'Practise it')],ck([
+['Sketching standard graph shapes (MS 3.12)','Section 7.2, Field strength from a potential graph; Section 7.10, The six graphs; Section 7.15, A coil rotating in a uniform field','7A: 13; 7J: 7, 14; 7O: 8, 9; 7P: 6'],
+['Two and three dimensions; field into or out of the page (MS 4.2, 4.3)','Section 7.12, Magnetic field lines; The force on a current in a magnetic field','7L: 3, 6, 8; 7M: 7, 11'],
 ["Pythagoras, sine, cosine and tangent (MS 4.4, 4.5)",'Section 7.5, Charged spheres in equilibrium; Section 7.6, Fields at an angle','7A: 16, 17; 7E: 8, 9; 7F: 11'],
 ['Degrees and radians (MS 4.7)','Section 7.15, A coil rotating in a uniform field','7O: 1; 7P: 9']]))
 tab([tb_w(205,'Practical skills'),tb_w(205,'Learn it'),tb_w(110,'Practise it')],ck([
-['Evaluating methods and suggesting improvements (PS 1.1, 1.2, 2.1)','Section 7.11, The choices, and the reasons for them; Reducing the uncertainty in the timing','7E: 11; 7K: 5, 7; 7O: 4, 11'],
+['Evaluating methods and suggesting improvements (PS 1.1, 1.2, 2.1)','Section 7.11, The choices, and the reasons for them; Reducing the uncertainty in the timing','7E: 11; 7K: 5, 7; 7O: 11'],
 ['Tables and graphs of logarithms (PS 2.2, 3.1)','Section 7.4, Turning a power law into a straight line; Section 7.11, Tables and axes for logarithms','7D: 4; 7K: 4, 11; Mixed: 13, 14'],
 ['Conclusions that use uncertainties (PS 2.3, 3.2)','Section 7.11, Uncertainty in the time constant; Section 7.15, Uncertainties in the practical','7K: 7, 9; 7O: 11; 7P: 13; Mixed: 13'],
 ['Planning: variables, control, graph and analysis (PS 2.4)','Section 7.4, Planning a log graph to find a power; Section 7.11, Planning an experiment; Section 7.12, Planning an experiment','7D: 9; 7K: 10; 7L: 9; 7O: 7; Mixed: 13, 15'],
 ['Choosing and using digital and analogue meters; the balance (PS 4.1, ATb)','Section 7.11, The choices, and the reasons for them; Section 7.12, Measuring the force with a balance','7K: 5; 7L: 6, 8; Mixed: 14'],
-['Building and checking circuits; polarity (ATf, ATg)','Section 7.11, Required practical 9','7K: 10']]))
-tab([tb_w(205,'Practical skills'),tb_w(205,'Learn it'),tb_w(110,'Practise it')],ck([
+['Building and checking circuits; polarity (ATf, ATg)','Section 7.11, Required practical 9','7K: 10'],
 ['Signal generator and oscilloscope (ATh)','Section 7.11, A short time constant: using an oscilloscope; Section 7.16, The oscilloscope; Choosing the settings','7K: 8; 7O: 7, 10; 7P: 8, 10, 11; Mixed: 15'],
-['Data loggers (ATk)','Section 7.11, Using a data logger','7K: 1; Mixed: 13'],
+['Data loggers (ATk)','Section 7.11, Using a data logger','7K: 1, 7; Mixed: 13'],
 ['Relative permittivity with a capacitance meter (PS 1.2, 2.2, 4.3)','Section 7.9, Practical skills','7I: 16'],
 ['Electric field patterns with conducting paper or an electrolytic tank (PS 1.2, 2.2)','Section 7.6, Practical skills','Learn the method'],
-['Currents, pds and numbers of turns in transformers (ATb, ATh)','Section 7.17, Practical skills','7Q: 14']]))
+['Currents, pds and numbers of turns in transformers (ATb, ATh)','Section 7.17, Practical skills','7Q: 9, 14']]))
 PPH=[tb_w(260,'Question'),tb_w(190,'Skill'),tb_w(110,'Practise it first')]
 add('<div class="sec"><span class="st np">Past paper questions: gravitational fields and orbits</span></div>','kwn')
 add('<p>Save these for timed practice. A number like 2.1 is part of a longer question (AQA prints 02.1) and Q10 is multiple choice. A question may also need work from another section or chapter, so study the topic first.</p>','kwn')
@@ -3908,11 +3914,12 @@ tab(PPH,ck([
 [pp('2: S Q10'),"What Newton's law says",'7A: 6'],
 [pp('2: 17 Q13'),'Inverse-square force ratio','7A: 1'],
 [pp('2: 18 Q13'),'Gravitational force calculation','7A: 6, 7'],
-[pp('2: 17 6.1, 19 Q12, 23 3.1'),'Describing a gravitational field','7A: 9'],
-[pp('2: 17 6.2, 22 4.1 4.2'),'Reading a field line pattern','7A: 9, 10'],
+[pp('2: 17 6.1, 19 Q12, 23 3.1'),'Describing a gravitational field','7A: 9; 7G: 18'],
+[pp('2: 17 6.2, 22 4.1 4.2'),'Reading a field line pattern','7A: 9, 10']]))
+tab(PPH,ck([
 [pp('2: S Q8, 21 Q12, 22 Q9'),'Scaling surface field strength','7A: 2, 3'],
 [pp('2: 18 Q19'),'Density from field strength','7A: 12'],
-[pp('2: 17 7.3, 22 4.3, 24 5.2'),'Mass from field strength','7A: 8, 13'],
+[pp('2: 17 7.3, 22 4.3, 24 5.2'),'Mass or distance from <i>g</i>','7A: 8, 13'],
 [pp('2: S Q9, 17 Q12'),'Point of zero resultant field','7A: 4, 10'],
 [pp('2: 22 4.6'),'Resultant of two fields','7A: 16, 17'],
 [pp('2: 23 3.3 3.4'),'Comparing two fields','7A: 15'],
@@ -3920,30 +3927,29 @@ tab(PPH,ck([
 [pp('2: 19 Q8'),'Scalars and vectors','7B: 1'],
 [pp('2: 19 3.1'),'Definition of potential','7B: 6'],
 [pp('2: 18 Q16'),'Surface potential by ratio','7B: 2'],
-[pp('2: 18 Q14, 25 4.4'),'Comparing two potential graphs','7B: 11'],
+[pp('2: 25 4.4'),'Comparing two potential graphs','7B: 11, 13'],
 [pp('2: 20 Q12, 25 4.2'),'Gradient of a potential graph','7B: 6, 8; Mixed: 6'],
-[pp('2: 25 4.3'),'Potential graph for two bodies','7B: 5, 13'],
+[pp('2: 18 Q14, 25 4.3'),'Potential graph for two bodies','7B: 5, 13'],
 [pp('2: 22 4.4'),'Drawing a field strength graph','7A: 13'],
 [pp('2: 22 4.5, 23 3.2'),'Area under a field graph','7B: 10'],
-[pp('2: 18 Q15, 19 3.2, 21 Q11'),'Field strength from equipotentials','7B: 4, 14'],
+[pp('2: 18 Q15, 19 3.2, 21 Q11'),'Field from equipotentials','7B: 4, 14'],
 [pp('2: 18 Q17, 21 2.4'),'Potential energy with its sign','7B: 9'],
 [pp('2: 21 Q13, 24 Q23'),'Work done moving a mass','7B: 3, 7, 14'],
 [pp('2: 23 3.5'),'Energy conservation in a field','7B: 9, 12'],
 [pp('2: 17 6.3'),'Motion in a non-uniform field','7B: 8'],
 [pp('2: 17 7.1, 20 2.1, 21 2.1'),'Deriving an orbit equation','7C: 5'],
-[pp('2: 17 7.2, 20 2.2, 25 4.1'),'Period and radius by ratio','7C: 4, 5, 6'],
-[pp('2: 21 2.2 2.5, 23 Q12'),'Speed, period and height','7C: 5, 9']]))
-tab(PPH,ck([
+[pp('2: 17 7.2, 20 2.2, 25 4.1'),'Period and radius by ratio','7C: 5, 6'],
+[pp('2: 21 2.2 2.5, 23 Q12'),'Speed, period and height','7C: 5, 9'],
 [pp('2: 20 2.3'),'Mass of the central body','7C: 6'],
 [pp('2: 17 Q14'),'Kinetic energy in orbit','7C: 9, 15'],
-[pp('2: 19 Q11, 22 Q13'),'Comparing two orbits','7C: 3'],
+[pp('2: 19 Q11, 22 Q13'),'Comparing two orbits','7C: 3, 5'],
 [pp('2: 18 Q18'),'Choosing a straight-line graph','7C: 1; 7D: 1, 2'],
-[pp('2: S 6.1, 19 Q9, 20 Q13, 23 Q13'),'Geostationary orbits','7C: 10'],
+[pp('2: S 6.1, 19 Q9, 20 Q13, 23 Q13'),'Geostationary orbits','7C: 10, 11'],
 [pp('2: 21 2.3'),'Launching a satellite','7C: 10'],
 [pp('2: S 6.5'),'Choosing an orbit','7C: 11'],
 [pp('2: 24 Q21'),'Orbits round different bodies','7C: 4, 10'],
-[pp('2: 19 Q10, 22 Q12'),"Speed of rotation",'7C: 2'],
-[pp('2: 17 7.4, 19 3.3'),'Escape from a potential value','7C: 8; Mixed: 3'],
+[pp('2: 19 Q10, 22 Q12'),'Shortest period of rotation','7C: 2'],
+[pp('2: 17 7.4, 19 3.3'),'Escape from a potential value','7B: 7; 7C: 8; Mixed: 3'],
 [pp('2: 20 2.4, 22 Q11, 23 Q11, 24 Q22, 25 Q7'),'Escape velocity','7C: 7, 14'],
 [pp('2: 22 4.7'),'Effect of a second mass','7B: 14; 7C: 6'],
 [pp('2: 24 5.1 5.3'),'Orbits with two bodies','7A: 16; 7C: 12'],
@@ -3951,7 +3957,7 @@ tab(PPH,ck([
 add('<div class="sec"><span class="st np">Past paper questions: electric fields</span></div>','kwn')
 tab(PPH,ck([
 [pp('2: S Q15, 20 Q14, 21 Q14, 23 Q15, 24 Q25'),'New force after changes','7E: 1, 2'],
-[pp('2: 19 4.4, 25 Q12'),'Force between charged spheres','7E: 4, 8, 12'],
+[pp('2: 19 4.4, 25 Q12'),'Force between two charges','7E: 4, 8, 12'],
 [pp('2: 21 Q15, 23 Q10, 24 Q28'),'Ratio of the two forces','7E: 3, 5; Mixed: 1'],
 [pp('2: 19 4.6'),'Comparing sizes of forces','7A: 6; 7E: 12'],
 [pp('2: 22 3.1'),'Charge on a conductor','7E: 6'],
@@ -3962,7 +3968,7 @@ tab(PPH,ck([
 [pp('2: S Q12, 21 Q16'),'Force in a uniform field','7F: 2'],
 [pp('2: 17 Q15, 25 Q16'),'Field strength graph','7F: 1'],
 [pp('2: S 1.2 1.5, 17 Q16, 25 6.4'),'Acceleration in a field','7F: 9, 11, 12, 15; Mixed: 10'],
-[pp('2: 19 Q14, 24 Q27'),'Charge released from rest','7F: 12'],
+[pp('2: 19 Q14, 24 Q27'),'Electric force balancing weight','7F: 12'],
 [pp('2: 17 Q17'),'Work done in a field','7F: 12; 7G: 5'],
 [pp('2: 18 2.4'),'Motion under two forces','7F: 13'],
 [pp('2: 18 2.2, 25 Q15'),'Point of zero field','7F: 6, 10'],
@@ -3973,8 +3979,7 @@ tab(PPH,ck([
 [pp('2: 18 Q22'),'Total potential of charges','7G: 8, 9'],
 [pp('2: 20 Q17'),'Potential energy of a charge','7G: 7, 8'],
 [pp('2: 20 Q18, 21 Q17'),'Point of zero potential','7G: 9'],
-[pp('2: 24 Q26'),'Field and potential of charges','7G: 4, 8']]))
-tab(PPH,ck([
+[pp('2: 24 Q26'),'Field and potential of charges','7F: 5; 7G: 4, 8'],
 [pp('2: 18 2.3'),'Work and a zero-field point','7G: 8'],
 [pp('2: 17 6.6'),'Drawing an equipotential','7G: 10; Mixed: 9'],
 [pp('2: 20 Q16, 23 4.1'),'Field strength from equipotentials','7G: 6, 15'],
@@ -3986,15 +3991,16 @@ tab(PPH,ck([
 [pp('2: 20 3.5, 22 Q15, 23 4.2'),'Speed gained through a pd','7G: 3, 11; Mixed: 10'],
 [pp('2: 20 3.6'),'Effect of mass on motion','7F: 12; 7G: 11'],
 [pp('2: 24 6.3 6.4'),'Motion in a varying potential','7G: 13, 14'],
-[pp('2: 23 4.3'),'Energy transfers during motion','7G: 14'],
-[pp('2: 22 3.3'),'Capacitance of a sphere','7G: 12; 7H: 14']]))
+[pp('2: 23 4.3'),'Energy lost in collisions','7G: 14; Mixed: 9'],
+[pp('2: 22 3.3'),'Capacitance from potential','7G: 12; 7H: 14']]))
 add('<div class="sec"><span class="st np">Past paper questions: capacitors</span></div>','kwn')
 tab(PPH,ck([
 [pp('2: 18 3.1'),'Meaning of a capacitance','7H: 2'],
 [pp('2: 18 Q25'),'Charge and pd graph','7H: 4, 10'],
 [pp('2: S Q16'),'Statements about a capacitor','7H: 1'],
 [pp('2: 17 Q19'),'Change in energy stored','7H: 3, 4'],
-[pp('2: S 2.3 2.4, 21 1.3'),'Energy of an isolated capacitor','7I: 7, 10, 12'],
+[pp('2: S 2.3, 21 1.3'),'Energy of an isolated capacitor','7I: 7, 10'],
+[pp('2: S 2.4'),'Why the energy stored changes','7I: 2, 12'],
 [pp('2: 22 3.4'),'Energy lost as pd falls','7H: 11, 12, 14'],
 [pp('2: 19 4.1'),'Potential of a charged sphere','7G: 12; 7H: 14'],
 [pp('2: 19 Q20, 20 Q19 | 3A: S 2.6'),'Charging at constant current','7H: 5, 6'],
@@ -4009,13 +4015,12 @@ tab(PPH,ck([
 [pp('2: S 2.2, 17 Q18, 18 Q23'),'Isolated capacitor changed','7I: 4, 9, 10'],
 [pp('2: 20 Q20, 22 Q20, 24 Q11'),'Connected capacitor changed','7I: 5, 9, 12'],
 [pp('2: 21 1.4'),'Sketching a capacitance graph','7I: 13'],
-[pp('2: 21 1.5'),'Combining two changes','7I: 14'],
+[pp('2: 21 1.5'),'Keeping a capacitance the same','7I: 3, 14'],
 [pp('2: 24 2.4'),'Comparing two capacitors','7I: 15'],
 [pp('2: 24 Q24'),'Meaning of permittivity','7I: 8'],
 [pp('2: S Q17, 19 Q22, 22 Q18'),'After one time constant','7J: 4; 7K: 1'],
-[pp('2: 17 Q21, 22 Q21, 25 5.3'),'Fraction left after a time','7J: 1, 14']]))
-tab(PPH,ck([
-[pp('2: 18 3.2'),'Using the time constant','7K: 4, 8'],
+[pp('2: 17 Q21, 22 Q21, 25 5.3'),'Fraction left after a time','7J: 1, 6, 14'],
+[pp('2: 18 3.2'),'Using the time constant','7J: 7, 13; 7K: 4'],
 [pp('2: 18 3.4 | 3A: 21 3.4'),'Time to halve','7J: 14; 7K: 1, 7; Mixed: 2, 11'],
 [pp('2: 18 3.3, 21 Q20'),'Charging graphs','7J: 3, 7, 14'],
 [pp('2: 18 3.5, 23 5.1, 24 2.3'),'Time to charge','7J: 7, 9, 12'],
@@ -4027,7 +4032,8 @@ tab(PPH,ck([
 [pp('2: 25 5.4'),'Drawing a current graph','7J: 14'],
 [pp('2: 20 4.5 | 3A: 17 2.3'),'Time constant from a trace','7K: 8'],
 [pp('3A: 17 2.5 2.6'),'Repeated charging and discharging','7J: 15; 7K: 8'],
-[pp('3A: 24 2.8'),'Exponential change in steps','7K: 12'],
+[pp('3A: 24 2.8'),'Exponential change in steps','7K: 12']]))
+tab(PPH,ck([
 [pp('3A: S 2.1 2.2'),'Choosing a meter','7K: 3, 5'],
 [pp('3A: S 2.8'),'Planning a time constant experiment','7K: 10'],
 [pp('3A: 21 3.5'),'Extending a timing experiment','7K: 7'],
@@ -4035,7 +4041,7 @@ tab(PPH,ck([
 add('<div class="sec"><span class="st np">Past paper questions: magnetic fields and induction</span></div>','kwn')
 tab(PPH,ck([
 [pp('2: 17 2.3'),'Definition of the tesla','7L: 5'],
-[pp('2: 17 2.2, 21 Q21'),"Fleming's left-hand rule",'7L: 3, 6'],
+[pp('2: 17 2.2, 21 Q21'),"Fleming's left-hand rule",'7L: 3, 5, 8'],
 [pp('2: 17 2.1 | 3A: 18 1.2, 24 3.2'),'Directions from a balance reading','7L: 6, 8'],
 [pp('2: 18 Q27, 19 Q23, 20 Q23'),'Forces on a coil','7L: 1, 2'],
 [pp('2: S Q18, 19 Q24, 22 Q22, 25 Q20'),'Balancing a magnetic force','7L: 5'],
@@ -4043,33 +4049,33 @@ tab(PPH,ck([
 [pp('3A: 18 1.6'),'Planning with a straight-line graph','7K: 10; 7L: 9'],
 [pp('3A: 24 3.5'),'How a line changes','7L: 8'],
 [pp('3A: 23 3.2'),'Component of a field','7L: 11; 7O: 4'],
-[pp('3A: 23 3.4 3.5 3.7'),'Field graphs of coils','7L: 11, 13'],
+[pp('3A: 23 3.4 3.5 3.7'),'Reading and combining field graphs','7L: 11, 13'],
 [pp('3A: 23 3.6'),'Magnetic field lines','7L: 11'],
-[pp('2: 17 3.1, 21 5.1'),'Why the path is circular','7M: 5'],
-[pp('2: 19 Q13, 20 3.3, 22 Q14'),'Radius of the path','7M: 3, 6; Mixed: 10'],
+[pp('2: 17 3.1, 21 5.1'),'Magnetic force and the motion','7M: 5'],
+[pp('2: 19 Q13, 20 3.3 3.4, 22 Q14'),'Radius of the path','7M: 3, 6; Mixed: 10'],
 [pp('2: S Q19, 17 3.2, 24 Q16'),'Period of circular motion','7M: 2, 8'],
 [pp('2: 18 Q26'),'Two magnetic fields','7M: 4'],
 [pp('2: 23 Q21'),'Comparing two particles','7M: 1, 5; Mixed: 10'],
-[pp('2: 20 3.1 3.2 3.4'),'Electric and magnetic forces together','7M: 6, 7'],
-[pp('2: 17 3.3, 21 5.2 5.3'),'Maximum speed and energy','7M: 8, 9']]))
-tab(PPH,ck([
+[pp('2: 20 3.1 3.2'),'Electric and magnetic forces together','7M: 7'],
+[pp('2: 17 3.3, 21 5.2 5.3'),'Maximum speed and energy','7M: 8, 9'],
 [pp('2: 21 5.4'),'Energy and power-law scaling','7C: 4; 7D: 12; 7M: 9'],
-[pp('2: 25 6.2'),'Field direction in 3D','7M: 11'],
-[pp('2: 25 6.3'),'Flux density and its unit','7M: 6, 9'],
+[pp('2: 25 6.2'),'Field direction in 3D','7M: 11; Mixed: 10'],
+[pp('2: 25 6.3'),'Flux density and its unit','7M: 6, 9; Mixed: 10'],
 [pp('2: 19 5.1, 21 4.1'),'Calculating a flux linkage','7N: 6, 16'],
-[pp('2: 21 Q22'),'Changing a flux linkage','7N: 2, 13'],
+[pp('2: 21 Q22'),'Changing a flux linkage','7N: 9, 13'],
 [pp('2: 18 4.1 4.2 4.3'),"Lenz's law and a magnet",'7N: 7, 12; Mixed: 8'],
-[pp('2: S 5.1, 19 Q26, 20 Q27'),"Lenz's law with two coils",'7N: 11'],
+[pp('2: S 5.1, 19 Q26, 20 Q27'),"Lenz's law, changing current",'7N: 11'],
 [pp('2: 19 Q27'),"Lenz's law and motion",'7N: 11, 12'],
 [pp('2: 17 Q22'),'Mean emf, coil turned','7N: 9'],
 [pp('2: 18 4.4'),'Time from an induced emf','7N: 6'],
 [pp('2: S Q20, 23 Q23, 25 Q22'),'Emf across a moving conductor','7N: 3, 4'],
-[pp('2: 24 3.1 3.2'),'Conductor with changing velocity','7N: 14, 15'],
+[pp('2: 24 3.1 3.2'),'Mean and changing emf','7N: 14, 15']]))
+tab(PPH,ck([
 [pp('2: S Q22, 20 Q26, 23 Q22'),'Flux and emf graphs','7N: 5, 10; Mixed: 12'],
-[pp('2: 20 Q24'),'Coil moving through a field','7N: 13; Mixed: 8'],
+[pp('2: 20 Q24'),'When the emf is greatest','7N: 13; Mixed: 8'],
 [pp('2: 21 4.2 4.3'),'Emf from a curve','7N: 16'],
-[pp('3A: 23 3.1'),'Search coils','7O: 4'],
-[pp('2: S 5.2, 18 4.5, 19 5.3, 23 Q24'),'Peak emf, rotating coil','7O: 2, 6, 8, 9; Mixed: 4'],
+[pp('3A: 23 3.1'),'When an emf is induced','7O: 4'],
+[pp('2: S 5.2, 18 4.5, 19 5.3, 23 Q24'),'Peak emf, rotating coil','7O: 2, 6, 8, 9; Mixed: 4, 12'],
 [pp('2: 19 5.2'),'Flux linkage at an angle','7N: 1'],
 [pp('2: 19 5.4'),'Sketching a matching graph','7O: 8, 9'],
 [pp('2: 20 Q25, 22 Q23'),'Flux linkage and emf phase','7O: 1, 8'],
@@ -4081,22 +4087,21 @@ tab(PPH,ck([
 [pp('2: 19 Q29 | 3A: 25 1.3'),'Rms pd from a trace','7P: 8, 13'],
 [pp('2: 20 4.2, 24 Q13'),'Finding or choosing a Y-gain','7P: 3, 4, 8, 12; Mixed: 15'],
 [pp('3A: 17 2.1'),'Peak-to-peak pd from a trace','7P: 10, 13; Mixed: 15'],
-[pp('2: 20 4.4, 25 Q24 | 3A: 17 2.2, 19 3.1, 25 1.4'),'Frequency from a trace','7P: 12, 13; Mixed: 15'],
-[pp('2: 24 Q14'),'Phase difference from traces','7P: 9'],
+[pp('2: 20 4.4, 25 Q24 | 3A: 17 2.2, 19 3.1, 25 1.4'),'Frequency from a trace','7P: 10, 12, 13; Mixed: 15'],
+[pp('2: 24 Q14'),'Phase difference from traces','7P: 9; Exercise 3A: 10, 13'],
 [pp('2: 20 4.3'),'Using the rms value','7P: 7, 8'],
-[pp('2: 20 4.6 | 3A: 17 2.4 2.7, 22 1.1 1.3'),'Changing the settings','7P: 8, 10, 11, 12, 13'],
+[pp('2: 20 4.6 | 3A: 17 2.4 2.7, 22 1.1 1.3'),'Changing the settings','7K: 8; 7P: 8, 10, 11, 12, 13'],
 [pp('2: 22 5.1'),'How a transformer works','7Q: 5, 7'],
 [pp('2: 22 5.2, 24 Q12'),'Improving the efficiency','7Q: 4, 6, 7'],
-[pp('2: 18 Q28, 21 Q25, 23 Q27'),'Transformer with wasted energy','7Q: 1, 8; Mixed: 12'],
-[pp('2: 25 Q23'),'Efficiency from peak values','7Q: 9']]))
-tab(PPH,ck([
-[pp('2: 17 Q25'),'Power supplied by a transformer','7P: 6; 7Q: 3'],
+[pp('2: 18 Q28, 21 Q25, 23 Q27'),'Transformer less than 100% efficient','7Q: 1, 3, 8; Mixed: 12'],
+[pp('2: 25 Q23'),'Efficiency from peak values','7Q: 9'],
+[pp('2: 17 Q25'),'Peak power from a transformer','7P: 6; 7Q: 3'],
 [pp('2: 17 Q24, 24 Q15'),'Reducing power loss in cables','7Q: 2, 12'],
 [pp('2: 22 5.3'),'Choosing a transmission pd','7Q: 12'],
 [pp('2: 22 5.4'),'Several stages of efficiency','7Q: 10, 11'],
 [pp('2: 25 Q19'),'Effects of eddy currents','7Q: 13; 7N: 8']]))
 add('<div class="sec"><span class="st np">Past paper questions: general skills taught in this chapter</span></div>','kwn')
-add('<p>These questions are set on other topics, but their marks need a skill from this chapter: logarithmic graphs, exponential changes or the oscilloscope. Study the topic of the question first too.</p>','kwn')
+add('<p>These questions are set on other topics, but their marks need a skill from this chapter: logarithmic graphs, exponential changes, the oscilloscope or the motion of a satellite. Study the topic of the question first too. Leave Paper 3A June 2019 1.5, 2.5 and 2.6 and June 2021 1.5 and 1.6 until you have finished Chapter 8.</p>','kwn')
 tab(PPH,ck([
 [pp('1: 21 6.1 6.2 | 3A: 19 1.5'),'Reading a log scale','7D: 3, 8'],
 [pp('3A: S 3.7'),'Planning a log graph','7D: 9'],
@@ -4108,14 +4113,14 @@ tab(PPH,ck([
 [pp('3A: 17 3.3 3.4 3.5'),'Natural log graph from data','7K: 4; Mixed: 13'],
 [pp('3A: 20 1.5 1.6'),'Negative natural logs','7K: 11'],
 [pp('3A: 20 1.7, 24 2.7'),'Constant from an exponential','7K: 11, 12; Mixed: 13'],
-[pp('3A: 19 2.5 2.6'),'Exponential decay','7J: 7, 13'],
+[pp('3A: 19 2.5 2.6'),'Exponential decay','7J: 5, 13'],
 [pp('3A: 22 1.2, 25 1.5'),'Times from a trace','7P: 11, 12, 13'],
-[pp('2: S 6.2 6.4'),'Timing a low orbit','7C: 11']]))
+[pp('2: S 6.2 6.4'),'Timing a low orbit','7C: 10, 11']]))
 add('<div class="sec"><span class="st np">Questions to leave until Chapter 8</span></div>','kwn')
-add('<p>These use the electric potential energy or the force between two charges (Sections 7.5 and 7.7), but they are about nuclei. Practise the physics with question 17 of Exercise 7G. Chapter 8 lists them again.</p>','kwn')
+add('<p>These use the electric potential energy or the force between two charges (Sections 7.5 and 7.7), but they are about nuclei. Practise the physics with question 17 of Exercise 7G and question 8 of Exercise 7E. Chapter 8 lists them again.</p>','kwn')
 add(tb([tb_w(260,'Question'),'Skill'],[
 [pp('2: S Q13, 20 5.2 5.4, 21 6.3 Q26, 23 Q19, 25 1.1'),'Charges approaching a nucleus'],
-[pp('2: 21 6.4'),'Conditions for fusion']]))
+[pp('2: 21 6.4'),'Conditions for fusion']],'t cl'))
 # ================= mixed exercise, summary, checklist, past papers
 # ================= answers
 B.append('<div class="blk brk"></div>')

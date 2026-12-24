@@ -199,6 +199,7 @@ Skills beside it: MS 0.3, AT b, AT h, investigate relationships between currents
 - time to halve T½ = 0.69RC (in the specification, not on the data sheet; it is RC ln 2);
 - the log form ln V = ln V₀ − t/RC and the meaning of its gradient;
 - r = mv/BQ for a charge moving in a magnetic field, and the cyclotron frequency (derived from F = BQv and circular motion);
+- QV = ½mv² for a charge accelerated from rest through a pd (built from ΔW = QΔV and Eₖ = ½mv²). The data sheet's list for the Turning points option, which this student does not take, prints r = mv/Be and ½mv² = eV for an electron, so the chapter says these two are not in the fields parts of the data sheet;
 - ε = Blv for a straight conductor (derived from ε = NΔΦ/Δt);
 - peak-to-peak value = 2 × peak value; the mains values are not on the data sheet;
 - power loss in a cable P = I²R is on the data sheet as an electricity equation; its use for transmission lines is recalled.
