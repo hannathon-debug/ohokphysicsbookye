@@ -2514,7 +2514,7 @@ ex(f'Calculate the rms speed of nitrogen molecules in a room at 20&nbsp;°C. Tre
  (f'<i>m</i> = {fr("0.028","6.02 × 10<sup>23</sup>")} = 4.65{x10(-26)}&nbsp;kg','1 mark: the mass of <b>one</b> molecule.'),
  (f'{CR610} = {f610_rt(fr("3 × 1.38 × 10<sup>−23</sup> × 293","4.65 × 10<sup>−26</sup>"))}','1 mark: rearrange and substitute, with <i>T</i> = 20 + 273 = 293&nbsp;K.'),
  (f'&emsp;= 511&nbsp;{V610}',f'1 mark. √(3 × 8.31 × 293 ÷ 0.028) gives the same value. This is faster than sound in air, which is about 340&nbsp;{V610}.')],
- rep('Paper 2 June 2019 Q2.3: “About a fifth of the students did not know a correct version of an equation involving crms that could be used to solve the problem.” There was often confusion between molecular mass and molar mass.'))
+ rep('Paper 2 June 2019 Q2.3: roughly one student in five could not write a correct equation for the rms speed. Many others confused molecular mass with molar mass.'))
 p(f'If you get a speed such as 7{x10(-10)}&nbsp;{V610}, you have used <i>k</i> with a molar mass. If you get 4{x10(14)}&nbsp;{V610}, you have used <i>R</i> with the mass of one molecule. At room temperature the rms speeds of most common gases are hundreds of metres per second. For helium and hydrogen they are between about 1000 and 2000&nbsp;{V610}.')
 ex(f'The rms speed of the methane molecules in a gas pipe is 680&nbsp;{V610}. The molar mass of methane is 0.016&nbsp;{KM610}. Calculate the temperature of the methane, in °C. Treat it as an ideal gas.{sk(3)}',[
  (f'½<i>m</i>{CQ610} = {fr("3<i>RT</i>","2<i>N</i><sub>A</sub>")}<br><i>T</i> = {fr(f"<i>M</i>{CQ610}","3<i>R</i>")}','1 mark: multiply by 2<i>N</i><sub>A</sub>. Then <i>mN</i><sub>A</sub> is the molar mass <i>M</i>.'),
