@@ -815,10 +815,11 @@ w = Q('D', 9); d = d_diagrams(w)
 X, Y, Z, Xa, Ya, Za = d
 true('2D 9: X and Y differ only in the arrow', X[:6] == Y[:6] and (X[6], Y[6]) == (-1, 1))
 true('2D 9: completed X and Y fit their questions', d_blanked(X, Xa) and d_blanked(Y, Ya))
-true('2D 9a: W- fits the arrow in X and W+ does not', d_balanced(Xa) == (True, True) and Xa[2] == "up('W','-')" and
-     d_balanced(Xa[:2]+("up('W','+')",)+Xa[3:])[0] is False and '<b>a</b> {WM} {M}' in w)
-true('2D 9b: W+ fits the arrow in Y and W- does not', d_balanced(Ya) == (True, True) and Ya[2] == "up('W','+')" and
-     d_balanced(Ya[:2]+("up('W','-')",)+Ya[3:])[0] is False and '<b>b</b> {WP} {M}' in w)
+true('2D 9: X shows the interaction in the stem', '{NE} + n → p + {EM}' in w and X[:2] == ("'d'", "'u'") and X[3:5] == ("nu(0,'e')", 'E1'))
+true('2D 9a: W+ fits the arrow in X and W- does not', d_balanced(Xa) == (True, True) and Xa[2] == "up('W','+')" and
+     d_balanced(Xa[:2]+("up('W','-')",)+Xa[3:])[0] is False and '<b>a</b> {WP} {M}' in w)
+true('2D 9b: W- fits the arrow in Y and W+ does not', d_balanced(Ya) == (True, True) and Ya[2] == "up('W','-')" and
+     d_balanced(Ya[:2]+("up('W','+')",)+Ya[3:])[0] is False and '<b>b</b> {WM} {M}' in w)
 true('2D 9c: Z as printed breaks charge and lepton number', d_balanced(Z) == (False, False))
 true('2D 9c: corrected Z balances, and changes two labels', d_balanced(Za) == (True, True) and sum(a != b for a, b in zip(Z, Za)) == 2
      and 'should be a {WP} {M}' in w and 'electron neutrino, {NE} {M}' in w)
@@ -876,8 +877,8 @@ P = {'K0': (0, 0, 0, 0, 1, REST['K0']), 'K+': (1, 0, 0, 0, 1, REST['K+']),
      'mu+': (1, 0, 0, -1, 0, REST['mu']), 'p': (1, 1, 0, 0, 0, REST['p']), 'n': (0, 1, 0, 0, 0, REST['n']),
      'nb': (0, -1, 0, 0, 0, REST['n']), 'pb': (-1, -1, 0, 0, 0, REST['p'])}
 tot = lambda *x: [sum(P[k][i] for k in x) for i in range(6)]
-true('2D 10d neutron decay needs the antineutrino', tot('n')[:4] == tot('p', 'e-', 'nueb')[:4] and tot('n')[2] != tot('p', 'e-', 'nue')[2] and P['n'][5] > tot('p', 'e-', 'nueb')[5])
-has('2D 10d', w, 'n → p + {EM} + {NE}. This is the strong interaction', 'electron antineutrino, {NEB} {M}', '0 = +1 + (-1) {M}', 'weak nuclear interaction {M}')
+true('2D 10d beta-plus needs the positron, and the neutrino is then right', tot('p')[:4] == tot('n', 'e+', 'nue')[:4] and tot('p')[0] != tot('n', 'e-', 'nue')[0] and tot('p')[2] != tot('n', 'e+', 'nueb')[2])
+has('2D 10d', w, 'p → n + {EM} + {NE}. This is the strong interaction', 'positron, {EP} {M}', '+1 = 0 + 1 + 0 {M}', '0 = -1 + 1, so {NE} is right', 'weak nuclear interaction {M}', 'an up quark changes to a down quark')
 true('2D 10 marks', w.count('{M}') == 10)
 
 w = Q('E', 10)
@@ -992,9 +993,11 @@ g = ff_ns['ff_pl'](True)
 true('2H Q9c curve is not in the question figure', 'id="pl"' not in ff_ns['ff_pl']())
 dot = tuple(map(float, re.search(r'<circle cx="([\d.]+)" cy="([\d.]+)"', g).groups()))
 o = tuple(map(float, re.search(r'd="M([\d.]+) [\d.]+ V([\d.]+)', g).groups()))
-pl = [((float(x)-o[0])/(dot[0]-o[0]), (o[1]-float(y))/(o[1]-dot[1])) for x, y in (t.split() for t in re.search(r'id="pl" d="M([^"]+)"', g).group(1).split(' L'))]
-true('2H Q9c curve has constant p x wavelength, through the marked point', all(abs(x*y - 1) < 0.01 for x, y in pl))
-true('2H Q9c curve covers half to twice the marked wavelength', pl[0][0] < 0.5 and pl[-1][0] > 2)
+x1, y1, x2, y2 = map(float, re.search(r'id="pl" x1="([\d.]+)" y1="([\d.]+)" x2="([\d.]+)" y2="([\d.]+)"', g).groups())
+pl = [((x-o[0])/(dot[0]-o[0]), (o[1]-y)/(o[1]-dot[1])) for x, y in ((x1, y1), (x2, y2))]
+true('2H Q9c line starts at the origin and has momentum proportional to frequency', pl[0] == (0, 0) and abs(pl[1][0]-pl[1][1]) < 0.001 and pl[1][0] >= 2)
+has('2H Q9c', w, 'graph of photon momentum against frequency', 'A straight line {M} through the origin and the marked point {M}', '<i>p</i> = <i>hf</i>/<i>c</i>')
+true('2H Q9c axes are frequency and momentum', "z(t,'f')" in SRC and "'frequency','end'" in SRC)
 
 fig = {'math': math}
 exec("C='#0f7173'\n" + ''.join(re.findall(r'^def (?:sv|fg_\w+)\(.*\n(?:[ \t].*\n)*', SRC, re.M)), fig)
@@ -1078,8 +1081,9 @@ ck('G12e 400 nm photon / eV', eV(400), g, '3.1')
 true('G12e no visible photon reaches 11.5 eV', eV(400) < 11.5)
 
 w = MX(7)
-keV = [q*1.5 for q in (1, 2, 8, 16)]
-true('Mixed 7: options are e, 2e, 8e and A times 1.5 kV', keV == [1.5, 3.0, 12, 24])
+keV = [f'{q*2.4:.2g} keV' for q in (1, 3, 13, 27)]
+true('Mixed 7: options are e, 3e, 13e and A times 2.4 kV', keV == ['2.4 keV', '7.2 keV', '31 keV', '65 keV'] and all(f"'{x}'" in w for x in keV))
+has('Mixed 7', w, 'nuc(27,13,"Al")', 'loses three electrons', 'pd of 2.4 kV', '3 × 2.4 keV', '(13<i>e</i>)')
 key('Mixed 7', w, 'B')
 
 w = MX(8)
