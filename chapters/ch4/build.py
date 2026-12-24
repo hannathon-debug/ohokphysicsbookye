@@ -2319,7 +2319,7 @@ add(tb(['Feature','What it tells you'],[
  ['beyond E','<b>Plastic deformation</b>. A small increase in stress gives a large increase in strain. If it is unloaded, the metal keeps a permanent strain.'],
  ['highest point','The <b>breaking stress</b> (here 300 MPa).'],
  ['F','<b>Fracture</b>: the sample breaks into two pieces.']]))
-key('Breaking stress is the greatest tensile stress that a material can withstand without breaking. It is also called the ultimate tensile stress.')
+key('Breaking stress is the greatest tensile stress that a material can withstand without breaking.')
 p('Breaking stress is a property of the material. The <b>force</b> that breaks a sample is breaking stress × cross-sectional area, so a thicker wire needs a larger force.')
 p('The curve can fall just before F. Near the breaking stress, the metal becomes narrower at one place. This is called <b>necking</b>. Less force is then needed to stretch it further. The stress is calculated with the original area, so it falls too.')
 p('The unloading line is parallel to the straight section, for the same reason as in Section 4.11. It meets the axis at the permanent strain, here 6.0'+x10(-3)+'.')
