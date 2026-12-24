@@ -837,8 +837,9 @@ A2, Z2 = decay(220, 86, 'a')
 true('2B 9d same element', Z2 == Z); ck('2B 9d nucleon number', A2, w, '216')
 
 w = Q('B', 10)
-A, Z = decay(226, 88, 'n+', 'b-', 'b-')
-ck('2B 10a A', A, w, '227'); true('2B 10a Z', Z == 90 and '= 90 {M}' in w); ck('2B 10a N', A-Z, w, '137')
+true('2B 10a route ends on Pb-206', decay(209, 83, 'n+', 'b-', 'a') == (206, 82) and 'nuc(206,82,"Pb")' in w)
+true('2B 10a steps', decay(209, 83, 'n+') == (210, 83) and decay(210, 83, 'b-') == (210, 84))
+has('2B 10a', w, '<i>Z</i> = 84 - 1 = 83 {M}', '<i>A</i> = 210 - 1 = 209 {M}')
 true('2B 10b proton', (23+4-26, 11+2-12) == (1, 1) and 'X is a proton' in w)
 def dN(s):
     A, Z = decay(100, 40, s)
@@ -859,12 +860,13 @@ true('2C 9d order', ', '.join(sym[k] for k in sorted(sym, key=REST.get))+' {M}' 
 ck('2C 9d ratio', REST['K0']/REST['e'], w, '974')
 
 w = Q('D', 10)
-ck('2D 9b separation in fm', 2.0e-12/1e-15, w, '2000', sf=2)
-true('2D 9b beyond the strong range', 2.0e-12 > 100*3e-15)
+has('2D 10a', w, 'gravity, electrostatic, magnetic, weak nuclear and strong nuclear', 'The four are gravity, electromagnetic, weak nuclear and strong nuclear {M}')
+ck('2D 10b separation in fm', 2.0e-12/1e-15, w, '2000', sf=2)
+true('2D 10b beyond the strong range', 2.0e-12 > 100*3e-15)
 hadron = {'{EM}': 0, '{NM}': 0, 'n': 1, '{PIP}': 1}
 charge = {'{EM}': -1, '{NM}': 0, 'n': 0, '{PIP}': 1}
 words = {(0, 1): 'weak and electromagnetic', (0, 0): 'weak only', (1, 0): 'strong and weak', (1, 1): 'all three'}
-for s in hadron: true(f'2D 9c row {s}', f'{s}: {words[hadron[s], abs(charge[s])]}' in w)
+for s in hadron: true(f'2D 10c row {s}', f'{s}: {words[hadron[s], abs(charge[s])]}' in w)
 
 # (charge, baryon number, electron lepton number, muon lepton number, strangeness, rest energy)
 P = {'K0': (0, 0, 0, 0, 1, REST['K0']), 'K+': (1, 0, 0, 0, 1, REST['K+']),
@@ -873,7 +875,9 @@ P = {'K0': (0, 0, 0, 0, 1, REST['K0']), 'K+': (1, 0, 0, 0, 1, REST['K+']),
      'mu+': (1, 0, 0, -1, 0, REST['mu']), 'p': (1, 1, 0, 0, 0, REST['p']), 'n': (0, 1, 0, 0, 0, REST['n']),
      'nb': (0, -1, 0, 0, 0, REST['n']), 'pb': (-1, -1, 0, 0, 0, REST['p'])}
 tot = lambda *x: [sum(P[k][i] for k in x) for i in range(6)]
-true('2D 9d neutron decay', tot('n')[:4] == tot('p', 'e-', 'nueb')[:4] and P['n'][5] > tot('p', 'e-', 'nueb')[5])
+true('2D 10d neutron decay needs the antineutrino', tot('n')[:4] == tot('p', 'e-', 'nueb')[:4] and tot('n')[2] != tot('p', 'e-', 'nue')[2] and P['n'][5] > tot('p', 'e-', 'nueb')[5])
+has('2D 10d', w, 'n → p + {EM} + {NE}. This is the strong interaction', 'electron antineutrino, {NEB} {M}', '0 = +1 + (-1) {M}', 'weak nuclear interaction {M}')
+true('2D 10 marks', w.count('{M}') == 10)
 
 w = Q('E', 10)
 sets = {1: ('pi+', 'pi-'), 2: ('K+', 'pi-'), 3: ('pi-', 'e+', 'nue'), 4: ('mu+', 'e-'), 5: ('p', 'pi-')}
@@ -943,12 +947,13 @@ has('2F Q9b', w, '= 4.1 eV (accept 4.0 to 4.1)')
 ck('2F Q9b lower limit', E/e - 0.75, w, '4.0'); ck('2F Q9b upper limit', E/e - 0.65, w, '4.1')
 ck('2F Q9c photoelectrons per second', 38e-9/e, w, '2.4e11')
 ck('2F Q9c lower limit', 37e-9/e, w, '2.3e11'); ck('2F Q9c upper limit', 39e-9/e, w, '2.4e11')
-VQ = E/e - 3.3
-ck('2F Q9d Ek(max) for Q', VQ, w, '1.48'); ck('2F Q9d stopping potential for Q', VQ, w, '1.5')
+VQ = E/e - 4.4
+ck('2F Q9d Ek(max) for Q', VQ, w, '0.38'); has('2F Q9d', w, 'work function of 4.4 eV', '= 0.38 eV, so {VS} = 0.38 V {M}', 'about -0.4 V (between -0.3 V and -0.5 V)')
 D = ff_path(ff_ns['ff_iv'](True), 'ivQ')
 true('2F Q9d Q drawn from the calculated pd', abs(D[0][0] + VQ) < 0.01 and abs(D[0][1]) < 0.05)
 true('2F Q9d Q drawn to the same maximum', abs(D[-1][1] - 38) < 0.05)
-true('2F Q9d Q has the greater stopping potential', VQ > 0.70)
+true('2F Q9d Q has the smaller stopping potential', VQ < 0.70)
+has('2F Q9e', w, 'so a larger pd is needed to stop them', 'so the stopping potential is smaller, not larger {M}')
 
 w = Q('F', 10)
 R = ff_seg(ff_ns['ff_ek'](), 'ekR')
