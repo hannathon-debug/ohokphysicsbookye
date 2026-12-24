@@ -772,6 +772,7 @@ b_ck('Mixed Q5a momentum / kg m s-1', b_mom, MX(5), '5.4e-24', '{kgm}')
 b_ck('Mixed Q5a wavelength / m', h/b_mom, MX(5), '1.2e-10', ' m')
 true('Mixed Q5b protons have a shorter wavelength', b_p(mp, 100*e) > b_mom)
 b_ck('Mixed Q5c ionisation energy / eV', b_ion, MX(5), '13.6', ' eV')
+has('Mixed Q5c', MX(5), 'The ionisation energy of hydrogen is 13.6 eV.')
 true('Mixed Q5c 100 eV can ionise more than one atom', 100-b_ion > b_ion)
 
 # charge / e and electron lepton number, keyed by the way build.py writes each diagram label
@@ -981,6 +982,7 @@ true('2F Q10d sample is S, not R', abs(6.2e-19 - Ek - phiS) < 0.05e-19 < abs(6.2
 w = Q('H', 9)
 lam = lambda V: h/math.sqrt(2*me*e*V)
 ck('2H Q9a ratio of wavelengths', lam(5000)/lam(2000), w, '0.63')
+has('2H Q9a', w, 'directly proportional to the wavelength of the electrons', 'about 0.63 of its original diameter')
 rr = lambda s: [float(r) for r in re.findall(r'r="([\d.]+)" fill="none"', s)]
 a, b = rr(ff_ns['ff_screen'](2)), rr(ff_ns['ff_screen'](5))
 true('2H Q9a second screen is blank in the question', rr(ff_ns['ff_screen'](5, False)) == [])
