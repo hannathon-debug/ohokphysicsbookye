@@ -244,6 +244,7 @@ def ff_pl(done=False,w=300):
     o+=f'<path d="M{X(0)} {Y(2.5)} V{Y(0)} H{X(3)}" class="ax" fill="none"/>'
     for n,t in ((1,''),(2,'2'),(3,'3')): o+=sv(X(n),Y(0)+16,z(t,'f'))
     for n,t in ((1,''),(2,'2')): o+=sv(X(0)-7,Y(n)+4,z(t,'p'),'end')
+    o+=sv(X(0)-7,Y(0)+14,'0','end')
     if done: o+=f'<line id="pl" x1="{X(0)}" y1="{Y(0)}" x2="{X(2.5)}" y2="{Y(2.5)}" stroke="{C}" stroke-width="2.4"/>'
     return o+f'<circle cx="{X(1)}" cy="{Y(1)}" r="4" fill="#222"/>'+sv(X(3),Y(0)+32,'frequency','end')+sv(X(0)-30,Y(2.5)-8,'photon momentum','start')+'</svg>'
 def fg_levels(w=275,done=False):

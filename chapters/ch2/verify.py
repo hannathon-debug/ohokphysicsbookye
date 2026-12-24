@@ -983,7 +983,7 @@ true('2F Q10d sample is S, not R', abs(6.2e-19 - Ek - phiS) < 0.05e-19 < abs(6.2
 w = Q('H', 9)
 lam = lambda V: h/math.sqrt(2*me*e*V)
 ck('2H Q9a ratio of wavelengths', lam(5000)/lam(2000), w, '0.63')
-has('2H Q9a', w, 'directly proportional to the wavelength of the electrons', 'about 0.63 of its original diameter')
+has('2H Q9a', w, 'directly proportional to the wavelength of the electrons', 'ratio = √(2.0 ÷ 5.0) = 0.63 {M}', 'about 0.63 of its original diameter')
 rr = lambda s: [float(r) for r in re.findall(r'r="([\d.]+)" fill="none"', s)]
 a, b = rr(ff_ns['ff_screen'](2)), rr(ff_ns['ff_screen'](5))
 true('2H Q9a second screen is blank in the question', rr(ff_ns['ff_screen'](5, False)) == [])
