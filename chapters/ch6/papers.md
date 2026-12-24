@@ -488,7 +488,7 @@ Chapter 1 found these general-skill questions and left them for this chapter, be
 | Question | Skill | Chapter |
 |---|---|---|
 | Paper 3A June 2020 1.5, 1.6, 1.7 | A column of natural logarithms, a log-linear graph with negative values, and a constant from its gradient. Chapter 6 teaches the damping and the "same fraction each cycle" model. It does not teach the logarithms. | 7 |
-| Paper 3A June 2022 4.5, 4.6 | A log-log graph to find a power. Chapter 6 uses a log-log graph only to test Boyle's law. | 7 |
+| Paper 3A June 2022 4.5, 4.6 | A log-log graph. These two are in the main list and are practised in Exercise 6G question 15, because Chapter 6 uses a log-log graph to test Boyle's law. Logarithmic graphs are taught in full in Chapter 7, which may list them as well. | 6 and 7 |
 | Paper 2 June 2023 7.4 | The step after the mean kinetic energy needs exponential decay. | 8 |
 | The questions under "Questions from other chapters that need this chapter" | The centripetal force is gravitational or magnetic, or the gas equation is one step of another topic. | the chapter named in each row |
 
