@@ -4,9 +4,9 @@
 |---|---|---|---|
 | 2 Particles and radiation | done | | usable now; finish the list below after Chapter 9 |
 | 1 Measurements and their errors | 28 Dec | see "Chapter 1 notes" below | done 24 Dec (v1); the owner approved the standard |
-| 3 Waves | 29 Dec | | |
+| 3 Waves | 29 Dec | see "Chapter 3 notes" below | done 24 Dec (v1) |
 | 4 Mechanics and materials | 31 Dec | | |
-| 5 Electricity | 3 Jan | | |
+| 5 Electricity | 3 Jan | see "Chapter 5 notes" below | done 24 Dec (v1) |
 | 6 Further mechanics and thermal physics | 5 Jan | | |
 | 7 Fields and their consequences | 8 Jan | | |
 | 8 Nuclear physics | 16 Jan | | |
@@ -18,6 +18,10 @@ Each of these chapters is being written on its own branch, `build/ch3` to `build
 The branches are on the computer that started the build, not on GitHub. If a session ends before a chapter is merged, the next session should run `git branch --list "build/*"`, look at the newest commit on that chapter's branch, and carry on from there with the steps in `BUILD_BOOK.md`.
 
 Before the chapters were started, one pass over Papers 1, 2 and 3A gave every question part to one chapter: 1,233 parts in 30 papers, and every paper's marks add up. Each chapter's `papers.md` starts from its share of that list, then reads each question and mark scheme in full. Paper 3B is all Chapter 9.
+
+Length: the new chapters are much longer than Chapters 1 and 2 (Chapter 3 is 131 pages and Chapter 5 is 154), and the whole book will be about 1,300 to 1,500 pages. Nearly half is teaching, a third is exercise questions, and the rest is worked answers and tables. The owner was told on 24 December and accepted it ("i did not expect it to be that many but i guess alr"). No question has been cut.
+
+Each finished chapter has a `notes.md` beside its `spec.md` and `papers.md`, with the full record of decisions, uncertain points and what it hands to other chapters. The sections below give the main points only.
 
 Decisions that cross chapters:
 - Oscilloscope: the spec puts it in 3.7.5.5, so its questions are listed in Chapter 7. Chapter 3 teaches reading a trace as far as waves need it (period, frequency, amplitude, phase difference).
@@ -44,8 +48,38 @@ Uncertain points:
 - Eight rows of the past paper tables are weaker matches than the rest: Paper 3A Specimen 1.1, June 2020 1.5, June 2020 2.7, June 2021 2.3, June 2021 3.6 and June 2023 2.1, and two plotting questions whose axes need negative values, which no exercise question uses (Paper 1 June 2025 3.1 and Paper 3A June 2020 1.6).
 - Closeness to the unseen papers. Three items were too close to 2024 and 2025 questions and were rewritten (Example 11, Exercise 1C question 7, Exercise 1E question 11d). Example 11b still asks where to put a fiducial marker and why, which Paper 3A June 2020 1.1 and June 2025 4.3 also ask. It was kept because the spec names the technique. Five more practise the same type of question as an unseen paper and were left alone. The owner said on 24 December that this is not a problem, because the book is meant to train for the past papers. A near copy of an unseen question is still not allowed. The five are: 1A 3 (Paper 1 June 2023 Q7, June 2025 Q11), 1B 1 (Paper 3A June 2021 3.1), 1B 6b (Paper 3A June 2022 4.4), 1C 4a (Paper 3A June 2022 3.2) and 1E 2 (Paper 2 June 2025 Q10).
 
+## Chapter 3 notes
+131 pages, 113 questions, 740 marks. Eight sections (3.1 Progressive waves, 3.2 Longitudinal and transverse waves, 3.3 Superposition and stationary waves, 3.4 Stationary waves on strings, 3.5 Interference, 3.6 Diffraction, 3.7 Refraction and total internal reflection, 3.8 Optical fibres) and a mixed exercise of 13. Required practical 1 is in 3.4. Required practical 2 is in 3.5 (Young's slits) and 3.6 (the grating). `python chapters/ch3/verify.py` recalculates every answer. The full record is in `chapters/ch3/notes.md`.
+
+Main points:
+- Checked by blind solving of every question, a fact check of all 46 Mark scheme and Examiner report boxes, three passes for closeness to past papers, and a final check of everything changed. Nothing was changed after the last independent check.
+- Closeness: two near copies of June 2025 questions and about ten borderline items were found and replaced or rewritten. The last pass found none. Many questions still practise the same type of question as an unseen paper, which the owner allowed.
+- The oscilloscope is taught in 3.1 as far as waves need it. The tables list seven oscilloscope questions and tell the student the others are in Chapter 7.
+- Wording taught is the wording that every mark scheme we read credits: "superpose", "antiphase", "direction of energy transfer", "volts per division".
+
+Uncertain points:
+- Three rows of the past paper tables are weaker matches: Paper 1 June 2018 3.1, Paper 1 June 2025 2.4 and Paper 3A June 2022 1.3.
+- Not checked against a published source, because the work was done without network access: the fibre constants in 3H 10, the honey figures in 3G 6 (both are given in the questions) and the spectral lines in 3F 12.
+- π and μ in the handwritten working of worked examples print in a plain font, because the handwriting font has no Greek letters.
+- Accept ranges for values read from figures are ours, not AQA's.
+
+## Chapter 5 notes
+154 pages, 110 questions, 794 marks. Eight sections (5.1 Current, potential difference and resistance, 5.2 Current-voltage characteristics, 5.3 Resistivity, 5.4 Temperature, thermistors and superconductors, 5.5 Series and parallel circuits, 5.6 Energy and power, 5.7 The potential divider, 5.8 Emf and internal resistance) and a mixed exercise of 14. Required practical 5 is in 5.3 and required practical 6 is in 5.8. `python chapters/ch5/verify.py` recalculates every answer and checks that every past paper question in `papers.md` is in exactly one table row. The full record is in `chapters/ch5/notes.md`.
+
+Main points:
+- Checked by blind solving of every question (no wrong final answer found), two fact checks, two passes for closeness to the June 2019 to June 2025 papers, and a blind re-solve after each of three rounds of fixes. The last came back clean.
+- Closeness: 21 items were judged too close to an unseen question and rewritten, and boxes that reproduced a whole mark scheme were cut to one point. Twelve items practise the same type of question as an unseen paper and were left, as the owner allowed.
+- Changed after the last independent check: the first sentence of 5D 9f, a line break in the answer to 5H 12d, and one table row. 5D 9f (a constant from two resistances) was added late. The main session compared it with Paper 1 June 2024 6.2: the same type of step, with a different equation, context and numbers.
+- The past paper tables list 179 question parts: 94 with electricity as the main physics, 79 from other chapters that need electricity, and 6 general-skill parts.
+- An equation that links resistance and temperature is always given in the question, because none is on the specification.
+
+Uncertain points:
+- AQA's documents disagree in eight places (listed in `chapters/ch5/papers.md`). The chapter teaches the wording that is safe in all of them.
+- Five rows of the past paper tables are weaker matches: Paper 3A June 2025 4.1, Paper 1 June 2019 7.2, Paper 3A June 2024 1.8, Paper 1 June 2023 Q29 and Paper 1 June 2024 6.2.
+- Chapter 5's tables promise that natural log graphs and log-log graphs are taught in Chapter 7. Check this when Chapter 7 is finished.
+
 ## Saved for later chapters (found while writing Chapter 1)
-- **Chapter 5 or 7:** Paper 2 June 2025 4.3 and Paper 3A Specimen 2.2 have no matching exercise question yet. Chapter 1 tells the student to leave them until after Chapter 7.
+- **Chapter 5 or 7:** settled. Paper 3A Specimen 2.2 and 2.3 need only Chapter 5 physics and are practised in 5A question 7. Paper 2 June 2025 4.3 is a gravitational fields question and belongs to Chapter 7. Chapter 1 still tells the student to leave both until after Chapter 7, which is safe but later than needed for the specimen question.
 - **Chapter 6:** the printed key for Paper 2 Specimen Q21 looks wrong (see `chapters/ch1/papers.md`, "Mark scheme errors and oddities").
 - **Chapter 8:** Paper 2 June 2023 6.1 is listed in Chapter 1's tables because one of its marks is for resolution, but it is a nuclear radius question. Chapter 1 tells the student to leave it until after Chapter 8. Match it to an exercise question there.
 - **Chapter 8:** AGENTS.md rule 1 says mark schemes accept 1.67 × 10⁻²⁷ kg per nucleon. That is not safe for a mass defect: Paper 2 June 2022 6.2 does not accept it for the final marks.
