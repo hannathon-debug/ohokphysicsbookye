@@ -204,6 +204,7 @@ Order within each table: Paper 1, 2, 3A, 3B, then year. A question with two skil
 | Paper 1 June 2024 6.2 | 5 (2 for units) | °C to K; unit of a constant inside an exponential | One mark for the conversion to kelvin. One mark for the unit: K, with lower-case k refused. An exponent has no unit (ours). The logarithm step is a separate mark. | None. |
 | Paper 1 June 2025 4.1 | 1 | Explain why two quantities share a unit | Both needed: the defining ratio, **and** that the bottom quantity has no unit. | None. |
 | Paper 1 June 2025 Q11 | 1 | Multiply prefixed quantities to reach a given unit | Key only. | None. |
+| Paper 3A June 2023 1.1 | 1 | Multiply a time in μs by a frequency to find a ratio that the question defines | Key only. | June 2023: more than half chose the right answer. |
 | Paper 2 Specimen Q7 | 1 | Unit of a combination of quantities | Key only. Write each unit in index form and cancel. | None. |
 | Paper 2 Specimen Q31 | 1 | Approximate reading, then MeV to pJ | Key only. Likely traps (ours): using the wrong multiplier or the peak of the curve. | None. |
 | Paper 2 June 2018 6.6 | 3 (1 for the unit) | Unit of a calculated quantity; per year to per second | Unit mark: Bq or s⁻¹ (counts s⁻¹ allowed). The conversion to s⁻¹ is needed for the value mark. A power of ten slip there is carried forward. The answer must follow from correct working. | June 2018: many worked per year, which was not accepted. 68% scored at least one mark. |

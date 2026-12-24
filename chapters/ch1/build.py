@@ -1009,7 +1009,7 @@ tab(['Question','Skill','Practise it first'],ck([
 [pp('1: 20 Q11, 21 Q7 | 2: 24 Q19'), 'Kilowatt-hours', '1A: 4; Mixed: 5, 6, 7'],
 [pp('1: 19 5.1, 23 2.1'), 'Converting a speed', '1A: 4'],
 [pp('2: 18 6.6, 20 1.5'), 'Converting rates to “per second”', '1A: 5, 6'],
-[pp('1: 21 Q8, 22 Q8, 23 Q7, 25 Q11'), 'Prefixes', '1A: 2, 3; Mixed: 1'],
+[pp('1: 21 Q8, 22 Q8, 23 Q7, 25 Q11 | 3A: 23 1.1'), 'Prefixes', '1A: 2, 3; Mixed: 1'],
 [pp('1: 18 6.3, 19 5.2 | 2: 19 1.1, 20 Q17'), 'Unit of a calculated value', '1A: 1, 5, 6'],
 [pp('1: 18 Q7, 19 Q18, 20 Q6, 22 Q7 | 2: 25 6.3'), 'Base units', '1A: 1, 7, 9; Mixed: 3'],
 [pp('1: 25 4.1 | 3B: 18 2.2'), 'Meaning of a unit', '1A: 8, 9'],
