@@ -30,7 +30,7 @@ Skills named beside this section: PS 2.3, MS 0.1, MS 4.7, ATa, ATb. Opportunity 
 Limit stated by the spec: Malus's law will not be expected.
 Skills named beside this section: PS 2.2, PS 2.4, MS 1.2, MS 3.2, MS 3.4, MS 3.5, ATi. Opportunity named: students can investigate the factors that determine the speed of a water wave.
 
-## 3.3.1.3 Principle of superposition of waves and formation of stationary waves (book section 3.3)
+## 3.3.1.3 Principle of superposition of waves and formation of stationary waves (book sections 3.3 and 3.4)
 | Code | Spec bullet |
 |---|---|
 | S11 | Principle of superposition of waves (from the section title; the content list does not repeat it). |
@@ -45,7 +45,7 @@ Skills named beside this section: PS 2.2, PS 2.4, MS 1.2, MS 3.2, MS 3.4, MS 3.5
 Limit stated by the spec: the terms fundamental (for first harmonic) and overtone will not be used.
 Skills named beside this section: MS 4.7, PS 1.2, PS 2.1, ATi. Opportunity named: students can investigate the factors that determine the frequency of stationary wave patterns of a stretched string.
 
-## 3.3.2.1 Interference (book section 3.4)
+## 3.3.2.1 Interference (book section 3.5)
 | Code | Spec bullet |
 |---|---|
 | S19 | Path difference. Coherence. |
@@ -61,7 +61,7 @@ Skills named beside this section: MS 4.7, PS 1.2, PS 2.1, ATi. Opportunity named
 Limit stated by the spec: students will not be required to describe how a laser works.
 Skill named beside this section: ATi. Opportunity named: investigation of two-source interference with sound, light and microwave radiation.
 
-## 3.3.2.2 Diffraction (book section 3.5)
+## 3.3.2.2 Diffraction (book section 3.6)
 | Code | Spec bullet |
 |---|---|
 | S28 | Appearance of the diffraction pattern from a single slit using monochromatic and white light. |
@@ -73,7 +73,7 @@ Skill named beside this section: ATi. Opportunity named: investigation of two-so
 
 Limits stated by the spec: the graph of intensity against angular separation is not required. Use of the spectrometer will not be tested.
 
-## 3.3.2.3 Refraction at a plane surface (book section 3.6)
+## 3.3.2.3 Refraction at a plane surface (book sections 3.7 and 3.8)
 | Code | Spec bullet |
 |---|---|
 | S34 | Refractive index of a substance, n = c/c_s. |
