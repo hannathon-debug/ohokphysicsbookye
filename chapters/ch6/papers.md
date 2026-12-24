@@ -474,11 +474,11 @@ Chapter 1 found these general-skill questions and left them for this chapter, be
 | Question | Skill | Where Chapter 6 practises it |
 |---|---|---|
 | Paper 1 June 2019 6.2 | Read an amplitude and a period from axes with prefixes, without rounding twice | Section 6.2, Exercise 6B question 6 |
-| Paper 2 June 2017 1.5 | Area under a curve by counting squares, down to the axis | Section 6.8, Example 7 and Exercise 6H questions 14 and 15 |
+| Paper 2 June 2017 1.5 | Area under a curve by counting squares, down to the axis | Section 6.8, Example 66 and Exercise 6H questions 14 and 15 |
 | Paper 2 June 2020 1.1 | Read a value from a graph scale | Section 6.6, Exercise 6F question 13 |
 | Paper 2 June 2020 1.6 | Read a time interval, then compare a calculated value with a table | Section 6.6, Exercise 6F question 13 |
 | Paper 2 June 2022 2.4 | Draw a curve through calculated points | Section 6.7, Exercise 6G question 8 |
-| Paper 3A June 2020 1.3 | Extend a curve and find a percentage change | Section 6.4, Example 7 and Exercise 6D question 12 |
+| Paper 3A June 2020 1.3 | Extend a curve and find a percentage change | Section 6.4, Example 37 and Exercise 6D question 12 |
 | Paper 3A June 2022 4.3 | Best-fit curve and extrapolation | Section 6.7, Exercise 6G question 13 |
 | Paper 3A June 2022 4.7 | Name a control variable and say how it is kept constant | Section 6.7, Exercise 6G question 14 |
 | Paper 3A June 2025 4.5 | Change the apparatus to get more oscillations | Section 6.4, Exercise 6D question 14 |
