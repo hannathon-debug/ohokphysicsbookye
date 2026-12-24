@@ -10,7 +10,7 @@
 | 6 Further mechanics and thermal physics | 5 Jan | | |
 | 7 Fields and their consequences | 8 Jan | | |
 | 8 Nuclear physics | 16 Jan | see "Chapter 8 notes" below | done 24 Dec (v1) |
-| 9 Astrophysics | 20 Jan | | |
+| 9 Astrophysics | 20 Jan | see "Chapter 9 notes" below | done 24 Dec (v1) |
 
 ## Chapters 3 to 9: being written at the same time (started 24 December)
 Each of these chapters is being written on its own branch, `build/ch3` to `build/ch9`, and is merged into `main` when it has passed every check. A chapter is finished only when its row in the table above says done. Until then its branch can hold unfinished work.
@@ -113,6 +113,26 @@ Uncertain points:
 - Choosing the scales for a log-log graph on a blank grid rests on Chapter 7. References to Chapters 4, 6 and 7 were written before those chapters were finished: check them in the whole-book pass.
 - Nineteen pages are less than two-thirds full, because a worked example or a graph question would not split.
 - The Chapter 8 lead wrote a script that finds worked examples where two pointer lines run together (it found five in Chapter 8, all fixed). It has not been run on the other chapters.
+
+## Chapter 9 notes
+201 pages, 145 questions, 1077 marks, 69 worked examples. Twelve sections (9.1 The refracting telescope, 9.2 Reflecting telescopes and aberrations, 9.3 Resolving power, collecting power and detectors, 9.4 Telescopes for other wavelengths, 9.5 Magnitudes and distances, 9.6 Black-body radiation and stars, 9.7 Spectral classes, 9.8 The Hertzsprung-Russell diagram, 9.9 Supernovae, neutron stars and black holes, 9.10 The Doppler effect and binary stars, 9.11 Hubble's law, the Big Bang and quasars, 9.12 Exoplanets) and a mixed exercise of 14. The option has no required practicals. `python chapters/ch9/verify.py` recalculates every answer and checks that every Paper 3B question part in `papers.md` is in exactly one table row. The full record is in `chapters/ch9/notes.md`.
+
+**For the owner to decide: Paper 3B June 2025 question 3.3.** Its mark scheme credits a statement that type 1a supernovae are brighter than expected. The accepted evidence is the other way round (distant ones are dimmer than expected), and the chapter teaches that. The main session read the question paper and the mark scheme and confirms it. What the chapter does now: a three-sentence note at the very end of the answers (page 201), headed "A note to read only after you have sat Paper 3B June 2025", and a sentence under the past paper tables (page 167) that sends the student there before marking the question. The other choices are to take both out and tell the student in person, or to leave them.
+
+Main points:
+- Checked by blind solving of every question in two stages, a fact check, two checks of every row of the checklist and tables, and five passes for closeness to the June 2019 to June 2025 papers. No blind check found a wrong final answer in a section. The mixed exercise, summary and checklist had five errors at first; all were fixed and checked again.
+- The past paper tables list all 141 question parts of the ten Paper 3B papers (350 marks).
+- Closeness: 14 near copies of unseen questions and about 30 close items were found and rewritten. No question was dropped. The last pass found no near copy.
+- Changed after the last independent check: the wording and position of the June 2025 note, an accept note in the answer to 9H 4d and one sentence in the answer to 9F 13b (by the chapter's lead); and three sentences that repeated AQA wording, reworded by the main session: the opening of the worked example on the path of a star like the Sun in 9.8 (Paper 3B June 2019 3.3), one Examiner report box in 9.2 and one note in `papers.md`.
+- Lenses are taught from nothing in 9.1, because no other chapter teaches them.
+- Nine questions are marked by levels, so `tools/check_marks.py` prints nine expected `CHECK` lines.
+
+Uncertain points:
+- AQA's documents are wrong or disagree in many places (listed in `chapters/ch9/papers.md`). The chapter teaches the wording that is safe in all of them. The ones that matter most: normal adjustment, the Cassegrain mirrors, "brightness", and the sign of z.
+- Weaker table matches, mostly made weaker by the closeness rewrites: Paper 3B June 2018 2.3 and June 2023 question 4 (deciding whether two stars are a binary: taught in Example 36, not asked), June 2017 4.1 and June 2020 3.2 (choosing both scales for a type 1a light curve), June 2024 1.2, 1.3, 2.2 and 4.1, June 2025 4.1, June 2019 3.5 and June 2020 3.3.
+- Not checked against a published source, because there was no network access: the sizes and distances of real objects in questions, and the history in Mixed question 12.
+- Accept ranges for values read from graphs are ours.
+- Five pages are well under two-thirds full (78, 92, 123, 160, 168), because a block would not split.
 
 ## Saved for later chapters (found while writing Chapter 1)
 - **Chapter 5 or 7:** settled. Paper 3A Specimen 2.2 and 2.3 need only Chapter 5 physics and are practised in 5A question 7. Paper 2 June 2025 4.3 is a gravitational fields question and belongs to Chapter 7. Chapter 1 still tells the student to leave both until after Chapter 7, which is safe but later than needed for the specimen question.
