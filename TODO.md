@@ -5,7 +5,7 @@
 | 2 Particles and radiation | done | see "Chapter 2 notes" below | done; its list was finished on 24 Dec (v4) |
 | 1 Measurements and their errors | 28 Dec | see "Chapter 1 notes" below | done 24 Dec (v1); the owner approved the standard |
 | 3 Waves | 29 Dec | see "Chapter 3 notes" below | done 24 Dec (v1) |
-| 4 Mechanics and materials | 31 Dec | | |
+| 4 Mechanics and materials | 31 Dec | see "Chapter 4 notes" below | done 24 Dec (v1) |
 | 5 Electricity | 3 Jan | see "Chapter 5 notes" below | done 24 Dec (v1) |
 | 6 Further mechanics and thermal physics | 5 Jan | | |
 | 7 Fields and their consequences | 8 Jan | | |
@@ -19,7 +19,7 @@ The branches are on the computer that started the build, not on GitHub. If a ses
 
 Before the chapters were started, one pass over Papers 1, 2 and 3A gave every question part to one chapter: 1,233 parts in 30 papers, and every paper's marks add up. Each chapter's `papers.md` starts from its share of that list, then reads each question and mark scheme in full. Paper 3B is all Chapter 9.
 
-Length: the new chapters are much longer than Chapters 1 and 2 (Chapter 3 is 131 pages and Chapter 5 is 154), and the whole book will be about 1,300 to 1,500 pages. Nearly half is teaching, a third is exercise questions, and the rest is worked answers and tables. The owner was told on 24 December and accepted it ("i did not expect it to be that many but i guess alr"). No question has been cut.
+Length: the new chapters are much longer than Chapters 1 and 2 (Chapter 3 is 131 pages, Chapter 4 is 239 and Chapter 5 is 154), and the whole book will be about 1,650 to 1,700 pages. Nearly half is teaching, a third is exercise questions, and the rest is worked answers and tables. The owner was told "about 1,300 pages" on 24 December and accepted it ("i did not expect it to be that many but i guess alr"). The total has grown since then and he has not yet been asked about the larger figure. No question has been cut.
 
 Each finished chapter has a `notes.md` beside its `spec.md` and `papers.md`, with the full record of decisions, uncertain points and what it hands to other chapters. The sections below give the main points only.
 
@@ -62,6 +62,23 @@ Uncertain points:
 - Not checked against a published source, because the work was done without network access: the fibre constants in 3H 10, the honey figures in 3G 6 (both are given in the questions) and the spectral lines in 3F 12.
 - π and μ in the handwritten working of worked examples print in a plain font, because the handwriting font has no Greek letters.
 - Accept ranges for values read from figures are ours, not AQA's.
+
+## Chapter 4 notes
+239 pages, 180 questions, 1165 marks, 69 worked examples. Thirteen sections (4.1 Scalars and vectors, 4.2 Moments, 4.3 Motion graphs, 4.4 Uniform acceleration and free fall, 4.5 Projectile motion, 4.6 Newton's laws of motion, 4.7 Friction, drag and terminal speed, 4.8 Momentum, 4.9 Work, energy and power, 4.10 Conservation of energy, 4.11 Density, springs and elastic strain energy, 4.12 Stress, strain and how materials behave, 4.13 The Young modulus) and a mixed exercise of 15. Required practical 3 is in 4.4 and required practical 4 is in 4.13. `python chapters/ch4/verify.py` recalculates every answer and every printed line of working, and checks that every past paper question in `papers.md` is in exactly one table row. The full record is in `chapters/ch4/notes.md`.
+
+Main points:
+- Checked by blind solving of every question in two stages, a re-check of each fix by the same checker, a fact check of all 92 Mark scheme and Examiner report boxes, and three rounds for closeness to the June 2019 to June 2025 papers. No wrong final answer was left, and the last round found nothing.
+- Closeness: ten near copies of unseen questions, about nine close items and two worked examples were found and rewritten. No question was dropped. Thirteen boxes and three teaching passages were reworded or cut for the same reason.
+- Changed after the last independent check: the opening sentence of 4E question 5, which shared a run of 14 words with Paper 1 June 2024 Q21 (the numbers and the answer are the same), and one note in `papers.md`. The main session made both changes and reran the build and every script.
+- The past paper tables list 276 question parts: 168 with this chapter as the main physics and 108 from other chapters that use it.
+- This chapter teaches the micrometer and the vernier scale, the gradient of a curve from a tangent, the area under a curve and the curve of best fit in full. Later chapters recap them.
+
+Uncertain points:
+- Four items are still close to an unseen question without being near copies: 4H 14 (Paper 1 June 2025 6.2), 4I 9 (June 2023 2.3), 4M 11b and Example 69 (both Paper 3A June 2022 2.2). About 20 more practise the same type of question as an unseen paper, which the owner allowed. The list is in `notes.md`.
+- Six rows of the past paper tables became weaker matches because of the closeness rewrites: Paper 1 June 2020 4.2 and 4.4, June 2021 4.4, June 2021 5.5, June 2022 3.3 and June 2025 6.2. The exact demand is now taught but not asked. Other weak rows are listed in `notes.md`.
+- The closeness searches were by keyword, so a question worded very differently could have been missed.
+- Ethical transport design: AQA has never set a "discuss the ethics" question, so the marking of 4H 13e and 4L 9e is our reading of the specification.
+- Accept ranges for values read from graphs and drawings are ours, not AQA's.
 
 ## Chapter 5 notes
 154 pages, 110 questions, 794 marks. Eight sections (5.1 Current, potential difference and resistance, 5.2 Current-voltage characteristics, 5.3 Resistivity, 5.4 Temperature, thermistors and superconductors, 5.5 Series and parallel circuits, 5.6 Energy and power, 5.7 The potential divider, 5.8 Emf and internal resistance) and a mixed exercise of 14. Required practical 5 is in 5.3 and required practical 6 is in 5.8. `python chapters/ch5/verify.py` recalculates every answer and checks that every past paper question in `papers.md` is in exactly one table row. The full record is in `chapters/ch5/notes.md`.
