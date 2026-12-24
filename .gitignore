@@ -1,0 +1,7 @@
+node_modules/
+book.html
+__pycache__/
+papers/*.pdf
+papers/*.txt
+papers/**/*.pdf
+papers/txt/

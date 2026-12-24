@@ -1,0 +1,1 @@
+Build the rest of the book by following BUILD_BOOK.md from start to finish. Read AGENTS.md, README.md, TODO.md and BUILD_BOOK.md first. Continue from the first unfinished step in TODO.md. Don't wait for approval between chapters: make sensible decisions, note them in TODO.md and carry on.
