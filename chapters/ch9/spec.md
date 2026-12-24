@@ -235,4 +235,4 @@ Other parts of the data sheet that astrophysics questions use: E = hf and the ph
 - The properties of supernovae, neutron stars and black holes; the type 1a light curve.
 - Age of the Universe ≈ 1 ÷ H, and that H must first be converted to s⁻¹.
 - The sign convention: the data sheet prints z = −v ÷ c and Δf ÷ f = −Δλ ÷ λ = v ÷ c without saying which direction of v is positive.
-- The Sun's luminosity and the Sun's absolute magnitude are not on the data sheet. A question that needs one must give it.
+- The Sun's luminosity and the Sun's absolute magnitude are not on the data sheet. The absolute magnitude (about +5; 4.8) must be recalled: Paper 3B June 2019 3.2 and June 2025 1.2 needed it. A question usually gives the luminosity; it can also be calculated from the Sun's radius, which is on the data sheet, and its surface temperature.
