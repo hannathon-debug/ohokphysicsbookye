@@ -8,7 +8,7 @@
 | 4 Mechanics and materials | 31 Dec | see "Chapter 4 notes" below | done 24 Dec (v1); teaching trimmed 25 Dec |
 | 5 Electricity | 3 Jan | see "Chapter 5 notes" below | done 24 Dec (v1); teaching trimmed 25 Dec |
 | 6 Further mechanics and thermal physics | 5 Jan | see "Chapter 6 notes" below | done 24 Dec (v1); teaching trimmed 25 Dec |
-| 7 Fields and their consequences | 8 Jan | see "Chapter 7 notes" below | done 24 Dec (v1) |
+| 7 Fields and their consequences | 8 Jan | see "Chapter 7 notes" below | done 24 Dec (v1); teaching trimmed 25 Dec |
 | 8 Nuclear physics | 16 Jan | see "Chapter 8 notes" below | done 24 Dec (v1) |
 | 9 Astrophysics | 20 Jan | see "Chapter 9 notes" below | done 24 Dec (v1); teaching trimmed 25 Dec |
 
@@ -47,8 +47,9 @@ The rule each chapter followed: a sentence of teaching stays only if something n
 | 4 | 239 | 238 | 3.3% (7.7% of the plain paragraphs) |
 | 5 | 154 | 154 | 2.9% |
 | 6 | 227 | 223 | 8.4% (about 15% of the plain paragraphs) |
+| 7 | 347 | 345 | 5.3% |
+| 8 | | | in progress |
 | 9 | 201 | 200 | 9.0% |
-| 7, 8 | | | in progress |
 
 The page count moves much less than the text. Nearly all of each chapter is questions, worked examples, key points, boxes, figures and answers, which the pass does not touch. A block never splits across pages, so a few lines saved usually become space at the foot of a page. Until the pass is finished, the page counts in "The whole book is built" above, and the merged PDF, are those of the full-length book.
 
@@ -143,7 +144,7 @@ Uncertain points:
 - 18 teaching and question pages and two answer pages are less than two-thirds full, because a block would not split. Pages 35, 144, 171 and 211 are under half full.
 
 ## Chapter 7 notes
-347 pages, 255 questions, 1582 marks. Seventeen sections (7.1 Gravitational fields, 7.2 Gravitational potential, 7.3 Orbits of planets and satellites, 7.4 Logarithmic graphs and power laws, 7.5 Coulomb's law, 7.6 Electric field strength, 7.7 Electric potential, 7.8 Capacitance and energy stored, 7.9 The parallel plate capacitor, 7.10 Capacitor charge and discharge, 7.11 Required practical 9: finding a time constant, 7.12 Magnetic flux density, 7.13 Moving charges in a magnetic field, 7.14 Magnetic flux and electromagnetic induction, 7.15 The rotating coil and the search coil, 7.16 Alternating currents and the oscilloscope, 7.17 The transformer) and a mixed exercise of 15. Required practical 9 is Section 7.11, required practical 10 is in 7.12 and required practical 11 is in 7.15. `python chapters/ch7/verify.py` recalculates every answer (2,075 checks). The full record is in `chapters/ch7/notes.md`.
+345 pages (347 before the trim pass of 25 December), 255 questions, 1582 marks. Seventeen sections (7.1 Gravitational fields, 7.2 Gravitational potential, 7.3 Orbits of planets and satellites, 7.4 Logarithmic graphs and power laws, 7.5 Coulomb's law, 7.6 Electric field strength, 7.7 Electric potential, 7.8 Capacitance and energy stored, 7.9 The parallel plate capacitor, 7.10 Capacitor charge and discharge, 7.11 Required practical 9: finding a time constant, 7.12 Magnetic flux density, 7.13 Moving charges in a magnetic field, 7.14 Magnetic flux and electromagnetic induction, 7.15 The rotating coil and the search coil, 7.16 Alternating currents and the oscilloscope, 7.17 The transformer) and a mixed exercise of 15. Required practical 9 is Section 7.11, required practical 10 is in 7.12 and required practical 11 is in 7.15. `python chapters/ch7/verify.py` recalculates every answer (2,066 checks; nine that tested a number in a cut sentence were removed). The full record is in `chapters/ch7/notes.md`.
 
 Main points:
 - Checked by blind solving of every question (no wrong final answer or multiple-choice key was found in any round), a fact check of about 130 Mark scheme and Examiner report boxes, a check of every changed item after each of two rounds of fixes, a check of the summary, checklist and tables by four checkers, and a check of all 65 statements about the data sheet.
@@ -153,6 +154,7 @@ Main points:
 - Promises from other chapters are kept. The oscilloscope as a voltmeter, peak, peak-to-peak and rms values are in 7.16, and the oscilloscope questions Chapter 3 left are in the tables. Log scales and log-log graphs are in 7.4, natural log graphs in 7.10 and 7.11. The tangent and the area under a curve are recapped in 7.2, 7.7, 7.10 and 7.14. The main session checked by script that every past paper question one chapter sends to another is in that chapter's tables.
 - Wording taught is the wording every mark scheme we read credits, for example "induced emf" in Lenz's law and Faraday's law, and "fewer volts per division" in place of "increase the Y-gain".
 - "Not on the data sheet" means not in the part of the data sheet for this topic. The Turning points option list prints r = mv/Be and ½mv² = eV, and Section 7.13 says so.
+- Trim pass (25 December): the teaching text is 5.3% shorter and the chapter is 345 pages, not 347. No question, answer, worked example, key point, box, figure or practical changed. Two small tables went (the section plan in 7.1 and four values of ln x in 7.11). Five checkers read every section against its exercise, the mixed exercise, the checklist and `papers.md`, and seven sentences were put back. A sixth re-read the places changed after that and found one fault (the 24-hour period in 7.3), and a seventh confirmed the fix. Nothing was changed after the last check. The passage on why gravity and not the electric force controls the planets is no longer in the chapter; no question, specification point or paper row needs it. Found and left: the paragraph "Questions to leave until Chapter 8" sends the student to 7E question 8 (a charged ball on a thread) to practise the force between two charges. 7E question 13, about a nucleus, is the closer match.
 
 Uncertain points:
 - AQA's documents disagree or contain faults in about 60 places (listed in `chapters/ch7/papers.md`). The chapter teaches the answer that is right and safe in each case and never repeats the fault.
