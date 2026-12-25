@@ -153,7 +153,7 @@ ck('ex4 rate',662/300,2.207,.0005); ck('ex4 C',662/300-.4,1.807,.0005); ck('ex4 
 m,c=fit([(x,v**-.5) for x,v in T]); ck('fig line gradient v best fit',m,.0334,.0002); ck('fig line intercept v best fit',c,.0668,.001); ck('fig line at x=40',.0334*40+.0668,1.40,.005); ck('ex5 e from best fit',c/m,2.0,.05); g=1.4/42; ck('ex5 gradient',g,.0333,.00005); ck('ex5 k',1/g**2,900,1); ck('ex5 k from best fit',1/m**2,900,20); ck('ex5 k rounded gradient',1/.0333**2,900,5); ck('k in m2',900/1e4,.090,1e-9)
 g=(190-70)/(1.4-.6); ck('ex6 gradient',g,150,1e-9); ck('ex6 k (e4)',g*g/1e4,2.25,1e-9); ck('ex6 e',g*1.4-190,20,1e-9); ck('ex6 1/root C',320/g,2.13,.005); ck('ex6 C',(g/320)**2,.22,.005); mm=re.search(r'lines=\[\((\d+),(-\d+),\.4,1\.4',D); yes('ex6 figure drawn from the same line',(mm[1],mm[2])==('150','-20'))
 q=[9.60*.15**2,2.90*.25**2,.62*.45**2]; [ck('ex7',a,bk,.0005) for a,bk in zip(q,(.216,.181,.126))]; ck('ex7 %',(q[0]-q[2])/q[0]*100,42,.5)
-z=[v*x*x for x,v in T]; w=[v*(x+2)**2 for x,v in T]; ck('Cx2 first',z[0],456,.6); ck('Cx2 last',z[-1],798,.5); yes('Cx2 always rises',z==sorted(z)); ck('C(x+2)2 min',min(w),874,.5); ck('C(x+2)2 max',max(w),905,.5)
+z=[v*x*x for x,v in T]; w=[v*(x+2)**2 for x,v in T]; yes('Cx2 always rises with the measured distance',z==sorted(z) and z[-1]>1.5*z[0]); yes('C(x+2)2 is constant to within 4% with the true distance',max(w)/min(w)<1.04); yes('8.3 says that Cx2 rises with the measured distance','<i>Cx</i><sup>2</sup> rises as <i>x</i> increases, so the law seems to fail.' in src('body_83.py'))
 m,c=fit([(lg(x+2),lg(v)) for x,v in T]); ck('log-log gradient, true distance',m,-2,.02); ck('log-log intercept',c,2.955,.005); ck('ex8 line at .80',2.955-1.6,1.35,.025); ck('ex8 line at 1.60',2.955-3.2,-.25,.025); ck('ex8 gradient',(-.25-1.35)/.8,-2,1e-9); ck('ex8 log k',1.35+1.6,2.95,1e-9); ck('ex8 k',10**2.95,890,5); ck('10^1.20',10**1.2,16,.5)
 yes('measured-distance points fall below the line, most at small x',all(lg(v)<2.955-2*lg(x) for x,v in T) and (lambda G:G==sorted(G,reverse=True))([2.955-2*lg(x)-lg(v) for x,v in T]))
 print('Directions in the table: C x^2 at small x and large x')
@@ -428,7 +428,7 @@ def yes(name,c):
     global bad; bad+=not c; print(f'{"ok  " if c else "DIFF"} {name}')
 def opts(name,o,right,true):
     m=[k for k,v in o.items() if abs(v/true-1)<.02]; yes(f'{name} options {o} true {true:.4g}',m==[right])
-e=1.60e-19; k=1/(4*math.pi*8.85e-12); h=6.63e-34; me=9.11e-31; ma=6.64e-27; mn=1.67e-27; MeV=1.60e-13; R0=1.2e-15
+e=1.60e-19; k=1/(4*math.pi*8.85e-12); h=6.63e-34; me=9.11e-31; ma=6.64e-27; mp=1.673e-27; mn=1.675e-27; MeV=1.60e-13; R0=1.2e-15
 ca=lambda Z,E,q=2:k*q*Z*e*e/E
 rad=lambda A,r0=R0:r0*A**(1/3)
 rho=lambda A,R:A*mn/(4/3*math.pi*R**3)
@@ -449,7 +449,11 @@ ck('U/Fe nucleons',238/56,'4.25',.01); ck('U/Fe radius',7.56/4.83,'1.6')
 m,c=fit([(math.log(a),math.log(R)) for _,a,_,R in D]); print(f'     ln-ln best fit: gradient {m:.3f}, intercept {c:.3f}'); ck('ln-ln gradient of the drawn line',.467/1.40,'0.33'); ck('best fit to the eight points',m,'0.31')
 ck('line at 5.40',math.log(1.22)+5.40/3,'2.00'); ck('intercept',2.00-5.40/3,'0.20'); ck('R0',math.exp(.20),'1.2')
 ck('Sr to Al',5.45e-15*(27/88)**(1/3),'3.68e-15'); ck('Sr half radius',88*.5**3,'11')
-ck('density from R0',rho(1,R0),'2.3e17'); ck('Sn density',rho(120,6.01e-15),'2.20e17'); ck('ratio to lead',math.log10(2.3e17/1.1e4),'13',.4); ck('1 cm3 in million tonnes',2.3e17*1e-6/1e3/1e6,'230')
+ck('density from R0',rho(1,R0),'2.3e17'); ck('density from R0 with the proton mass',3*mp/(4*math.pi*R0**3),'2.3e17')
+mSn=50*mp+70*mn; ck('Sn mass',mSn,'2.009e-25'); ck('Sn density',mSn/(4/3*math.pi*6.01e-15**3),'2.21e17'); ck('Sn density from the printed mass',2.009e-25/(4/3*math.pi*6.01e-15**3),'2.21e17')
+B87=src('defs_87.py'); yes('Sn example gives the proton number and the separate masses','nuc(120,50,"Sn")' in B87 and 'mass = (50 × 1.673{x10(-27)})<br>&emsp;+ (70 × 1.675{x10(-27)})<br>&emsp;= 2.009{x10(-25)}' in B87); yes('no rounded nucleon mass in the density teaching or in 8G question 9','120 × 1.67 × 10' not in B87 and '3 × 1.67 × 10' not in B87 and 'Take the mass of a nucleon as 1.67{' not in B87 and 'Use 1.67{' not in B87)
+yes('8G question 9e names the neutron mass','mass of a nucleon as the mass of a neutron, 1.675{x10(-27)}' in B87)
+ck('proton and neutron masses differ by 0.1%',(mn-mp)/mp*100,'0.1'); yes('density box: named nucleus from the separate masses, either mass for one nucleon','In a density calculation, find the mass of a named nucleus from the data sheet masses of the proton and the neutron' in B87 and 'For one nucleon, use either mass: they differ by only 0.1%.' in B87)
 r=rad(1)+rad(11); ck('p+B r',r,'3.87e-15'); E=k*5*e*e/r; ck('p+B E',E,'2.97e-13'); ck('p+B MeV',E/MeV,'1.9')
 
 print('Exercise 8G')
@@ -465,7 +469,11 @@ f=eval('lambda x:'+re.search(r'^def f87_I\(x\): return (.*)$',src('defs_87.py'),
 z=min((i/100 for i in range(1500,2600)),key=lambda d:f(d*X/21)); ck('Q8 minimum on the graph',z,'21',.1); yes('Q8 minimum above zero, second maximum much smaller than the first',f(X)>.05 and .1<max(f(X+i/1000) for i in range(800))<.3)
 P=data('Q9D'); ck('Q9a 45',45**(1/3),'3.56'); ck('Q9a 139',139**(1/3),'5.18')
 g=sum(R*a**(1/3) for a,R in P)/sum(a**(2/3) for a,_ in P); ck('Q9d best line',g,'1.2'); yes('Q9 scatter within 5%',all(abs(R/(g*a**(1/3))-1)<.05 for a,R in P)); m,c=fit([(a**(1/3),R) for a,R in P]); print(f'     Q9 free fit: gradient {m:.3f}, intercept {c:.3f}'); yes('Q9 free fit inside the accepted gradient range, close to the origin',1.17<=m<=1.23 and abs(c)<.1)
-ck('Q9e',rho(1,1.2e-15),'2.31e17'); ck('Q9e low',rho(1,1.23e-15),'2.14e17'); ck('Q9e high',rho(1,1.17e-15),'2.49e17')
+ck('Q9e',rho(1,1.2e-15),'2.31e17'); ck('Q9e low',rho(1,1.23e-15),'2.15e17'); ck('Q9e high',rho(1,1.17e-15),'2.50e17')
+for r0 in (1.17e-15,1.2e-15,1.23e-15): yes(f'Q9e proton mass gives the same answer to 2 sf with R0 = {r0}',f'{3*mp/(4*math.pi*r0**3):.1e}'==f'{3*mn/(4*math.pi*r0**3):.1e}')
+ck('Q9e proton mass with R0 = 1.2',3*mp/(4*math.pi*1.2e-15**3),'2.31e17'); yes('Q9e answer gives the proton mass result','the mass of a proton, 1.673{x10(-27)}&nbsp;kg, also gives 2.31{x10(17)}' in B87)
+yes('Q9e ends of the accepted range are the answers to 2 sf for R0 = 1.23 and 1.17',f'{rho(1,1.23e-15):.1e}'=='2.1e+17' and f'{rho(1,1.17e-15):.1e}'=='2.5e+17')
+yes('Q9e printed range','accept 2.1{x10(17)} to 2.5{x10(17)}, if it follows from part d' in B87 and '{fr("3 × 1.675 × 10<sup>−27</sup>","4π × (1.2 × 10<sup>−15</sup>)<sup>3</sup>")}' in B87)
 P=data('Q10D'); m,c=fit(P); ck('Q10 drawn gradient is the best fit',m,'0.335',.01); ck('Q10 drawn intercept',c,'0.17',.04)
 n=(2.05-.84)/3.6; ck('Q10b line at 2.00',.335*2+.17,'0.84'); ck('Q10b line at 5.60',.335*5.6+.17,'2.05'); ck('Q10b n',n,'0.34'); ck('Q10b n unrounded',n,'0.336'); ck('Q10c ln k',2.05-.336*5.6,'0.17'); ck('Q10c k',math.exp(.17),'1.2')
 for dn in (.32,.35): yes(f'Q10c k with n={dn} is {math.exp(2.05-dn*5.6):.2f}',1.05<=math.exp(2.05-dn*5.6)<1.35)
@@ -713,8 +721,9 @@ Mu=lambda z,a,mm:(z*1.00728+(a-z)*1.00867-mm)*931.5/a; be=[Mu(94,239,239.0006),M
 ck('Q13c flow',1.7e8/(5500*35),883,.5); ck('Q13d rise',1.7e8/(5500*.7*1.7e8/(5500*35)),50,1e-6); ck('Q13d out',280+50,330,0); true('Q13d liquid',330<345)
 liq={'L':(345,'low'),'M':(290,'low'),'N':(1340,'high')}; true('Q13b only L suits',[k for k,(t,ab) in liq.items() if t>315 and ab=='low']==['L']); has('Q13b table',"['L','5500','345','low'],['M','2300','290','low'],['N','3900','1340','high']")
 
-Ek=5*1.6e-13; r=K*22*2*e*e/Ek; ck('Q14b /1e-14',r*1e14,1.27,.005); vol=4/3*math.pi*r**3; ck('Q14c V /1e-42',vol*1e42,8.50,.005); rho=48*1.67e-27/vol; ck('Q14c /1e15',rho/1e15,9.4,.05); ck('Q14c from 1.27',48*1.67e-27/(4/3*math.pi*1.27e-14**3)/1e15,9.3,.05); ck('Q14c from 1.3',48*1.67e-27/(4/3*math.pi*1.3e-14**3)/1e15,8.7,.05)
-ck('Q14d ratio',2.3e17/rho,24,.5); ck('Q14d with 9e15',2.3e17/9e15,26,.5); Rt=(3*48*1.67e-27/(4*math.pi*2.3e17))**(1/3); ck('Q14e R',Rt*1e15,4.37,.005); ck('Q14d radius ratio',r/Rt,3,.15)
+Ek=5*1.6e-13; r=K*22*2*e*e/Ek; ck('Q14b /1e-14',r*1e14,1.27,.005); vol=4/3*math.pi*r**3; ck('Q14c V /1e-42',vol*1e42,8.50,.005); mTi=22*1.673e-27+26*1.675e-27; ck('Q14c mass /1e-26',mTi*1e26,8.036,.0005); rho=mTi/vol; ck('Q14c /1e15',rho/1e15,9.45,.005); ck('Q14c from the printed mass and volume',8.036e-26/8.50e-42/1e15,9.45,.005); true('Q14c top of the accepted range is the answer to 2 sf',f'{rho:.1e}'=='9.5e+15'); has('Q14c prints 9.45','= 9.45{x10(15)}'); ck('Q14c from 1.27',mTi/(4/3*math.pi*1.27e-14**3)/1e15,9.4,.05); ck('Q14c from 1.3',mTi/(4/3*math.pi*1.3e-14**3)/1e15,8.7,.05); true('Q14c about 9e15',round(rho/1e15)==9 and round(mTi/(4/3*math.pi*1.3e-14**3)/1e15)==9)
+ck('Q14d ratio',2.3e17/rho,24,.5); ck('Q14d as printed',2.3e17/9.45e15,24,.5); has('Q14d divides by the printed density','2.3{x10(17)} ÷ (9.45{x10(15)}) = 24'); ck('Q14d with 9e15',2.3e17/9e15,26,.5); ck('Q14d with 8.7e15',2.3e17/8.7e15,26,.5); Rt=(3*mTi/(4*math.pi*2.3e17))**(1/3); ck('Q14e R',Rt*1e15,4.37,.005); ck('Q14e R from the printed mass',(3*8.036e-26/(4*math.pi*2.3e17))**(1/3)*1e15,4.37,.005); ck('Q14d radius ratio',r/Rt,3,.15)
+has('Q14c question gives the numbers of protons and neutrons','Take the mass of the nucleus as the total mass of its 22 protons and 26 neutrons.'); has('Q14c answer uses the separate masses','mass = (22 × 1.673{x10(-27)}) + (26 × 1.675{x10(-27)}) = 8.036{x10(-26)}'); true('Q14 no rounded nucleon mass','48 × 1.67{x10(-27)}' not in src('back.py') and 'Take the mass of a nucleon as 1.67{' not in src('back.py'))
 s=Rt+1.9e-15; ck('Q14e s',s*1e15,6.27,.005); E=K*44*e*e/s; ck('Q14e J',E*1e12,1.62,.005); ck('Q14e MeV',E/1.6e-13,10.1,.05)
 true('Q14b closest approach is outside the range where the surfaces touch',r>s)
 
