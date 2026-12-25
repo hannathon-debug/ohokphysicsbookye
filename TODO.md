@@ -4,10 +4,10 @@
 |---|---|---|---|
 | 2 Particles and radiation | done | see "Chapter 2 notes" below | done; its list was finished on 24 Dec (v4) |
 | 1 Measurements and their errors | 28 Dec | see "Chapter 1 notes" below | done 24 Dec (v1); the owner approved the standard |
-| 3 Waves | 29 Dec | see "Chapter 3 notes" below | done 24 Dec (v1) |
+| 3 Waves | 29 Dec | see "Chapter 3 notes" below | done 24 Dec (v1); teaching trimmed 25 Dec |
 | 4 Mechanics and materials | 31 Dec | see "Chapter 4 notes" below | done 24 Dec (v1) |
-| 5 Electricity | 3 Jan | see "Chapter 5 notes" below | done 24 Dec (v1) |
-| 6 Further mechanics and thermal physics | 5 Jan | see "Chapter 6 notes" below | done 24 Dec (v1) |
+| 5 Electricity | 3 Jan | see "Chapter 5 notes" below | done 24 Dec (v1); teaching trimmed 25 Dec |
+| 6 Further mechanics and thermal physics | 5 Jan | see "Chapter 6 notes" below | done 24 Dec (v1); teaching trimmed 25 Dec |
 | 7 Fields and their consequences | 8 Jan | see "Chapter 7 notes" below | done 24 Dec (v1) |
 | 8 Nuclear physics | 16 Jan | see "Chapter 8 notes" below | done 24 Dec (v1) |
 | 9 Astrophysics | 20 Jan | see "Chapter 9 notes" below | done 24 Dec (v1) |
@@ -36,6 +36,20 @@ Decisions that cross chapters:
 
 Whole book finished by the student: 27 January 2027. Papers from 2019 onwards are kept unseen for revision, so don't quote their questions to the student.
 
+## Trim pass (25 December)
+On 25 December the owner asked for explanations that are not really necessary to be removed. The pass covers the teaching text of Chapters 3 to 9. Chapters 1 and 2 were already short and were left alone. The full-length book is kept under the tag `full-v1`.
+
+The rule each chapter followed: a sentence of teaching stays only if something needs it. That means a specification bullet, a past paper question (from `papers.md`), an exercise question or worked example, a required practical, a statement about the data sheet, or a promise to another chapter. Scene-setting, derivations and reasons that the exam does not ask for, repeats and asides were cut. No question, answer, mark, worked example, key point or side box was changed. Each chapter's cuts were read by its lead and by independent checkers who saw the text before and after, and the main session rebuilt each chapter and reran every script.
+
+| Chapter | Pages before | Pages after | Teaching text removed |
+|---|---|---|---|
+| 3 | 131 | 131 | 3.3% |
+| 5 | 154 | 154 | 2.9% |
+| 6 | 227 | 223 | 8.4% (about 15% of the plain paragraphs) |
+| 4, 7, 8, 9 | | | in progress |
+
+The page count moves much less than the text. Nearly all of each chapter is questions, worked examples, key points, boxes, figures and answers, which the pass does not touch. A block never splits across pages, so a few lines saved usually become space at the foot of a page. Until the pass is finished, the page counts in "The whole book is built" above, and the merged PDF, are those of the full-length book.
+
 ## Chapter 1 notes
 77 pages, 71 questions, 463 marks. Six sections (1.1 SI units and prefixes, 1.2 Errors in measurements, 1.3 Uncertainty in a measurement, 1.4 Combining uncertainties, 1.5 Uncertainties and graphs, 1.6 Estimation and orders of magnitude) and a mixed exercise of 14. `python chapters/ch1/verify.py` recalculates every answer.
 
@@ -59,6 +73,7 @@ Uncertain points:
 
 Main points:
 - Checked by blind solving of every question, a fact check of all 46 Mark scheme and Examiner report boxes, three passes for closeness to past papers, and a final check of everything changed. Nothing was changed after the last independent check.
+- Trim pass (25 December): about 55 sentences of teaching went (3.3% of the teaching text). The chapter is still 131 pages, because the text was already tight. No question, answer, worked example, key point, box, figure or table changed. Three independent checkers found nothing to restore. Three more sentences were cut after that check, from the checkers' own lists, and a fresh checker passed them. Five cuts removed a small fact that no specification bullet, exercise answer or `papers.md` row uses: diffraction leaves wavelength, frequency and speed unchanged; sound needs a medium; a grating's maxima are sharper and brighter than a double slit's; X-ray crystallography; a mirror absorbs some light where total internal reflection does not. The main session searched every mark scheme for the first three and found none credited.
 - Closeness: two near copies of June 2025 questions and about ten borderline items were found and replaced or rewritten. The last pass found none. Many questions still practise the same type of question as an unseen paper, which the owner allowed.
 - The oscilloscope is taught in 3.1 as far as waves need it. The tables list seven oscilloscope questions and tell the student the others are in Chapter 7.
 - Wording taught is the wording that every mark scheme we read credits: "superpose", "antiphase", "direction of energy transfer", "volts per division".
@@ -95,6 +110,7 @@ Main points:
 - Changed after the last independent check: the first sentence of 5D 9f, a line break in the answer to 5H 12d, and one table row. 5D 9f (a constant from two resistances) was added late. The main session compared it with Paper 1 June 2024 6.2: the same type of step, with a different equation, context and numbers.
 - The past paper tables list 179 question parts: 94 with electricity as the main physics, 79 from other chapters that need electricity, and 6 general-skill parts.
 - An equation that links resistance and temperature is always given in the question, because none is on the specification.
+- Trim pass (25 December): the teaching text is 2.9% shorter and the chapter is still 154 pages. No question, answer, worked example, key point, box or figure changed. One table went (typical critical temperatures in 5.4). Three independent checkers found nothing to restore, a fourth passed the three small changes made after them, and a fifth checked that Review exercise 1 needs nothing that was cut. Page 67 is now under half full, because the next question will not fit under it. Changed after the last independent check, by the main session: two cells of the coverage checklist that were wrong before the trim (the 5.1 row now names the first three key points, and Example 25 is no longer listed for ratios, because it uses none).
 
 Uncertain points:
 - AQA's documents disagree in eight places (listed in `chapters/ch5/papers.md`). The chapter teaches the wording that is safe in all of them.
@@ -102,13 +118,14 @@ Uncertain points:
 - Chapter 5's tables promise that natural log graphs and log-log graphs are taught in Chapter 7. Checked when Chapter 7 was finished: they are in 7.4, 7.10 and 7.11.
 
 ## Chapter 6 notes
-227 pages, 164 questions, 1064 marks, 77 worked examples. Ten sections (6.1 Circular motion, 6.2 Simple harmonic motion, 6.3 Mass-spring systems and the simple pendulum, 6.4 Energy and damping in oscillations, 6.5 Forced vibrations and resonance, 6.6 Thermal energy transfer, 6.7 The gas laws and absolute zero, 6.8 The ideal gas equation, 6.9 The kinetic theory model, 6.10 Molecular speeds, kinetic energy and temperature) and a mixed exercise of 15. Required practical 7 is in 6.3 and required practical 8 is in 6.7. `python chapters/ch6/verify.py` recalculates every answer (1168 checks) and checks that every past paper question in `papers.md` is in exactly one table row. The full record is in `chapters/ch6/notes.md`.
+223 pages (227 before the trim pass of 25 December), 164 questions, 1064 marks, 77 worked examples. Ten sections (6.1 Circular motion, 6.2 Simple harmonic motion, 6.3 Mass-spring systems and the simple pendulum, 6.4 Energy and damping in oscillations, 6.5 Forced vibrations and resonance, 6.6 Thermal energy transfer, 6.7 The gas laws and absolute zero, 6.8 The ideal gas equation, 6.9 The kinetic theory model, 6.10 Molecular speeds, kinetic energy and temperature) and a mixed exercise of 15. Required practical 7 is in 6.3 and required practical 8 is in 6.7. `python chapters/ch6/verify.py` recalculates every answer (1165 checks; three that looked only for a sentence cut in the trim pass were removed) and checks that every past paper question in `papers.md` is in exactly one table row. The full record is in `chapters/ch6/notes.md`.
 
 Main points:
-- Checked by blind solving of every question in two stages (no wrong final answer), three fact checks of every Mark scheme and Examiner report box and every data sheet claim, and further checks by fresh checkers of everything changed after each round. The last checker compared the whole text of the final PDF with the one it had judged.
+- Checked by blind solving of every question in two stages (no wrong final answer), three fact checks of every Mark scheme and Examiner report box and every data sheet claim, and further checks by fresh checkers of everything changed after each round. The last checker compared the whole text of the final full-length PDF with the one it had judged.
 - Closeness: one question that was a near copy in context, about ten parts that repeated an unseen part and three worked examples were rewritten. 42 questions and three worked examples practise the same type of question as an unseen paper and were left, as the owner allowed. The list is in `notes.md`.
 - **Boxes, and a point for the owner.** Chapter 6 applied a stricter rule than the other chapters to boxes that name a paper from June 2019 onwards: such a box may not show what the question asked or hand over any creditworthy piece of its answer, and gives one marking point only. 32 of its 78 boxes were deleted or became Watch out boxes that name no paper. The other chapters follow the rule the owner chose on 24 December ("do what Chapter 2 did": name the paper, say what earned or lost the mark, never quote the question), so they may hold boxes that Chapter 6's pass would have cut. The rule is written out in `chapters/ch6/notes.md` in case the owner wants it applied to the whole book.
 - Changed after the last independent check: one Examiner report box in 6.10 and eight notes in `papers.md`, which quoted AQA's reports word for word and were paraphrased by the main session.
+- Trim pass (25 December): the teaching text is 8.4% shorter (about 15% of the plain paragraphs) and the chapter is 223 pages, not 227. No question, answer, mark, worked example, key point or box changed. Three figures and three tables that no question uses are no longer shown: the change-in-velocity diagram in 6.1, Barton's pendulums in 6.5 and the particles in three states in 6.6; the table of the three states and the list of specific heat capacities in 6.6, and the gas laws as special cases of pV = nRT in 6.8. Three checkers read the shortened text and had seven sentences put back, a fourth confirmed those, and a fifth looked at every page. The only change after the last check of the text was one layout setting in 6.5 (no word changed).
 - The past paper tables list 166 question parts with Chapter 6 as the main physics and 44 from other chapters. The main session checked by script that all 164 first-pass questions for this chapter are in its tables.
 - Chapter 1's promises that name Chapter 6 are kept: the tangent and the area under a curve are recapped in 6.2 and 6.8, and a curve of best fit is drawn and extended in 6.4 and 6.7.
 - Damping as "the same fraction each cycle" is taught as a model that a question must give. The phase difference between a driver and a driven oscillator takes half a page of 6.5 and is labelled as not listed in the specification.
@@ -119,7 +136,7 @@ Uncertain points:
 - Weaker table rows: Paper 2 June 2023 2.2, June 2025 2.4, June 2019 Q10, June 2022 Q12, June 2024 5.3 and June 2019 2.2; Paper 3A June 2018 3.3 and June 2022 4.6; Paper 1 June 2024 6.2. Paper 3A June 2025 4.1 and 4.2 have no exercise question here; the chapter sends the student to Chapter 4 section 4.13. No chapter has an exercise question on 4.2 (the circumference of a circle from a measured diameter).
 - Not checked against a published source, because there was no network access: the values given in questions for real materials and gases, and the names and dates in the history tables of 6.9. Every such value is given in its question.
 - Accept ranges for values read from figures are ours, not AQA's.
-- 23 teaching and question pages and two answer pages are less than two-thirds full, because a block would not split. Pages 36 and 147 are under half full.
+- 18 teaching and question pages and two answer pages are less than two-thirds full, because a block would not split. Pages 35, 144, 171 and 211 are under half full.
 
 ## Chapter 7 notes
 347 pages, 255 questions, 1582 marks. Seventeen sections (7.1 Gravitational fields, 7.2 Gravitational potential, 7.3 Orbits of planets and satellites, 7.4 Logarithmic graphs and power laws, 7.5 Coulomb's law, 7.6 Electric field strength, 7.7 Electric potential, 7.8 Capacitance and energy stored, 7.9 The parallel plate capacitor, 7.10 Capacitor charge and discharge, 7.11 Required practical 9: finding a time constant, 7.12 Magnetic flux density, 7.13 Moving charges in a magnetic field, 7.14 Magnetic flux and electromagnetic induction, 7.15 The rotating coil and the search coil, 7.16 Alternating currents and the oscilloscope, 7.17 The transformer) and a mixed exercise of 15. Required practical 9 is Section 7.11, required practical 10 is in 7.12 and required practical 11 is in 7.15. `python chapters/ch7/verify.py` recalculates every answer (2,075 checks). The full record is in `chapters/ch7/notes.md`.
