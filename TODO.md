@@ -5,12 +5,12 @@
 | 2 Particles and radiation | done | see "Chapter 2 notes" below | done; its list was finished on 24 Dec (v4) |
 | 1 Measurements and their errors | 28 Dec | see "Chapter 1 notes" below | done 24 Dec (v1); the owner approved the standard |
 | 3 Waves | 29 Dec | see "Chapter 3 notes" below | done 24 Dec (v1); teaching trimmed 25 Dec |
-| 4 Mechanics and materials | 31 Dec | see "Chapter 4 notes" below | done 24 Dec (v1) |
+| 4 Mechanics and materials | 31 Dec | see "Chapter 4 notes" below | done 24 Dec (v1); teaching trimmed 25 Dec |
 | 5 Electricity | 3 Jan | see "Chapter 5 notes" below | done 24 Dec (v1); teaching trimmed 25 Dec |
 | 6 Further mechanics and thermal physics | 5 Jan | see "Chapter 6 notes" below | done 24 Dec (v1); teaching trimmed 25 Dec |
 | 7 Fields and their consequences | 8 Jan | see "Chapter 7 notes" below | done 24 Dec (v1) |
 | 8 Nuclear physics | 16 Jan | see "Chapter 8 notes" below | done 24 Dec (v1) |
-| 9 Astrophysics | 20 Jan | see "Chapter 9 notes" below | done 24 Dec (v1) |
+| 9 Astrophysics | 20 Jan | see "Chapter 9 notes" below | done 24 Dec (v1); teaching trimmed 25 Dec |
 
 ## The whole book is built (24 December)
 All nine chapters, the Chapter 2 list, both review exercises and the merged PDF are finished and on `main`. The book is 1,680 pages: Chapter 1 is 77, Chapter 2 is 59, Chapter 3 is 131, Chapter 4 is 239, Chapter 5 is 177, Chapter 6 is 227, Chapter 7 is 347, Chapter 8 is 198, Chapter 9 is 225. Chapter 5's PDF ends with Review exercise 1 and Chapter 9's with Review exercise 2. `AQA Physics textbook.pdf` is the nine PDFs joined, with a bookmark for each chapter; run `python tools/merge.py` again after any chapter is rebuilt.
@@ -44,9 +44,11 @@ The rule each chapter followed: a sentence of teaching stays only if something n
 | Chapter | Pages before | Pages after | Teaching text removed |
 |---|---|---|---|
 | 3 | 131 | 131 | 3.3% |
+| 4 | 239 | 238 | 3.3% (7.7% of the plain paragraphs) |
 | 5 | 154 | 154 | 2.9% |
 | 6 | 227 | 223 | 8.4% (about 15% of the plain paragraphs) |
-| 4, 7, 8, 9 | | | in progress |
+| 9 | 201 | 200 | 9.0% |
+| 7, 8 | | | in progress |
 
 The page count moves much less than the text. Nearly all of each chapter is questions, worked examples, key points, boxes, figures and answers, which the pass does not touch. A block never splits across pages, so a few lines saved usually become space at the foot of a page. Until the pass is finished, the page counts in "The whole book is built" above, and the merged PDF, are those of the full-length book.
 
@@ -85,21 +87,23 @@ Uncertain points:
 - Accept ranges for values read from figures are ours, not AQA's.
 
 ## Chapter 4 notes
-239 pages, 180 questions, 1165 marks, 69 worked examples. Thirteen sections (4.1 Scalars and vectors, 4.2 Moments, 4.3 Motion graphs, 4.4 Uniform acceleration and free fall, 4.5 Projectile motion, 4.6 Newton's laws of motion, 4.7 Friction, drag and terminal speed, 4.8 Momentum, 4.9 Work, energy and power, 4.10 Conservation of energy, 4.11 Density, springs and elastic strain energy, 4.12 Stress, strain and how materials behave, 4.13 The Young modulus) and a mixed exercise of 15. Required practical 3 is in 4.4 and required practical 4 is in 4.13. `python chapters/ch4/verify.py` recalculates every answer and every printed line of working, and checks that every past paper question in `papers.md` is in exactly one table row. The full record is in `chapters/ch4/notes.md`.
+238 pages (239 before the trim pass of 25 December), 180 questions, 1165 marks, 69 worked examples. Thirteen sections (4.1 Scalars and vectors, 4.2 Moments, 4.3 Motion graphs, 4.4 Uniform acceleration and free fall, 4.5 Projectile motion, 4.6 Newton's laws of motion, 4.7 Friction, drag and terminal speed, 4.8 Momentum, 4.9 Work, energy and power, 4.10 Conservation of energy, 4.11 Density, springs and elastic strain energy, 4.12 Stress, strain and how materials behave, 4.13 The Young modulus) and a mixed exercise of 15. Required practical 3 is in 4.4 and required practical 4 is in 4.13. `python chapters/ch4/verify.py` recalculates every answer and every printed line of working, and checks that every past paper question in `papers.md` is in exactly one table row. The full record is in `chapters/ch4/notes.md`.
 
 Main points:
 - Checked by blind solving of every question in two stages, a re-check of each fix by the same checker, a fact check of all 92 Mark scheme and Examiner report boxes, and three rounds for closeness to the June 2019 to June 2025 papers. No wrong final answer was left, and the last round found nothing.
 - Closeness: ten near copies of unseen questions, about nine close items and two worked examples were found and rewritten. No question was dropped. Thirteen boxes and three teaching passages were reworded or cut for the same reason.
 - Changed after the last independent check: the opening sentence of 4E question 5, which shared a run of 14 words with Paper 1 June 2024 Q21 (the numbers and the answer are the same), and one note in `papers.md`. The main session made both changes and reran the build and every script.
+- Trim pass (25 December): the teaching text is 3.3% shorter (7.7% of the plain paragraphs) and the chapter is 238 pages, not 239. No question, answer, mark, worked example, key point, box or practical block changed. Two figures went (a tilted block toppling, which is not on the specification) and one table (tension against angle in 4.1). Four independent checkers had three sentences put back (one in 4.5, two in 4.4). A fifth passed everything changed after them, and nothing changed after that. Three groups of checks in `verify.py` that looked only for cut text were removed.
 - The past paper tables list 276 question parts: 168 with this chapter as the main physics and 108 from other chapters that use it.
 - This chapter teaches the micrometer and the vernier scale, the gradient of a curve from a tangent, the area under a curve and the curve of best fit in full. Later chapters recap them.
 
 Uncertain points:
 - Four items are still close to an unseen question without being near copies: 4H 14 (Paper 1 June 2025 6.2), 4I 9 (June 2023 2.3), 4M 11b and Example 69 (both Paper 3A June 2022 2.2). About 20 more practise the same type of question as an unseen paper, which the owner allowed. The list is in `notes.md`.
-- Six rows of the past paper tables became weaker matches because of the closeness rewrites: Paper 1 June 2020 4.2 and 4.4, June 2021 4.4, June 2021 5.5, June 2022 3.3 and June 2025 6.2. The exact demand is now taught but not asked. Other weak rows are listed in `notes.md`.
+- Six rows of the past paper tables became weaker matches because of the closeness rewrites: Paper 1 June 2020 4.2 and 4.4, June 2021 4.4, June 2021 5.5, June 2022 3.3 and June 2025 6.2. The exact demand is now taught but not asked. For June 2025 6.2 that is only partly true: the teaching covers finding the scale of the axis, and labelling the axis is shown only in the answer figure to 4H 14b. Other weak rows are listed in `notes.md`.
 - The closeness searches were by keyword, so a question worded very differently could have been missed.
 - Ethical transport design: AQA has never set a "discuss the ethics" question, so the marking of 4H 13e and 4L 9e is our reading of the specification.
 - Accept ranges for values read from graphs and drawings are ours, not AQA's.
+- After the trim, page 70 (Exercise 4E, questions 11 and 12) is about 37% full, because question 13 will not fit under it.
 
 ## Chapter 5 notes
 154 pages, 110 questions, 794 marks (the PDF is 177 pages, because Review exercise 1 follows the chapter's answers). Eight sections (5.1 Current, potential difference and resistance, 5.2 Current-voltage characteristics, 5.3 Resistivity, 5.4 Temperature, thermistors and superconductors, 5.5 Series and parallel circuits, 5.6 Energy and power, 5.7 The potential divider, 5.8 Emf and internal resistance) and a mixed exercise of 14. Required practical 5 is in 5.3 and required practical 6 is in 5.8. `python chapters/ch5/verify.py` recalculates every answer and checks that every past paper question in `papers.md` is in exactly one table row. The full record is in `chapters/ch5/notes.md`.
@@ -177,9 +181,9 @@ Uncertain points:
 - The Chapter 8 lead wrote a script that finds worked examples where two pointer lines run together (it found five in Chapter 8, all fixed). A check of the same kind was then run on every chapter: see "Whole book".
 
 ## Chapter 9 notes
-201 pages, 145 questions, 1077 marks, 69 worked examples (the PDF is 225 pages, because Review exercise 2 follows the chapter's answers). Twelve sections (9.1 The refracting telescope, 9.2 Reflecting telescopes and aberrations, 9.3 Resolving power, collecting power and detectors, 9.4 Telescopes for other wavelengths, 9.5 Magnitudes and distances, 9.6 Black-body radiation and stars, 9.7 Spectral classes, 9.8 The Hertzsprung-Russell diagram, 9.9 Supernovae, neutron stars and black holes, 9.10 The Doppler effect and binary stars, 9.11 Hubble's law, the Big Bang and quasars, 9.12 Exoplanets) and a mixed exercise of 14. The option has no required practicals. `python chapters/ch9/verify.py` recalculates every answer and checks that every Paper 3B question part in `papers.md` is in exactly one table row. The full record is in `chapters/ch9/notes.md`.
+200 pages (201 before the trim pass of 25 December), 145 questions, 1077 marks, 69 worked examples (the PDF is 224 pages, because Review exercise 2 follows the chapter's answers). Twelve sections (9.1 The refracting telescope, 9.2 Reflecting telescopes and aberrations, 9.3 Resolving power, collecting power and detectors, 9.4 Telescopes for other wavelengths, 9.5 Magnitudes and distances, 9.6 Black-body radiation and stars, 9.7 Spectral classes, 9.8 The Hertzsprung-Russell diagram, 9.9 Supernovae, neutron stars and black holes, 9.10 The Doppler effect and binary stars, 9.11 Hubble's law, the Big Bang and quasars, 9.12 Exoplanets) and a mixed exercise of 14. The option has no required practicals. `python chapters/ch9/verify.py` recalculates every answer and checks that every Paper 3B question part in `papers.md` is in exactly one table row. The full record is in `chapters/ch9/notes.md`.
 
-**For the owner to decide: Paper 3B June 2025 question 3.3.** Its mark scheme credits a statement that type 1a supernovae are brighter than expected. The accepted evidence is the other way round (distant ones are dimmer than expected), and the chapter teaches that. The main session read the question paper and the mark scheme and confirms it. What the chapter does now: a three-sentence note at the end of the chapter's own answers (page 201, just before Review exercise 2), headed "A note to read only after you have sat Paper 3B June 2025", and a sentence under the past paper tables (page 167) that sends the student there before marking the question. The other choices are to take both out and tell the student in person, or to leave them.
+**Settled by the owner on 25 December ("thats fine"): Paper 3B June 2025 question 3.3.** Its mark scheme credits a statement that type 1a supernovae are brighter than expected. The accepted evidence is the other way round (distant ones are dimmer than expected), and the chapter teaches that. The main session read the question paper and the mark scheme and confirms it. What the chapter does now: a three-sentence note at the end of the chapter's own answers (page 200, just before Review exercise 2), headed "A note to read only after you have sat Paper 3B June 2025", and a sentence under the past paper tables (page 166) that sends the student there before marking the question. The other choices were to take both out and tell the student in person, or to leave them. The owner said to leave them as they are.
 
 Main points:
 - Checked by blind solving of every question in two stages, a fact check, two checks of every row of the checklist and tables, and five passes for closeness to the June 2019 to June 2025 papers. No blind check found a wrong final answer in a section. The mixed exercise, summary and checklist had five errors at first; all were fixed and checked again.
@@ -187,14 +191,15 @@ Main points:
 - Closeness: 14 near copies of unseen questions and about 30 close items were found and rewritten. No question was dropped. The last pass found no near copy.
 - Changed after the last independent check: the wording and position of the June 2025 note, an accept note in the answer to 9H 4d and one sentence in the answer to 9F 13b (by the chapter's lead); and three sentences that repeated AQA wording, reworded by the main session: the opening of the worked example on the path of a star like the Sun in 9.8 (Paper 3B June 2019 3.3), one Examiner report box in 9.2 and one note in `papers.md`.
 - Lenses are taught from nothing in 9.1, because no other chapter teaches them.
-- Nine questions are marked by levels, so `tools/check_marks.py` prints nine expected `CHECK` lines.
+- Nine questions are marked by levels, so `tools/check_marks.py` prints nine expected `CHECK` lines (eleven with Review exercise 2 attached).
+- Trim pass (25 December): the teaching text of all twelve sections is 9.0% shorter and the chapter is 200 pages, not 201. No question, answer, worked example, key point or box changed. Two figures (the far point in 9.1, collecting areas in 9.3) and the escape velocity table in 9.9 went with their paragraphs. Four checkers read every cut and had the sentences they asked for put back. A fifth read the changes made after that, and nothing in the chapter changed afterwards. Twelve checks in `verify.py` that tested cut sentences were removed. Two mismatches that were there before the trim were left, because the pass adds nothing: 9.5 does not say that the parallax angle is half the whole shift (the answer to Mixed 10 does), and the answer to Mixed 6 credits a massive star's path to the supergiant region, which 9.8 does not describe.
 
 Uncertain points:
 - AQA's documents are wrong or disagree in many places (listed in `chapters/ch9/papers.md`). The chapter teaches the wording that is safe in all of them. The ones that matter most: normal adjustment, the Cassegrain mirrors, "brightness", and the sign of z.
 - Weaker table matches, mostly made weaker by the closeness rewrites: Paper 3B June 2018 2.3 and June 2023 question 4 (deciding whether two stars are a binary: taught in Example 36, not asked), June 2017 4.1 and June 2020 3.2 (choosing both scales for a type 1a light curve), June 2024 1.2, 1.3, 2.2 and 4.1, June 2025 4.1, June 2019 3.5 and June 2020 3.3.
 - Not checked against a published source, because there was no network access: the sizes and distances of real objects in questions, and the history in Mixed question 12.
 - Accept ranges for values read from graphs are ours.
-- Five pages are well under two-thirds full (78, 92, 123, 160, 168), because a block would not split.
+- Seven pages are well under two-thirds full (19, 77, 91, 118, 122, 159, 167) and five more are just under (18, 40, 75, 124, 164), because a block would not split. The trim shortened the text by about four pages of height but saved one page, so more pages end with a gap.
 
 ## Saved for later chapters (found while writing Chapter 1)
 - **Chapter 5 or 7:** settled. Paper 3A Specimen 2.2 and 2.3 need only Chapter 5 physics and are practised in 5A question 7. Paper 2 June 2025 4.3 is a gravitational fields question and belongs to Chapter 7. Chapter 1 still tells the student to leave both until after Chapter 7, which is safe but later than needed for the specimen question.
@@ -262,11 +267,12 @@ Both exercises sit after the answers of their chapter, with their own answers af
 - It is more mixed than a real paper. A study of Papers 1 and 3A found that a question joining two physics chapters is uncommon, so the introduction says so.
 - Not checked against a published source, because there was no network access: curium-244 as an alpha source and its alpha energy, antiprotons stopping in liquid hydrogen, and the two graphite spacings. Every value is given in its question.
 
-**Review exercise 2 (end of Chapter 9; Chapters 1 to 9):** 30 questions, 241 marks (10 multiple choice, 16 structured, 2 in the style of Paper 3A on required practicals 7 and 9, 2 marked by levels). Most of the weight is on Chapters 6 to 9. With it Chapter 9 is 225 pages, 175 questions and 1,318 marks.
+**Review exercise 2 (end of Chapter 9; Chapters 1 to 9):** 30 questions, 241 marks (10 multiple choice, 16 structured, 2 in the style of Paper 3A on required practicals 7 and 9, 2 marked by levels). Most of the weight is on Chapters 6 to 9. With it Chapter 9 is 224 pages (225 before the trim pass), 175 questions and 1,318 marks.
 - Checked by blind solving in four rounds, an arithmetic check of all 30 answers, a fact check against every paper from June 2019, and a comparison with the final text of all nine chapters. Every fix had its own independent check, and nothing in the exercise was changed after the last one.
 - One wrong value was found and corrected along the way (the energy released in question 13e). No blind check found another wrong final answer.
 - Closeness: one multiple-choice question was too close to two unseen papers and was replaced. Twelve questions or parts repeated a chapter question, worked example or challenge (three of them from Chapter 6) and were rewritten or replaced, and question 8 was given new data.
 - Partial overlaps with chapter questions were judged acceptable and kept: 25a and 25b (Chapter 7 mixed question 10), 23 (9I question 3), 21a and 21b (7C question 9), 24a and 24b (8B question 10) and 11a to 11c (6A question 10). The first mark of 15c is the same demand as Paper 2 June 2019 2.4, in a different setting.
 - Not confirmed: the searches for repeats and near copies of the three questions written last (1, 7 and 15) were by keyword. The nuclear data in question 13 are from memory. Every value is given in its question.
 - Changed by the main session after the exercise was attached: one sentence on Chapter 9's past paper page, which now says the June 2025 note is at the end of the chapter's own answers, just before Review exercise 2.
+- Changed on 25 December for the owner's new rule 1 (separate proton and neutron masses, never 1.67 × 10⁻²⁷ kg for every nucleon): the answers to questions 13 and 23d. In 13b the total kinetic energy is now 3.02 × 10⁻¹¹ J and 189 MeV (was 3.01 and 188). The accepted range and every other final answer are the same, and no question text or mark changed. One agent made the change and reran the exercise's checks (0 differences). The main session checked the arithmetic by hand. No independent checker has seen it.
 
