@@ -803,5 +803,365 @@ true(f'every listed question is in a table ({len(want)}), missing {sorted(want-s
 print('differences in this section:', bad); total += bad
 
 
+# ===================== Review exercise 1
+print('\n===== Review exercise 1')
+_whole = (HERE / 'build.py').read_text(encoding='utf-8')
+_review = _whole[_whole.index('# ================= review exercise'):_whole.index('# ================= end of review exercise')]
+_cut = _review.index('B.append(\'<div class="blk brk rv"></div>\')')
+def src(name):
+    return _review[:_cut] if name.startswith('defs_') else _review[_cut:]
+import math, re
+SRC_D=src('defs_R1.py'); SRC_Q=re.split(r'(?m)^(?=q\()',src('body_R1.py')); assert len(SRC_Q)==31
+def use(*ns):
+    global S
+    yes('divisors in standard form are in brackets',not re.search(r'÷ [\d.]*\{x10\(',''.join(SRC_Q[n] for n in ns)))
+    S=re.sub(r'\{x10\((-?\d+)\)\}',r'e\1',SRC_D+''.join(SRC_Q[n] for n in ns)).replace('&nbsp;',' ')
+bad=0
+def chk(name,calc,text):
+    # text is the printed value with enough of its surroundings to be unique to that answer; | sits just before the number checked
+    global bad
+    num=re.findall(r'\d+(?:\.\d+)?',text.split('|')[-1])[0]; dp=len(num.split('.')[1]) if '.' in num else 0
+    ok=abs(calc-float(num))<=.5*10**-dp+1e-9; there=text.replace('|','') in S
+    bad+=(not ok)+(not there); print(f'{"ok  " if ok and there else "DIFF"} {name}: calculated {calc:.6g}, book {num}{"" if there else "  NOT FOUND IN BOOK"}')
+def one(name,ok,key):
+    global bad
+    r=[k for k,v in ok.items() if v]; bad+=r!=[key]; print(f'{"ok  " if r==[key] else "DIFF"} {name}: correct options {r}, key {key}')
+def yes(name,cond):
+    global bad
+    bad+=not cond; print(f'{"ok  " if cond else "DIFF"} {name}')
+use(1,2,3,4,5,6,7,8,9,10,11,15,19,23)
+h=6.63e-34; c=3.00e8; e=1.60e-19; me=9.11e-31; mp=1.673e-27; mn=1.675e-27; g=9.81
+# 1
+lam=lambda m,v:h/(m*v); near=lambda x:round(math.log10(x))
+chk('1 wavelength',lam(70,10)/1e-37,'= |9.5e-37 m, which is nearest')
+G=[(m,v) for m in range(60,101,5) for v in (8,9,10,11,12)]
+yes('1 every sensible estimate gives -36',all(near(lam(m,v))==-36 for m,v in G))
+yes('1 A grams',near(h/(70e3*10))==-39); yes('1 C no mass',all(near(h/v)==-34 for m,v in G)); yes('1 D upside down',all(near(m*v/h)==36 for m,v in G) and "'10<sup>36</sup>'" in S)
+one('1',{k:near(lam(70,10))==v for k,v in dict(A=-39,B=-36,C=-34,D=36).items()},'B')
+# 2, units as powers of (kg, m, s, A)
+u=lambda a,b:tuple(x+y for x,y in zip(a,b)); inv=lambda a:tuple(-x for x in a)
+N=(1,1,-2,0); J=u(N,(0,1,0,0)); sec=(0,0,1,0); amp=(0,0,0,1); W=u(J,inv(sec))
+opt=dict(A=(1,2,-2,-1),B=(1,1,-3,-1),C=(1,2,-3,-1),D=(1,2,-3,-2))
+one('2',{k:v==u(W,inv(amp)) for k,v in opt.items()},'C')
+yes('2 A joule for watt',opt['A']==u(J,inv(amp))); yes('2 B newton per second',opt['B']==u(u(N,inv(sec)),inv(amp))); yes('2 D current twice',opt['D']==u(u(W,inv(amp)),inv(amp)))
+yes('2 volt = J/(A s)',u(J,inv(u(amp,sec)))==opt['C'])
+# 3
+E=h*c/450e-9; n=2.0e-3/E
+chk('3 photon energy',E/1e-19,'Photon energy = <i>hc</i>/<i>λ</i> = |4.42e-19'); chk('3 photons',n/1e15,'= |4.52e15 photons'); chk('3 electrons',n/20/1e14,'which is |2.26e14 electrons')
+chk('3 current',n/20*e/1e-5,'= |3.6e-5 A'); o3=dict(A=n/20*e*1e3,B=n*.2*e*1e3,C=n*e*1e3,D=n*20*e*1e3)
+for k,p in zip('ABCD',("['|0.036 mA","'|0.14 mA'","'|0.72 mA'","'|14 mA'")): chk('3 option '+k,o3[k],p)
+one('3',{k:abs(v/(n/20*e*1e3)-1)<.03 for k,v in o3.items()},'A')
+# 4
+f1=lambda l,T,mu:math.sqrt(T/mu)/(2*l); mu=2.4e-3/.80; T=5*g
+chk('4 mu',mu/1e-3,'÷ 0.80 = |3.0e-3'); chk('4 T',T,'5.0 × 9.81 = |49.05'); chk('4 f',f1(.6,T,mu),'0.0030) = |107 Hz')
+o4=dict(A=f1(.6,5,mu),B=f1(.8,T,mu),C=f1(.6,T,mu),D=2*f1(.6,T,mu))
+for k,p in zip('ABCD',("'|34 Hz'","'|80 Hz'","'|107 Hz'","'|213 Hz'")): chk('4 option '+k,o4[k],p)
+one('4',{k:abs(v/f1(.6,T,mu)-1)<.03 for k,v in o4.items()},'C')
+# 5
+Pin=6.0*.80; w=.40*g; w5=w*math.sin(math.radians(30)); yes('5 data',all(q in S for q in ('trolley of mass 0.40 kg at a constant speed up a frictionless slope at 30° to the horizontal','string from the motor is parallel to the slope','across the motor is 6.0 V and the current in it is 0.80 A','motor is 35% efficient')))
+chk('5 input',Pin,'6.0 × 0.80 = |4.8 W'); chk('5 output',.35*Pin,'0.35 × 4.8 = |1.68 W'); chk('5 component of the weight',w5,'0.40 × 9.81 × sin 30° = |1.96 N'); chk('5 v',.35*Pin/w5,'1.68 ÷ 1.96 = |0.86')
+o5=dict(A=.35*Pin/w,B=.35*Pin/w5,C=.65*Pin/w5,D=Pin/w5)
+for k,p in zip('ABCD',("f'|0.43 {si","f'|0.86 {si","f'|1.6 {si","f'|2.4 {si")): chk('5 option '+k,o5[k],p)
+one('5',{k:abs(v/(.35*Pin/w5)-1)<.03 for k,v in o5.items()},'B')
+# 6
+ev=lambda l,s=c:h*s/l/e; right=h*(c/1.5)/400e-9/e
+chk('6 J',h*c/600e-9/1e-19,'= |3.315e-19 J'); chk('6 eV from the frequency in the glass',right,'J = |2.07 eV'); yes('6 speed in glass route agrees',abs(right-ev(600e-9))<1e-9)
+o6=dict(A=ev(600e-9,c/1.5),B=ev(600e-9),C=ev(400e-9),D=ev(400e-9/1.5))
+for k,p in zip('ABCD',("'|1.38 eV'","'|2.07 eV'","'|3.11 eV'","'|4.66 eV'")): chk('6 option '+k,o6[k],p)
+one('6',{k:abs(v/right-1)<.03 for k,v in o6.items()},'B')
+# 7
+mmu=me*float(re.search(r'mass of a muon is (\d+) times the mass of an electron',S)[1]); ek=lambda m,p:p*p/(2*m); r7=ek(me,1e-24)/ek(mmu,1e-24); o7=dict(A=1/r7,B=1/math.sqrt(r7),C=math.sqrt(r7),D=r7)
+for k,p in zip('ABCD',("['|0.0048'","'|0.070'","'|14'","'|207']")): chk('7 option '+k,o7[k],p)
+chk('7 mass ratio in the answer',mmu/me,'The muon has |207 times'); chk('7 energy ratio in the answer',r7,'so the electron has |207 times the kinetic energy')
+one('7',{k:abs(v/r7-1)<.03 for k,v in o7.items()},'D')
+# 8, checked against small changes in the quantities themselves
+F=lambda l,m,mu:math.sqrt(m*g/mu)/(2*l); t=1e-4; pl,pm,pmu=map(float,re.search(r'are ([\d.]+)% in the length of the string that vibrates, ([\d.]+)% in the hanging mass and ([\d.]+)% in the mass per unit length',S).groups())
+num=sum(abs(F(*[1+t*p*(i==j) for j in range(3)])/F(1,1,1)-1)/t for i,p in enumerate((pl,pm,pmu)))
+chk('8 tension',pm,'uncertainty in <i>T</i> is |1.6%'); chk('8 total',num,'½ × 4.0 = |3.4%')
+o8=dict(A=pm/2+pmu/2,B=pl+pm/2+pmu/2,C=pl+pm+pmu,D=pl+2*pm+2*pmu)
+for k,p in zip('ABCD',("['|2.8%'","'|3.4%'","'|6.2%'","'|11.8%'")): chk('8 option '+k,o8[k],p)
+one('8',{k:abs(v-num)<.1 for k,v in o8.items()},'B')
+# 9
+A=lambda d:math.pi*d*d/4; x9=(2/A(2))/(1/A(1)); lin=2/2
+o9=dict(A=(lin,lin),B=(lin,x9),C=(x9,lin),D=(x9,x9)); pr=dict(A=(1,1),B=(1,.5),C=(.5,1),D=(.5,.5))
+yes('9 rows as printed',all(abs(p-q)<1e-9 for k in pr for p,q in zip(o9[k],pr[k]))); one('9',{k:v==(.5,.5) for k,v in pr.items()},'D')
+# 10
+share=lambda Rl:1000/(1000+Rl); bright,dark=500,50000; res=('increases' if dark>bright else 'decreases','increases' if share(dark)>share(bright) else 'decreases')
+rows=re.findall(r"\['<b>([A-D])</b>','(increases|decreases)','(increases|decreases)'\]",S); one('10',{k:(a,b)==res for k,a,b in rows},'C')
+# 11
+l11=2*.83/5; f11=c/l11; E11=h*f11
+chk('11b wavelength',l11,'0.83 ÷ 5 = |0.332 m'); chk('11b Hz',f11/1e8,'÷ 0.332 = |9.04e8'); chk('11b GHz',f11/1e9,'Hz = |0.904 GHz'); yes('11b question','Six dark spots in a row cover a distance of 83 cm, measured from the centre of the first spot to the centre of the sixth.' in S)
+chk('11c J',E11/1e-25,'= |5.99e-25 J'); chk('11c eV',E11/e/1e-6,'(1.60e-19) = |3.7e-6 eV'); chk('11c from 0.9 GHz',h*.9e9/e/1e-6,'and |3.7e-6 eV is'); chk('11d factor',12.6/(E11/e)/1e6,'eV is about |3 million'); yes('11d third mark is for the conclusion','and the claim is wrong {M}. (X-rays can ionise' in S)
+# 15
+Ep=h*c/240e-9; ph=4.3*e; K=Ep-ph
+chk('15b photon',Ep/1e-19,'(240e-9) = |8.29e-19 J'); chk('15b phi',ph/1e-19,'4.3 × 1.60e-19 = |6.88e-19 J'); chk('15b Ek',K/1e-19,'6.88e-19 = |1.41e-19 J'); chk('15b accept',K/1e-19,'(accept |1.4e-19 J)')
+chk('15c V',K/e,'= |0.88 V {M}'); chk('15c from 1.4',1.4e-19/e,'= |0.88 V {M}'); chk('15c from 8.3',(8.3e-19-6.88e-19)/e,'= 0.88 V {M} (accept |0.89 V)'); chk('15d',3.2e-9/e/1e10,'{M} = |2.0e10'); chk('15e',2*3.2,'doubles, to |6.4 nA')
+yes('15 plate above work function',Ep>ph); yes('15e assumption','light at the plate doubles. Assume that the same fraction of the photons releases electrons.' in S)
+# 19
+U=3000; Ee=e*U; v=math.sqrt(2*Ee/me); L=h/(me*v); D=2.13e-10; th=math.asin(L/D); rad=.135*math.tan(th)
+chk('19a E',Ee/1e-16,'× 3000 = |4.80e-16 J'); chk('19a v',v/1e7,'<i>v</i> = |3.246e7'); chk('19a p',me*v/1e-23,'3.246e7 = |2.957e-23'); chk('19a lambda',L/1e-11,'(2.957e-23) = |2.242e-11 m'); yes('19a root route',abs(h/math.sqrt(2*me*Ee)/L-1)<1e-9)
+chk('19b sin',L/D,'(2.13e-10) = |0.1053'); chk('19b',math.degrees(th),'<i>θ</i> = |6.04° {M}'); chk('19b from 2.2',math.degrees(math.asin(2.2e-11/D)),'(accept |5.9°'); chk('19c angle used',math.degrees(th),'tan |6.04°'); chk('19c',rad,'6.04° = |0.0143 m'); chk('19c from 2.2',.135*math.tan(math.asin(2.2e-11/D)),'(accept |0.014 or'); chk('19c from 6.0',.135*math.tan(math.radians(6)),'0.014 or |0.0142 m)')
+D2=float(re.search(r'also rows of carbon atoms that are ([\d.e-]+) m apart',S)[1]); t2=math.asin(L/D2); r2=.135*math.tan(t2)
+chk('19d sin',L/D2,'(1.23e-10) = |0.1823'); chk('19d angle',math.degrees(t2),'<i>θ</i> = |10.50° {M}'); chk('19d radius',r2,'tan 10.50° = |0.0250 m'); chk('19d first ring',rad,'figure, which has a radius of |0.0143 m {M}'); yes('19d this ring is larger',r2>rad and r2>.0143 and 'so this ring is larger than the ring in the figure' in S)
+yes('19d range holds 2.2e-11 m and the rounded angle and sine',all(.0245<=x<=.0251 for x in (r2,.135*math.tan(math.asin(2.2e-11/D2)),.135*math.tan(math.radians(10.5)),.135*math.tan(math.asin(.182)))) and '(Accept 0.0245 to 0.0251 m.)' in S)
+yes('19 speeds well below c, 1% at most on the wavelength',1-1/math.sqrt(1+e*U/(2*me*c*c))<.01)
+# 23
+chk('23a',math.degrees(math.asin(1.49/1.51)),'= |80.7°'); yes('23b light can be totally internally reflected at glass to air, at more angles than with cladding',math.degrees(math.asin(1/1.51))<80.7 and 'can also be totally internally reflected at a boundary between glass and air' in S); yes('23b bracket','happens” on its own: the question says that it can happen without cladding' in S); yes('11a wording','travelling in opposite directions, superpose: the wave from the source' in S and '(For the third mark, also accept: at a node the two waves are always in antiphase, so they cancel and the paper is not heated.) The dark spots' in S)
+En=1.2e-3*2.0e-9; Eg=h*c/1.30e-6
+chk('23c in',En/1e-12,'2.0e-9 = |2.4e-12 J'); chk('23c out',.75*En/1e-12,'75% of this reaches the far end: |1.8e-12 J'); chk('23c photon',Eg/1e-19,'(1.30e-6) = |1.53e-19 J'); chk('23c number',.75*En/Eg/1e7,'(1.53e-19) = |1.2e7'); chk('23c number from the printed values',1.8e-12/1.53e-19/1e7,'1.8e-12 ÷ (1.53e-19) = |1.2e7'); chk('23c number from 1.5e-19 J',1.8e-12/1.5e-19/1e7,'= |1.2e7 {M}'); yes('23 stem matches the answer',all(q in S for q in ('links two buildings','air is 1.30 μm','absorbs 25% of')))
+# every printed step again, from the numbers printed in it: a student who types a line into a calculator must get the printed result
+def plain(s):
+    s=re.sub(r'\{fr\(("[^"]*"|1),("[^"]*"|2)\)\}',lambda m:'(('+m[1].strip('"')+')÷('+m[2].strip('"')+'))',s)
+    s=re.sub(r'\{si\("([^"]*)"\)\}',r'',s); s=s.replace('{M}','').replace('2<sup>2</sup>','(2 × 2)'); return re.sub(r'<[^>]+>','',s)
+NUM=r'\d+(?:\.\d+)?(?:e-?\d+)?'
+def val(x):
+    x=re.sub(r'√('+NUM+')',r'√(\1)',x); x=re.sub(r'(tan|sin) ('+NUM+')°',r'math.\1(math.radians(\2))',x)
+    return eval(x.replace('√','math.sqrt').replace('½','.5').replace('×','*').replace('÷','/').replace('−','-').strip())
+def same(name,v,p):
+    global bad
+    m,_,x=p.partition('e'); ok=abs(v/10**int(x or 0)-float(m))<=.5*10**-len(m.partition('.')[2])+1e-9
+    bad+=not ok; print(f'{"ok  " if ok else "DIFF"} printed {name}: gives {v:.5g}, book {p}')
+T=plain(S); seen=0
+for m in re.finditer(r'(?<![\w.])((?:'+NUM+r'|√|½|tan |sin |°|[()×÷+−]| )+?)\s*(?:N m|nm|m|J|V|W)?\s*=\s*(?=('+NUM+'))',T):
+    x=m[1].strip()
+    if not re.search(r'[×÷+−√]',x) or x[0] in '×÷)' : continue
+    while x.count('(')<x.count(')') and x.endswith(')'): x=x[:-1]
+    while x.count(')')<x.count('(') and x.startswith('('): x=x[1:]
+    same(x,val(x),m[2]); seen+=1
+print('printed steps read from the book:',seen)
+def step(name,f,*texts):
+    # each text holds one printed number after |, inputs first and the result last
+    global bad
+    n=[re.findall(NUM,t.split('|')[1])[0] for t in texts]; miss=[t for t in texts if t.replace('|','') not in S]
+    bad+=len(miss); same(name,f(*map(float,n[:-1])),n[-1])
+    if miss: print('DIFF not in book',miss)
+step('1 mass and speed',lambda a,b,d:a/(b*d),'<i>mv</i> = |6.63e-34','÷ (|70 × 10)','(70 × |10)','= |9.5e-37 m')
+step('3 photon energy',lambda l:h*c/(l*1e-9),'wavelength |450 nm','<i>λ</i> = |4.42e-19 J')
+step('3 one in 20',lambda n:n/20,'= |4.52e15 photons','which is |2.26e14')
+step('5 v',lambda a,b:a/b,'<i>F</i> = |1.68 ÷ 1.96','1.68 ÷ |1.96 =','= |0.86 {si("m s^-1")}. A uses')
+step('4 mu',lambda a:a/.8,'<i>μ</i> = |2.4e-3 ÷','= |3.0e-3')
+step('4 f',lambda t,m:math.sqrt(t/m)/(2*.6),'√(|49.05','49.05 ÷ |0.0030)','= |107 Hz')
+step('6 eV',lambda a:a/e,'= |3.315e-19 J','J = |2.07 eV. A')
+step('6 J',lambda a:h*c/(a*1e-9),'400 = |600 nm','= |3.315e-19 J')
+step('11 GHz',lambda a:a/1e9,'= |9.04e8 Hz','Hz = |0.904 GHz')
+step('11 eV',lambda a:a/e,'= |5.99e-25 J','(1.60e-19) = |3.7e-6 eV')
+step('11 factor',lambda a:12.6/a/1e6,'and |3.7e-6 eV is','eV is about |3 million')
+step('15 stopping potential',lambda a,b:a/b,'<sub>s</sub> = |1.41e-19 ÷','1.41e-19 ÷ (|1.60e-19)','= |0.88 V {M}')
+step('15 number',lambda a,b:a/b,'<i>e</i> = |3.2e-9 ÷','3.2e-9 ÷ (|1.60e-19) {M}','{M} = |2.0e10')
+step('19 v',lambda a:math.sqrt(2*a/me),'<sup>2</sup> = |4.80e-16, so','<i>v</i> = |3.246e7')
+step('19 angle',lambda a:math.degrees(math.asin(a)),'(2.13e-10) = |0.1053 {M}','<i>θ</i> = |6.04° {M}')
+step('19 second angle',lambda a:math.degrees(math.asin(a)),'(1.23e-10) = |0.1823 and','<i>θ</i> = |10.50° {M}')
+step('19 second radius',lambda a:.135*math.tan(math.radians(a)),'0.135 × tan |10.50° =','10.50° = |0.0250 m, so')
+step('23 critical angle',lambda a,b:math.degrees(math.asin(a/b)),'= |1.49 ÷ 1.51 {M}','1.49 ÷ |1.51 {M}','<sub>c</sub> = |80.7°')
+step('23 energy left',lambda a:.75*a,'2.0e-9 = |2.4e-12 J','far end: |1.8e-12 J')
+use(12,17,20,24,26)
+h=6.63e-34; c=3.00e8; e=1.60e-19; me=9.11e-31; mp=1.673e-27; mn=1.675e-27; g=9.81
+from math import pi,sin,exp,radians
+inn=lambda v,a,b:a-1e-9<=v<=b+1e-9
+m,c=map(float,re.search(r'lines=\[\((-?[\d.]+),([\d.]+),2,10,C',S).groups()); V=lambda I:m*I+c
+chk('12a emf',V(0),'emf = |24.0 V')
+chk('12a V at 2 A',V(2),'(20.0 − |23.2)'); chk('12a V at 10 A',V(10),'gradient = (|20.0 − 23.2) ÷ (10.0 − 2.0)')
+chk('12a gradient',(V(2)-V(10))/8,'= −|0.40 {si("V A^-1")}'); chk('12a r',(V(2)-V(10))/8,'<i>r</i> = |0.40 Ω'); chk('12a r from one point',(V(0)-V(5))/5,'<i>ε</i> = <i>V</i> + <i>Ir</i> at a point on the line, for example (24.0 − 22.0) ÷ 5.0 = |0.40 Ω')
+yes('12a emf in range',inn(V(0),23.9,24.1) and 'accept 23.9 to 24.1 V' in S)
+yes('12a r in range for ends misread by 0.1 V in total',all(inn((3.2+d)/8,.38,.42) for d in (-.1,0,.1)) and 'accept 0.38 to 0.42 Ω' in S)
+Pu=18*g*.42
+chk('12b V',V(5),'pd at 5.0 A is |22.0 V'); chk('12b input',V(5)*5,'= 22.0 × 5.0 = |110 W'); chk('12b output',Pu,'18 × 9.81 × 0.42 = |74.2 W'); chk('12b efficiency',Pu/(V(5)*5),'74.2 ÷ 110 = |0.67'); chk('12b percent',Pu/(V(5)*5)*100,'or |67% (accept 0.68)')
+yes('12b range for V misread by 0.1',{round(Pu/(5*v),2) for v in (21.9,22,22.1)}=={.67,.68}); chk('12b with emf',Pu/(c*5)*100,'The emf gives |62%')
+chk('12c lost volts',c-V(5),'24.0 − 22.0 = |2.0 V'); chk('12c r route',5*-m,'2.0 V (or 5.0 × 0.40'.replace('2.0','|2.0',1)); chk('12c',(c-V(5))/c*100,'2.0 ÷ 24.0 × 100 = |8.3%')
+chk('12c low end',5*.38/24.1*100,'accept |7.9% to 8.8%'); chk('12c high end',5*.42/23.9*100,'accept 7.9% to |8.8%'); yes('12c range holds the other route at both ends of the emf',all(7.85<=(E-22)/E*100<=8.85 for E in (23.9,24.1))); chk('12c with the terminal pd',2/22*100,'2.0 ÷ 22.0 = |9.1% is wrong')
+T=18*(g+2.5); A=pi*(.4e-3)**2; yes('12d data',all(q in S for q in ('diameter of 0.80 mm','steel is 1.6e9 Pa','upward acceleration of 2.5 {si("m s^-2")}')))
+chk('12d T',T,'18 × (9.81 + 2.5) = |222 N'); chk('12d stress',T/A/1e8,'stress = 222 ÷ (π × (0.40e-3)<sup>2</sup>) = |4.4e8 Pa {M}'); chk('12d stress from 222 N',222/A/1e8,'Pa. |4.4e8 Pa is greater'); chk('12d limit',1.6e9/4/1e8,'1.6e9 ÷ 4 = |4.0e8 Pa'); yes('12d fails when moving off, passes at steady speed',T/A>4e8>18*g/A); chk('12d steady',18*g/A/1e8,'stress is only |3.5e8 Pa')
+
+A=pi*(.025e-3)**2/4; R=4.9e-7*.12/A; R2=4.9e-7*.12*1.0005/(A/1.0005); vg=lambda r:5*r/(r+120)
+chk('17a A',A*1e10,'÷ 4 = |4.91e-10'); chk('17a R',R,'= |119.8 Ω {M}'); chk('17b stress',2e11*5e-4/1e8,'× 5.0e-4 = |1.0e8 Pa'); chk('17b F',2e11*5e-4*3e-4/1e4,'× 3.0e-4 = |3.0e4 N')
+chk('17c factor',R2/R,'1.0005<sup>2</sup> = |1.0010'); chk('17c increase',R2-R,'× 119.8 = |0.120 Ω')
+chk('17d R before',R,'5.00 × |119.786 ÷'); chk('17d R after',R2,'5.00 × |119.906 ÷'); chk('17d before',vg(R),'= |2.49777 V'); chk('17d after',vg(R2),'= |2.49902 V'); d=(vg(R2)-vg(R))*1e3
+chk('17d change',d,'change = |1.25e-3 V'); chk('17d change mV',d,'or |1.25 mV'); yes('17d range, with 120 and 120.12 and with 119.8 and 119.92',all(inn((vg(b)-vg(a))*1e3,1.2,1.3) for a,b in ((R,R2),(120,120.12),(119.8,119.92))) and 'accept 1.2 to 1.3 mV' in S)
+chk('17d share',round(1/d*100,-1),'about |80% of the change'); yes('17d uncertainty in the change is larger than the change',1+1>d and 'its uncertainty (2 mV) is larger' in S); yes('17d the change is slightly more than 1 mV',1<d<1.3 and 'The change is slightly more than 1 mV' in S)
+
+v0,tau=map(float,re.search(r'fr1_v=lambda t:([\d.]+)\*\(1-math\.exp\(-t/([\d.]+)\)\)',S).groups()); v=lambda t:v0*(1-exp(-t/tau)); a0=v0/tau
+s=sum((v(i*8/4000)+v((i+1)*8/4000))/2*8/4000 for i in range(4000)); sq=s/2
+chk('20a gradient',a0,'÷ (4.0 − 0) = |1.5'); yes('20a tangent drawn has the true gradient',f'lines=[({a0},0,0,4.6' in S); yes('20a chord over the first 1.0 s still in range',inn(v(1)/1,1.3,1.7) and 'accept 1.3 to 1.7' in S)
+yes('20a F',round(95*a0,-1)==140 and '95 × 1.5 = 140 N' in S); yes('20a range ends give F in range',inn(95*1.3,120,165) and inn(95*1.7,120,165) and 'accept 120 to 165 N' in S)
+chk('20b squares',sq,'about |13.6 large squares'); chk('20b s',s,'distance = |27 m'); chk('20b low',12.5*2,'accept |25 to 29 m'); chk('20b high',14.5*2,'accept 25 to |29 m'); yes('20b true count in range',inn(sq,12.5,14.5) and 'accept 12.5 to 14.5' in S)
+chk('20c input',5.5*36,'5.5 × 36 = |198 W'); chk('20c useful',.8*198,'0.80 × 198 = |158 W'); chk('20c top speed on the graph',v(24),'top speed is |6.0'); chk('20c F',.8*198/6,'158 ÷ 6.0 = |26 N'); chk('20c F at 5.9',.8*198/5.9,'(accept |27 N)')
+t=7.5*3600/5.5; yes('20d t',round(t,-1)==4910 and '3600 ÷ 5.5 = 4910 s' in S); chk('20d s',6*t/1e4,'6.0 × 4910 = |2.9e4 m'); chk('20d km',6*t/1e3,'or |29 km'); yes('20d range for 5.9 to 6.1',all(inn(round(k*t/1e3),29,30) for k in (5.9,6,6.1)) and 'accept 29 to 30 km' in S)
+
+chk('24a',.5*12*.03,'× 12 × 0.030 {M} = |0.18 J'); low=30/50*10; chk('24b R',low,'× 10 = |6.0 kΩ'); chk('24b V',5*low/10,'5.00 × 6.0 ÷ 10 = |3.00 V')
+par=low*10/(low+10); chk('24c parallel',par,'÷ (6.0 + 10) = |3.75 kΩ'); chk('24c rest',10-low,'other |4.0 kΩ'); chk('24c total',par+10-low,'total resistance = |7.75 kΩ'); chk('24c V',5*par/(par+10-low),'3.75 ÷ 7.75 = |2.42 V'); chk('24c to 2 significant figures',5*par/(par+10-low),'= 2.42 V {M} (accept |2.4 V)')
+k=5*low/10/12; chk('24d V per N',k,'3.00 ÷ 12 = |0.25 V'); chk('24d step',.01/k,'0.01 ÷ 0.25 = |0.040 N {M}'); chk('24d step to 1 significant figure',.01/k,'(accept |0.04 N)'); chk('24d %',.01/k/2*100,'0.040 ÷ 2.0 × 100 = |2.0%')
+top,ht=map(int,re.search(r'<rect x="183" y="(\d+)" width="14" height="(\d+)"',S).groups()); yes('24 figure: contact 30 mm along the 50 mm track','carr(150,164,181,164' in S and (164-top)/ht==.6)
+
+R=2.7e-8*1000/4e-4; I=800; P=I*400e3; W=I**2*R*100
+chk('26a',R,'{M} = |0.0675 Ω'); chk('26b supplied',P/1e8,'× 800 = |3.2e8 W'); chk('26b R',R*100,'100 km = |6.75 Ω'); chk('26b wasted',W/1e6,'× 6.75 = |4.32e6 W'); chk('26b %',W/P*100,'× 100 = |1.35%'); chk('26b % from 0.068',I**2*6.8/P*100,'(accept |1.4%, or'); chk('26b two dp from 0.068',800**2*6.8/(3.2e8)*100,'or |1.36% from 0.068 Ω)'); yes('26b one length of cable',all(q in S for q in ('wasted in one 100 km length of this cable','asks about one 100 km length of cable')))
+M=2.70e3*4e-4*350; chk('26c mass',M,'× 350 = |378 kg'); yes('26c weight',round(M*g,-1)==3710 and '378 × 9.81 = 3710 N' in S); T=M*g/2/sin(radians(6)); chk('26c T',T/1e4,'(2 sin 6.0°) = |1.77e4 N'); chk('26c T from 3710 N',3710/(2*sin(radians(6)))/1e4,'<i>T</i> = 3710 ÷ (2 sin 6.0°) = |1.77e4 N'); chk('26c to 2 significant figures',T/1e4,'(accept |1.8e4 N)'); yes('26 same angle in the text, the caption and both figure labels','8.0°' not in S and S.count("'6.0°'")==1 and all(q in S for q in ('angle of 6.0° with','larger than 6.0°','angle of 6.0° is'))); yes('26d greater angle, smaller tension',M*g/2/sin(radians(10))<T)
+use(13,16,21,25,29,30)
+h=6.63e-34; c=3.00e8; e=1.60e-19; me=9.11e-31; mp=1.673e-27; mn=1.675e-27; g=9.81
+ro=7.80e3; l=.400; d=.95e-3; f=440; A=math.pi*(d/2)**2; mu=ro*A; T=mu*(2*l*f)**2
+chk('13a area',A*1e7,'÷ 4 = |7.09e-7'); chk('13a mu',mu*1e3,'7.09e-7 = |5.53e-3'); yes('13a stated value',round(mu*1e3,1)==5.5)
+chk('13b T',T,'{M} = |685 N {M}'); yes('13b range with 5.5e-3 and 5.53e-3',all(680<=x*(2*l*f)**2<=690 for x in (5.5e-3,5.53e-3)))
+s0=2.0e9/2; lmax=math.sqrt(s0*A/mu)/(2*f); chk('13c stress',s0/1e9,'2.0e9 ÷ 2 = |1.0e9 Pa'); chk('13c tension',s0*A,'× 7.09e-7 = |709 N {M}'); chk('13c length',lmax,'(2 × 440) = |0.407 m'); chk('13c length to 2 significant figures',lmax,'0.407 m {M} (accept 0.406 to 0.409 m, or |0.41 m to 2 significant figures)'); yes('13c accepted range covers the rounded routes',all(.406<=round(x,3)<=.409 for x in (math.sqrt(709/5.5e-3)/880,math.sqrt(710/5.53e-3)/880,math.sqrt(709/5.53e-3)/880,math.sqrt(1.0e9/7.8e3)/880,math.sqrt(1.0e9*7.1e-7/5.5e-3)/880)))
+yes('13c stress ÷ density gives the same length',round(math.sqrt(1.0e9/7.80e3)/(2*440),3)==.407 and 'stress ÷ density = 1.0e9 ÷ (7.80e3), which' in S); yes('13c from the stated 5.5e-3',round(math.sqrt(709/5.5e-3)/(2*440),2)==.41)
+yes('13c the string at 440 Hz is just inside the limit',.95e9<T/A<1.0e9 and l<lmax and 'The 0.400 m string in this question is just inside the limit.' in S); yes('13c question',all(q in S for q in ('reaches 2.0e9 Pa. A piano maker','above half of this value','first harmonic of 440 Hz.')))
+chk('13d stress',T/A/1e8,'(7.09e-7) = |9.66e8 Pa {M}'); st=T/A/2.0e11; chk('13d strain',st*1e3,'(2.0e11) = |4.83e-3 {M}'); chk('13d extension',st*l*1e3,'× 0.400 = |1.9e-3 m'); chk('13d mm',st*l*1e3,'(|1.9 mm)')
+yes('13d range',all(1.85<=x*(2*l*f)**2/A/2.0e11*l*1e3<=2.05 for x in (5.5e-3,5.53e-3))); chk('13d effect of stretched length %',(1-1/(1+st))*100,'changes the answer by only |0.5%')
+v=math.sqrt(2*g*.30); t=math.sqrt(2*.60/g); th=math.degrees(math.asin(1/1.33))
+chk('16a v',v,'× 0.30) = |2.43 '); chk('16b t',t,'; <i>t</i> = |0.350 s'); chk('16b x',v*t,'2.43 × 0.350 = |0.85 m'); yes('16b range',all(.84<=round(a*b,2)<=.86 for a in (2.4,2.43,v) for b in (.35,t)))
+chk('16c critical angle',th,'<sub>c</sub> = |48.8° {M}'); chk('16c conclusion',th,'the critical angle, |48.8°'); yes('16c 74 is greater',74>th)
+I=15e-3; V=30e3; E=e*V
+chk('21a',I/e/1e16,'(1.60e-19) {M} = |9.4e16 {M}'); chk('21b power',I*V,'30e3 = |450 W'); chk('21b energy',.99*I*V*60/1e4,'450 × 60 = |2.7e4 J'); chk('21b kJ',.99*I*V*60/1e3,'J (|27 kJ)')
+chk('21c energy',E*1e15,'× 30e3 = |4.8e-15 J'); chk('21c wavelength',h*c/E*1e11,'(4.8e-15) = |4.1e-11 m {M}')
+lam=5.0e-11; gd=1e-3/600; chk('21d d',gd*1e6,'(600e3) = |1.67e-6 m'); chk('21d sin',lam/gd*1e5,'(1.67e-6) = |3.0e-5'); chk('21d angle',math.degrees(math.asin(lam/gd)),'<i>θ</i> = |0.0017°')
+chk('21d spacing ÷ wavelength',2.8e-10/lam,'only about |6 times'); chk('21d crystal angle',math.degrees(math.asin(lam/2.8e-10)),'would be at |10°'); yes('21d the tube can produce this wavelength',lam>h*c/E)
+ts=[0,.100,.200,.300]; book=[float(x) for x in re.search(r"to return / ms','([\d.]+)','([\d.]+)','([\d.]+)','([\d.]+)'",S).groups()]
+true=[round(2*(.152+g*x*x/2)/346*1e3,2) for x in ts]; yes(f'25 table is a fall at 9.81 from 0.152 m with sound at 346: {true}',true==book)
+D=[340*x*1e-3/2 for x in book]; F=[x-D[0] for x in D]; a=[2*F[i]/ts[i]**2 for i in (1,2,3)]; am=sum(a)/3
+chk('25a',D[0],'e-3 = |0.1496 m'); chk('25a rounded',D[0],'or |0.150 m')
+for i,s in enumerate(['three times: |0.1972, 0.3417 and 0.5831','0.1972, |0.3417 and 0.5831','0.1972, 0.3417 and |0.5831'],1): chk(f'25b distance {i}',D[i],s)
+for i,s in enumerate(['fallen: |0.0476, 0.1921 and 0.4335','0.0476, |0.1921 and 0.4335','0.0476, 0.1921 and |0.4335'],1): chk(f'25b fall {i}',F[i],s)
+for i,s in enumerate(['= |9.5, 9.6 and 9.6 ','= 9.5, |9.6 and 9.6 ','= 9.5, 9.6 and |9.6 ']): chk(f'25b a {i+1}',a[i],s)
+chk('25b mean',am,'mean = |9.6 '); chk('25b first fall in the note',F[1],'fallen is only |0.0476 m')
+def slope(X,Y): mx=sum(X)/len(X); my=sum(Y)/len(Y); return sum((p-mx)*(q-my) for p,q in zip(X,Y))/sum((p-mx)**2 for p in X)
+def by(n): R=[round(x,n) for x in D]; return sum(2*(R[i]-R[0])/ts[i]**2 for i in (1,2,3))/3
+alt=dict(gradient=2*slope([x*x for x in ts],F),two_dp=by(2),three_dp=by(3)); print('     other routes',{k:round(x,2) for k,x in alt.items()}); yes('25b range',all(9.4<=x<=9.8 for x in alt.values()))
+yes('25b values agree to within about 1%',[round(x,3) for x in a]==[9.52,9.605,9.633] and 1.0<=(max(a)-min(a))/am*100<=1.3 and 'These agree to within about 1%, so the data are consistent with a constant acceleration {M}' in S); yes('25b graph is a straight line through the origin',abs(sum(F)/4-slope([x*x for x in ts],F)*sum(x*x for x in ts)/4)<.001)
+yes('25 times all have three decimal places',"'0.000','0.100','0.200','0.300'" in S)
+yes('25b rounding changes the first fall by a few per cent',2<340*.005e-3/2*2/F[1]*100<5)
+chk('25c factor',346/340,'346 ÷ 340 = |1.018'); chk('25c %',(1-340/346)*100,'small by 6 ÷ 346 × 100 = |1.7%'); chk('25c other %',(346/340-1)*100,'(Accept |1.8%, and'); chk('25c corrected',am*346/340,'9.6 × 1.018 = |9.8 ')
+chk('30 diameter %',.01/.25*100,'0.01 mm is |4.0%'); chk('30 density %',2*.01/.25*100,'which gives |8.0%'); chk('30 length %',.001/1*100,'only about |0.1%'); yes('30 warm-up time','for about 20 minutes first' in S); yes('30 zero error and gradient','Subtract any zero error' in S and 'Find the gradient from a large triangle on the line of best fit.' in S); yes('30 clamp stand in the list and in the answer','a clamp stand fixed to the bench, a vibration generator' in S and 'wire to the clamp stand.' in S and 'clamped stand' not in S); yes('27 stem','One end of the wire is clamped to a bench.' in SRC_Q[27])
+l,mu,d=1.0,5.6e-4,.30e-3; G=slope([5,10,20,30],[(math.sqrt(x/mu)/(2*l))**2 for x in (5,10,20,30)]); m2=1/(4*l*l*G); yes('30 gradient route returns the density',abs(4*m2/(math.pi*d*d)-mu/(math.pi*d*d/4))<1e-6)
+G=slope([math.sqrt(x) for x in (5,10,20,30)],[math.sqrt(x/mu)/(2*l) for x in (5,10,20,30)]); yes('30 other gradient',abs(G-1/(2*l*math.sqrt(mu)))<1e-9)
+Tk=20; ls=(.5,.7,.9,1.1); G=slope([1/x for x in ls],[math.sqrt(Tk/mu)/(2*x) for x in ls]); yes('30 gradient against 1/l',abs(G-.5*math.sqrt(Tk/mu))<1e-9 and abs(Tk/(4*G**2)-mu)<1e-12 and '<i>T</i> ÷ (4 × gradient<sup>2</sup>)' in S)
+# the printed chain: each step worked out again from the numbers printed in that step
+P=re.sub(r'\{fr\(f?"([^"]*)",f?"([^"]*)"\)\}',r'((\1)/(\2))',S)
+P=P.replace('{M}','').replace('<sup>2</sup>','**2'); P=re.sub(' +',' ',P)
+def ev(x): return eval(re.sub(r'(?<=[\d)]) *(?=\(|√)','*',x).replace('×','*').replace('÷','/').replace('√','math.sqrt').replace('π','math.pi').strip())
+def same(v,s):
+    m,_,p=s.partition('e'); dp=len(m.split('.')[1]) if '.' in m else 0
+    return abs(v/10**int(p or 0)-float(m))<=.5*10**-dp+1e-9
+seen=[]; ans=P.split("fr1_ch(")
+for i,t in enumerate(ans[1:]):
+    t=t.split('\nqn=')[0]
+    for m in re.finditer(r'(?=((?<![\w.])[\dπ√(][\d.e×÷π√()*/ -]*?) = (\d[\d.]*(?:e-?\d+)?))',t):
+        x,r=m[1].strip(),m[2].rstrip('.')
+        if not re.search('[×÷√/]',x) or any(x in s and r==q for s,q in seen): continue
+        try: v=ev(x)
+        except SyntaxError: continue
+        seen.append((x,r)); ok=same(v,r); bad+=not ok; print(f'{"ok  " if ok else "DIFF"} printed step: {x} = {r}, gives {v:.5g}')
+yes(f'number of printed steps found: {len(seen)}',len(seen)==22)
+def step(name,v,s,text): yes(f'{name}: {s} from the printed numbers, gives {v:.5g}',same(v,s) and s in text and text in S)
+step('13c tension',1.0e9*7.09e-7,'709','1.0e9 × 7.09e-7 = 709 N'); step('13c length',math.sqrt(709/5.53e-3)/(2*440),'0.407','√(709 ÷ (5.53e-3)) ÷ (2 × 440) = 0.407 m'); step('13c rounded length',.407,'0.41','or 0.41 m to 2 significant figures)'); step('16b time',math.sqrt(2*.60/9.81),'0.350','<i>t</i> = 0.350 s'); step('16c angle',math.degrees(math.asin(1.00/1.33)),'48.8','<sub>c</sub> = 48.8°')
+step('21a charge',15e-3,'15e-3','each second = 15e-3 C'); step('21b kJ',2.7e4/1e3,'27','2.7e4 J (27 kJ)'); step('21d angle',math.degrees(math.asin(3.0e-5)),'0.0017','3.0e-5 and <i>θ</i> = 0.0017°'); step('21d ratio',2.8e-10/5.0e-11,'6','only about 6 times'); step('21d crystal',math.degrees(math.asin(5.0e-11/2.8e-10)),'10','would be at 10°')
+T3='0.1972, 0.3417 and 0.5831 m'; F3='0.0476, 0.1921 and 0.4335 m'; A3='= 9.5, 9.6 and 9.6 '
+for i,(e_,d_,f_,a_) in enumerate(zip((1.16,2.01,3.43),('0.1972','0.3417','0.5831'),('0.0476','0.1921','0.4335'),('9.5','9.6','9.6'))):
+    step(f'25b distance {i+1}',340*e_*1e-3/2,d_,T3); step(f'25b fall {i+1}',float(d_)-.1496,f_,F3); step(f'25b acceleration {i+1}',2*float(f_)/(.1*(i+1))**2,a_,A3)
+step('25b agreement',(9.6-9.5)/((9.5+9.6+9.6)/3)*100,'1','agree to within about 1%'); step('25b mean',(9.5+9.6+9.6)/3,'9.6','mean = 9.6 '); step('13d stretched length',(1-1/(1+4.83e-3))*100,'0.5','by only 0.5%'); step('13d mm',1.9,'1.9','(1.9 mm)'); step('30 density',2*4.0,'8.0','is 4.0%, which gives 8.0% in the density'); step('30 diameter',.01/.25*100,'4.0','0.25 mm, ±0.01 mm is 4.0%'); step('25c other',6/340*100,'1.8','(Accept 1.8%, and accept your value from part <b>b</b> × 1.018.)')
+use(14,18,22,27,28)
+h=6.63e-34; c=3.00e8; e=1.60e-19; me=9.11e-31; mp=1.673e-27; mn=1.675e-27; g=9.81
+# question 14
+ma=2*mp+2*mn; nq=[(int(a),int(z)) for a,z in re.findall(r'\{nuc\((\d+),(\d+),"(?:Cm|Pu|α)"\)\}',SRC_Q[14])]; (Ac,Zc),(Ap,Zp),(Aa,Za)=nq; mPu=Zp*mp+(Ap-Zp)*mn; EA=float(re.search(r'energy of the alpha particle is ([\d.]+)&nbsp;MeV',SRC_Q[14])[1])
+yes('14a A and Z balance',Ac==Ap+Aa and Zc==Zp+Za and (Aa,Za)==(4,2) and f'curium-{Ac} (Cm, proton number {Zc})' in S and f'({Zp} × 1.673e-27) + ({Ap-Zp} × 1.675e-27)' in S)
+chk('14b mass',ma*1e27,'(2 × 1.675e-27) = |6.696e-27')
+chk('14b energy',EA*1.6,'5.80 × 1.60e-13 = |9.28e-13')
+pa=math.sqrt(2*ma*EA*1.6e-13); chk('14b momentum',pa*1e19,'× 9.28e-13) = |1.115e-19'); yes('14b shows about 1.1e-19',round(pa*1e19,1)==1.1 and 'alpha particle is about 1.1e-19' in S)
+va=pa/ma; chk('14b speed',va/1e7,'<i>m</i>) = |1.665e7'); yes('14b speed route gives the same momentum',round(6.696e-27*1.665e7*1e19,3)==1.115); yes('14b well below c',va/c<.06)
+chk('14c mass of Pu',mPu*1e25,'(146 × 1.675e-27) = |4.02e-25')
+vP=pa/mPu; chk('14c speed',vP/1e5,'÷ (4.02e-25) = |2.77e5'); chk('14c speed from 1.1e-19',1.1e-19/mPu/1e5,'gives |2.74e5')
+m67=1.67e-27; yes('14c accepted range holds the rounded momenta, 1.67e-27 per nucleon and the accepted masses',all(2.7e5<=x<=2.8e5 for x in [vP,1.1e-19/4.02e-25,1.11e-19/4.02e-25,math.sqrt(2*4*m67*EA*1.6e-13)/(Ap*m67)]+[math.sqrt(2*x*EA*1.6e-13)/mPu for x in (6.64e-27,6.70e-27)]) and '(Accept 2.7e5 to 2.8e5 ' in S and '(accept 6.64e-27 to 6.70e-27 kg)' in S)
+EP=pa**2/(2*mPu); chk('14d energy of Pu',EP*1e14,'(2 × 4.02e-25) = |1.55e-14'); chk('14d in MeV',EP/1.6e-13,'J = |0.097 MeV')
+chk('14d total',EA+EP/1.6e-13,'5.80 + 0.097 = |5.90 MeV'); chk('14d total to 2 significant figures',EA+EP/1.6e-13,'(accept |5.9 MeV, or'); chk('14d energy of Pu from 1.1e-19',(1.1e-19)**2/(2*4.02e-25)/1.6e-13,'or |0.094 MeV and 5.89 MeV from the rounded 1.1e-19'); chk('14d total from 1.1e-19',5.80+(1.1e-19)**2/(2*4.02e-25)/1.6e-13,'0.094 MeV and |5.89 MeV from'); yes('14d total from the accepted speeds',all(round(5.80+.5*4.02e-25*q**2/1.6e-13,2) in (5.89,5.90) for q in (2.7e5,2.74e5,2.77e5,2.78e5,2.8e5))); chk('14d ratio route',EA*ma/mPu,'5.80 × 6.696e-27 ÷ (4.02e-25) = |0.097 MeV')
+yes('14d same total from both other routes',all(round(5.80+x,2)==5.90 for x in (.5*4.02e-25*2.77e5**2/1.6e-13,5.80*6.696e-27/4.02e-25)))
+# question 18, charge, baryon number and strangeness of p, antiproton, pi+ and pi-
+bef,aft=[(1,1,0),(-1,-1,0)],[(1,0,0),(-1,0,0)]; yes('18a charge, baryon number and strangeness are 0 before and after',[sum(x) for x in zip(*bef)]==[sum(x) for x in zip(*aft)]==[0,0,0])
+yes('18 stem and marks of answer a',all(q in S for q in ('An antiproton is brought almost to rest in liquid hydrogen, where it annihilates with a proton. Both particles are effectively at rest.','so it is conserved, as the strong interaction requires {M}. (All four particles are hadrons','(Also accept for the second mark: they have the same mass and the same kinetic energy, so they have the same speed.)')) and SRC_Q[18].count('{M}')==8 and 'curium-244' in SRC_Q[14] and 'Some space probes analyse rocks' in SRC_Q[14])
+yes('18 equation and answer a',all(q in S for q in ('p + {ab("p")} → π<sup>+</sup> + π<sup>−</sup>','Charge: (+1) + (−1) = 0 before and (+1) + (−1) = 0 after','Baryon number: (+1) + (−1) = 0 before. Pions are mesons, so it is 0 + 0 = 0 after')))
+dE=2*938.257-2*139.576; chk('18b decrease',dE,'(2 × 938.257) − (2 × 139.576) = |1597.36 MeV'); chk('18b one pion',dE/2,'1597.36 ÷ 2 = |798.7 MeV'); chk('18b in J',dE/2*1.6e-13*1e10,'798.7 × 1.60e-13 = |1.28e-10')
+# question 22
+mK=36*mp+48*mn; chk('22a mass',mK*1e25,'(48 × 1.675e-27) = |1.406e-25'); chk('22a specific charge',e/mK/1e6,'÷ (1.406e-25) = |1.14e6')
+chk('22b energy',e*1500*1e16,'1.60e-19 × 1500 = |2.40e-16'); vK=math.sqrt(2*e*1500/mK); chk('22b speed',vK/1e4,'÷ (1.406e-25)) = |5.84e4')
+yes('22b shows about 5.8e4, well below c',round(vK/1e4,1)==5.8 and vK/c<.001)
+n=2.4/e; chk('22c ions each second',n/1e19,'2.4 ÷ (1.60e-19) = |1.5e19'); chk('22c momentum',mK*vK*1e21,'× 5.84e4 = |8.2e-21'); F=n*mK*vK; chk('22c force',F,'× 8.2e-21 = |0.123 N'); chk('22c mass each second',n*mK*1e6,'1.5e19 × 1.406e-25 = |2.11e-6 '); chk('22c force from the mass each second',n*mK*vK,'2.11e-6 × 5.84e4 = |0.123 N')
+t=1400*60/F; chk('22e force used',F,'1400 × 60 ÷ |0.123'); chk('22e time',t/1e5,'÷ 0.123 = |6.8e5'); chk('22e days',t/86400,'(24 × 3600) = |7.9 days')
+yes('22e accepted range',all(7.85<=1400*60/f/86400<=8.15 for f in (F,.12,.123,n*mK*5.8e4)))
+# question 27
+def lsq(P):
+    k=len(P); mx=sum(p[0] for p in P)/k; my=sum(p[1] for p in P)/k
+    m=sum((x-mx)*(y-my) for x,y in P)/sum((x-mx)**2 for x,_ in P); return m,my-m*mx
+row=lambda head: [float(v) for v in re.findall(r"'([\d.]+)'",S.split("['"+head+"'")[1].split(']')[0])]
+r=row('micrometer reading / mm'); d=(sum(r)/5-.02)*1e-3
+chk('27a mean reading',sum(r)/5,'Mean reading = |0.290 mm'); chk('27a diameter',d*1e3,'0.290 − 0.02 = |0.27 mm'); chk('27a uncertainty',(max(r)-min(r))/2,'(0.30 − 0.28) ÷ 2 = ±|0.01 mm')
+W=[tuple(map(float,p)) for p in re.findall(r'\(([\d.]+),([\d.]+)\)',S.split('fr1_wire=[')[1].split(']')[0])]
+yes('27b points quoted are in the table',(1.47,6.0) in W and (2.78,12.0) in W)
+m,k=lsq(W); g1=(13-1.6)/(3-.5)
+chk('27c gradient',g1,'(3.00 − 0.50) = |4.56 '); chk('27c in N per m',g1,'= |4.56e3 '+'{si("N m^-1")}')
+yes('27c least squares line inside the accepted range',4.45<=m<=4.70); print('     least squares',round(m,3),round(k,3))
+yes('27c the printed line passes within 0.65 of a small square of every point',all(min(abs(1.6+g1*(x-.5)-y)/.2,abs((y-1.6)/g1+.5-x)/.05)<=.65 for x,y in W))
+yes('27c a line forced through the origin falls outside the range',not 4.45<=sum(x*y for x,y in W)/sum(x*x for x,_ in W)<=4.70)
+A=math.pi*d*d/4; chk('27d area',A*1e8,'<sup>2</sup> ÷ 4 = |5.73e-8'); E=g1*1e3*2/A; chk('27d Young modulus',E/1e11,'× 2.000 ÷ (5.73e-8) {M} = |1.59e11')
+lo,hi=(q*1e3*2/A/1e11 for q in (4.45,4.70)); yes('27d range of E holds both ends of the gradient range',1.55<=round(lo,2) and round(hi,2)<=1.65)
+pd=.01/.27*100; chk('27e diameter',pd,'0.27 × 100 = |3.70%'); chk('27e doubled',2*pd,'is squared = |7.4%'); pE=2*pd+1.5; chk('27e total',pE,'7.4 + 1.5 = |8.9%'); yes('27e question','uncertainty in the gradient is 1.5%' in S)
+R=1.92/.150; chk('27f R',R,'1.92 ÷ 0.150 = |12.8 Ω'); rho=R*A/1.5; chk('27f resistivity',rho*1e7,'÷ 1.500 = |4.89e-7')
+chk('27g spread of E',E/1e11*pE/100,'8.9% of 1.59e11 is |0.14e11'); chk('27g low E',E/1e11*(1-pE/100),'is between |1.45e11'); chk('27g high E',E/1e11*(1+pE/100),'and |1.73e11')
+chk('27g low resistivity',4.89-rho*1e7*2*pd/100,'it is between |4.53e-7'); chk('27g high resistivity',4.89+rho*1e7*2*pd/100,'and |5.25e-7')
+Y=dict(zip('123',row('Young modulus / 10<sup>11</sup> Pa'))); Z=dict(zip('123',row('resistivity / 10<sup>−7</sup> Ω m')))
+fits=lambda E0:[a for a in '123' if abs(Y[a]-E0)<=E0*pE/100 and abs(Z[a]-rho*1e7)<=rho*1e7*2*pd/100]
+for E0 in (1.55,lo,E/1e11,hi,1.65): one(f'27g alloy with E = {E0:.3f}',{a:a in fits(E0) for a in '123'},'3')
+yes('27g alloy 3 for every accepted Young modulus',all(fits(1.55+i/1000)==['3'] for i in range(101)))
+yes('27g table and letters',Y=={'1':1.24,'2':1.57,'3':1.62} and Z=={'1':4.7,'2':3.3,'3':4.9} and "['alloy','1','2','3']" in S and not re.search(r'\b[XYZPQ]\b',SRC_Q[27]) and all(q in S for q in ('rules out alloy 1 but not alloy 2 or alloy 3 {M}','rules out alloy 2, so the wire is made of alloy 3 {M}','alloys 2 and 3 have similar Young moduli, and alloys 1 and 3 have similar resistivities')))
+yes('27g each property alone leaves two alloys',[a for a in '123' if 1.45<=Y[a]<=1.73]==['2','3'] and [a for a in '123' if 4.53<=Z[a]<=5.25]==['1','3']); yes('27g less than 1% below alloy 3, from the data and from 4.89',all(0<(1-x/Z['3'])*100<1 for x in (rho*1e7,4.89)) and '4.89e-7 Ω m is less than 1% below the value for alloy 3' in S); chk('27g above alloy 2 %',(rho*1e7/Z['2']-1)*100,'alloy 3 but |48% above the value for alloy 2'); chk('27g above alloy 2 % from 4.89',(4.89/Z['2']-1)*100,'but |48% above'); yes('27 kinks, not bends',SRC_Q[27].count('kinks')==3 and 'bend' not in SRC_Q[27])
+# question 28
+lam=row('<i>λ</i> / nm'); x=row('<i>x</i> / mm'); sn=[math.sin(math.atan(q/2000/.5)) for q in x]
+yes('28 printed sines follow from x',[f'{q:.3f}' for i,q in enumerate(sn) if i!=2]==['0.237','0.267','0.352','0.374'])
+G=[tuple(map(float,p)) for p in re.findall(r'\(([\d.]+),([\d.]+)\)',S.split('fr1_sin=[')[1].split(']')[0])]
+yes('28 plotted points match the table',G==[(a,round(b,3)) for a,b in zip(lam,sn)])
+chk('28b tan',.320/2/.5,'÷ 0.500 = |0.320 '); chk('28b angle',math.degrees(math.atan(.32)),'<i>θ</i> = |17.74°'); chk('28b sine',sn[2],'<i>θ</i> = |0.305 {M} (accept 0.304)<br>'); chk('28b sine from 17.7°',math.sin(math.radians(17.7)),'(accept |0.304)')
+g2=(.383-.236)/250e-9; chk('28c gradient',g2/1e5,'(250e-9) = |5.88e5'); m,k=lsq(G)
+yes('28c least squares line and printed line inside the accepted range',all(5.70<=q<=6.20 for q in (m*1e4,g2/1e5)) and 'accept 5.70e5 to 6.20e5 {si("m^-1")}, or 5.70e-4 to 6.20e-4 {si("nm^-1")})' in S); yes('28c least squares line read to half a small square at each end',all(5.70<=m*1e4+q<=6.20 for q in (-.005/250*1e4,.005/250*1e4))); print('     least squares',round(m*1e4,3),round(k,4))
+yes('28c the printed line passes within half a small square of every point',all(abs(.236+.147/250*(a-400)-b)/.005<=.5 for a,b in G))
+N=g2/2; chk('28d lines per metre',N/1e5,'5.88e5 ÷ 2 = |2.94e5'); chk('28d per mm',N/1000,'which is |294 lines per mm')
+GR=[5.70e5+100*i for i in range(501)]
+yes('28d range',all(285<=q/2000<=310 for q in GR) and 'accept 285 to 310)' in S)
+chk('28e spacing',1/N/1e-6,'1 ÷ (2.94e5) = |3.40e-6 m {M}'); chk('28e uncertainty',.04/N/1e-6,'4.0% of 3.40e-6 is |0.14e-6 m'); yes('28e result','<i>d</i> = (3.40 ± 0.14)e-6 m {M}' in S and '(3.4 ± 0.1)e-6 m' in S)
+yes('28e every accepted gradient gives a spacing and an uncertainty in the printed ranges',all(3.23<=round(2e6/q,2)<=3.51 and .13<=round(.08e6/q,2)<=.14 and round(.08e6/q,1)==.1 for q in GR) and 'Accept 3.23e-6 to 3.51e-6 m, with 4.0% of your value: ±0.13e-6 or ±0.14e-6 m' in S and '2 significant figures with ±0.1e-6 m, for example (3.4 ± 0.1)e-6 m' in S)
+yes('28 no label and no list of gratings',all(q not in SRC_Q[28] for q in ('label','gratings with','Deduce which')) and 'wants to find the number of lines per mm of a diffraction grating' in SRC_Q[28] and 'centres of adjacent slits' in SRC_Q[28])
+s3=math.sin(math.radians(38.9/2)); chk('28f angle',38.9/2,'38.9 ÷ 2 = |19.45°'); chk('28f sine',s3,'sin <i>θ</i> = |0.333,')
+L=400+(s3-.236)/(.147/250); chk('28f wavelength',L,'<i>λ</i> = |565 nm')
+LR=[.333/q*1e9 for q in GR]; yes('28f both routes, every gradient and a spacing to 2 significant figures inside 532 to 585',all(532<=q<=585 for q in [L,(s3-k)/m,s3/2/N*1e9]+LR+[q*1e-6*s3/2*1e9 for q in (3.2,3.3,3.4,3.5)]) and 'accept 532 to 585 nm' in S)
+EJ=h*c/565e-9; chk('28f in J',EJ*1e19,'÷ (565e-9) = |3.52e-19'); chk('28f in eV',EJ/e,'÷ (1.60e-19) = |2.20 eV')
+yes('28f range in eV',all(2.12<=h*c/(q*1e-9)/e<=2.34 for q in LR+[532.5,585]+[q*1e-6*s3/2*1e9 for q in (3.2,3.3,3.4,3.5)]) and 'accept 2.12 to 2.34 eV' in S); yes('28f lamp light also meets the grating normally','gas discharge lamp, which also meets the grating normally. For one colour' in S)
+lv=[0]+[-float(q) for q in re.findall(r"\('−([\d.]+)',\d+\)",S)]; gaps={(a,b):a-b for a in lv for b in lv if a>b}
+yes('28g only one pair of levels fits anywhere in the range',len(lv)==6 and [p for p,q in gaps.items() if 2.12<=q<=2.34]==[(-2.9,-5.1)] and all(min(gaps,key=lambda p:abs(gaps[p]-h*c/(q*1e-9)/e))==(-2.9,-5.1) for q in LR)); chk('28g gap',-2.9+5.1,'(−5.10) = |2.20 eV')
+print('     other gaps',sorted(round(q,2) for q in gaps.values()))
+# printed chain: each printed step worked out again from the numbers printed in that step
+def pr(name,calc,shown):
+    global bad
+    man,_,p=shown.partition('e'); dp=len(man.partition('.')[2]); v=calc/10**int(p or 0)
+    ok=abs(v-float(man))<=.5*10**-dp+1e-9; bad+=not ok; print(f'{"ok  " if ok else "DIFF"} printed {name}: {v:.5g}, book {shown}')
+T=[re.sub(r"<b>[a-g]</b>",'; ',a.split("',True)")[0].split('qn=')[0]) for a in S.split("fr1_ch(")[1:]]
+num=r'\d+(?:\.\d+)?(?:e-?\d+)?'; steps=0
+for name,a in zip((14,18,22,27,28),T[1:]):
+    a=re.sub(r'<sup> ?2</sup>','**2',a).replace('{M}',' '); a=re.sub(r'<[^>]+>|\{[^}]*\}','',a)
+    a=a.replace('×','*').replace('÷','/').replace('−','-').replace('½','0.5')
+    for x,v in re.findall(rf'(?<![\w.%])(?<!/ )((?:√|π|\(|-?\d)[\d.e+\-*/()√π ]*?[*/+\-)][\d.e+\-*/()√π ]*?) *= *±?({num})(?![\d.])',a):
+        if x.count('(')!=x.count(')') or not re.search(r'[*/+]| - ',x): print('     left to an explicit check:',name,x,'=',v); continue
+        steps+=1; pr(f'{name}  {x}',eval(re.sub(r'√\(','math.sqrt(',x).replace('π','math.pi')),v)
+    for q,b,v in re.findall(rf'({num})% of ({num}) is ({num})',a): steps+=1; pr(f'{name}  {q}% of {b}',float(q)*float(b)/100,v)
+print('     printed steps read from the answers:',steps)
+def shows(*t): yes('printed text is in the book: '+' ... '.join(t),all(q in S for q in t))
+shows('</sub> = 1.115e-19 {M}','= 4.02e-25 kg, so','</sub> = 1.115e-19 ÷ (4.02e-25) = 2.77e5'); pr('14c speed',1.115e-19/4.02e-25,'2.77e5'); pr('14c speed from 1.1e-19',1.1e-19/4.02e-25,'2.74e5')
+pr('14b speed',math.sqrt(2*9.28e-13/6.696e-27),'1.665e7'); pr('14b momentum from the speed',6.696e-27*1.665e7,'1.115e-19')
+shows('= 1.55e-14 J = 0.097 MeV'); pr('14d in MeV',1.55e-14/1.6e-13,'0.097')
+shows('= 6.8e5 s {M}; ÷ (24 × 3600) = 7.9 days'); pr('22e days',6.8e5/(24*3600),'7.9')
+shows('= 3.70%, doubled because <i>d</i> is squared = 7.4%'); pr('27e doubled',2*3.70,'7.4')
+shows('1.59e11 is 0.14e11, so the Young modulus is between 1.45e11 and 1.73e11'); pr('27g low E',1.59-.14,'1.45'); pr('27g high E',1.59+.14,'1.73')
+shows('4.89e-7 is 0.36e-7, so it is between 4.53e-7 and 5.25e-7'); pr('27g low resistivity',4.89-.36,'4.53'); pr('27g high resistivity',4.89+.36,'5.25')
+pr('27d low end',4.45e3*2/5.73e-8,'1.55e11'); yes('27d high end inside the range',4.70e3*2/5.73e-8<=1.65e11)
+shows('= 0.320 {M}; <i>θ</i> = 17.74°, so sin <i>θ</i> = 0.305 {M}'); pr('28b angle',math.degrees(math.atan(.320)),'17.74'); pr('28b sine',math.sin(math.radians(17.74)),'0.305')
+pr('28e spacing',1/2.94e5/1e-6,'3.40'); pr('28e uncertainty',.04*3.40,'0.14'); pr('28d low end',5.70e5/2/1000,'285'); pr('28d high end',6.20e5/2/1000,'310'); pr('28e high end',1/285e3/1e-6,'3.51'); pr('28e low end',1/310e3/1e-6,'3.23'); pr('28e uncertainty at the high end',.04*3.51,'0.14'); pr('28e uncertainty at the low end',.04*3.23,'0.13')
+shows('= 19.45° and sin <i>θ</i> = 0.333, so from the line <i>λ</i> = 565 nm'); pr('28f sine',math.sin(math.radians(19.45)),'0.333'); pr('28f wavelength',(400e-9+(.333-.236)/5.88e5)*1e9,'565')
+shows('= 3.52e-19 J {M}; ÷ (1.60e-19) = 2.20 eV'); pr('28f in eV',3.52e-19/1.6e-19,'2.20')
+print('differences in this section:', bad); total += bad
+
+
 print('\ntotal differences:', total)
 raise SystemExit(1 if total else 0)
