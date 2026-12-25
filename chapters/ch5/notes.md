@@ -61,6 +61,7 @@ Checks:
 - Three independent checkers read every changed sentence against the questions, `papers.md` and the specification, and one of them also worked through the mixed exercise and the checklist against the trimmed text. None found anything to restore.
 - Before those checks the lead restored three things the first pass had cut or reworded: the table of typical resistivities (5.3), the two sentences on why an LDR graph has logarithmic scales (5.7) and the 0.50 A and 0.25 A sentences (5.5).
 - Changed after those checks: the paragraph in 5.5 about lamp P connected straight across the battery was deleted (a checker had suggested it), and two lead-in paragraphs were marked to stay with the block after them (the lead-in to the four resistor networks in 5.5 and to the ratio table in 5.3). The two lead-ins are layout changes with no change of wording. A fourth checker checked all three changes and passed them.
+- Review exercise 1 was written against the text before the trim, so a fifth checker read its 30 questions and answers against the full list of cuts. No review question is affected: the fifteen that use Chapter 5 content need nothing that was removed.
 - Every page of the final PDF was looked at.
 
 Uncertain points:
