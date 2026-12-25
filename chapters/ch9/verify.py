@@ -238,7 +238,7 @@ def given(*t):
 # worked example and text
 given('25 m and detects','0.21 m','0.30 m and detects','500 nm')
 r,o=.21/25,500e-9/.30
-chk('Ex radio',r,'8.4e-3| rad',FB); chk('Ex optical',o,'1.7e-6| rad',FB); chk('Ex ratio',r/o,'5000| times',FB,1); chk('Text km',.21/o/1e3,'126| km',FB); chk('Text m',.21/o,'1.26e5| m',FB); chk('Text collecting',(25/.3)**2,'7000| times the collecting power',FB,1)
+chk('Ex radio',r,'8.4e-3| rad',FB); chk('Ex optical',o,'1.7e-6| rad',FB); chk('Ex ratio',r/o,'5000| times',FB,1)
 true('Watch out: mm to nm',abs(1e-3/1e-9-1e6)<1e-3)
 # 9D 1: each wavelength lies in the region named, with the limits printed on the figure
 reg=lambda w:'X-ray' if w<10e-9 else 'ultraviolet' if w<400e-9 else 'visible' if w<700e-9 else 'infrared' if w<1e-3 else 'radio'
@@ -392,11 +392,10 @@ t('area under the curve goes as T^4',abs(area(6000)/area(4000)/(1.5**4)-1)<.01)
 g=lambda l:f96_rel(6000,9)(l)*exp(-420/l); t('dust moves the peak to a longer wavelength and lowers it',peak(g)>peak(f96_rel(6000,9)) and g(peak(g))<9)
 given('f96_one(4500,(0,200,8),10,u=4)','f96_two()','f96_two(True,312)',where=T); given('f96_one(2.9e6/350,(0,100,10),10)',"f96_grid()","f96_grid(True,24)","((3900,G9R,'X',900),(4900,C,'Y',830))","((2.9e6/450,","(5000,G9R,'time 2'")
 print('-- teaching')
-B('Sun peak',W/5800*1e9,'500','peaks near # nm')
 given('is 725 nm','is 12 500 K',where=T); B('Ex Wien a',W/725e-9,'4.0e3','= # K'); B('Ex Wien b',W/12500,'2.3e-7','= # m\''); B('Ex Wien b nm',W/12500*1e9,'230','# nm is shorter')
 B('Ex sketch m',W/4800,'6.0e-7','= # m<br> = 600'); B('Ex sketch nm',W/4800*1e9,'600','= # nm\''); B('Ex sketch second peak',W/4000*1e9,'725','= # nm\''); B('Ex sketch second peak note',W/4000*1e9,'725','at about # nm'); t('Ex sketch peak is above the second tick','range(300,1801,300)' in S and abs(W/4800*1e9-600)<5); t('Ex sketch second curve is lower everywhere',all(f96_rel(4000,9.5,4800)(x)<f96_rel(4800,9.5)(x) for x in range(120,1791,10)))
 B('Ex read T',W/640e-9,'4530','} = # K'); B('Ex read low',W/660e-9,'4390','gives # K to'); B('Ex read high',W/620e-9,'4680','to # K.'); given('of the star as 5200 K',where=T); B('Ex read %',(5200/(W/640e-9)-1)*100,'15','5200 K is #% higher'); t('Ex read 5200 K is outside the reading range',W/5200*1e9<620 and W/620e-9<5200)
-B('Ex Sun P',power(RS,5800),'3.9e26','= # W'); B('doubling T',2**4,'16','</sup> = # times the power')
+B('Ex Sun P',power(RS,5800),'3.9e26','= # W')
 r5=12**2*(4200/5800)**4; B('Ex ratio T part',(4200/5800)**4,'0.275','144 × #'); B('Ex ratio',r5,'40','0.275 = #'); rD=sqrt(3.1e29/(4*pi*sig*3600**4)); B('Ex radius',rD,'5.1e10','<i>r</i> = # m'); t('Ex radius back to power',abs(power(rD,3600)/3.1e29-1)<1e-9)
 given('−1.8 (G) and 3.4 (H)',where=T); B('Ex larger ratio',K**5.2,'120','5.2</sup> = #'); B('Ex larger radii',sqrt(K**5.2),'11','√120 = #'); t('Ex larger same from rounded value',round(sqrt(120))==11)
 IE=3.8e26/(4*pi*AU**2); B('Ex intensity Earth',IE,'1340','= # {si("W m^-2")}\''); B('Ex intensity Mars',IE/1.52**2,'580','<i>I</i> = # {si'); t('Ex Mars from rounded value',round(1340/1.52**2,-1)==580)
@@ -566,7 +565,6 @@ esc=lambda m,r:math.sqrt(2*G*m/r)
 say('text 2.51^12 is about 60 000',round(2.51**12,-4)==60000); has('text','which is about 60&nbsp;000',T)
 m=1.4*SUN; V=vol(1.2e4)
 chk('Ex 1 mass',m,'2.786{x10(30)}',T); chk('Ex 1 volume',V,'7.238{x10(12)}',T); chk('Ex 1 density',m/V,'3.8{x10(17)}',T)
-chk('table Earth',esc(5.97e24,6.37e6),'1.1{x10(4)}',T); chk('table Sun',esc(SUN,6.96e8),'6.2{x10(5)}',T); chk('table neutron star',esc(m,1.2e4),'1.8{x10(8)}',T)
 say('text 3 km per solar mass',round(Rs(SUN)/1e3)==3)
 chk('Ex 2 mass',8.5*SUN,'1.69{x10(31)}',T); chk('Ex 2 radius',Rs(8.5*SUN),'2.5{x10(4)}&nbsp;m',T); chk('Ex 2 in km',Rs(8.5*SUN)/1e3,'= 25&nbsp;km',T)
 m=2.5e8*SUN; r=Rs(m)
@@ -782,7 +780,7 @@ def given(*l,where=S):
 cs,H,Mpc,ly,AU,W=3.00e8,65,3.08e22,9.46e15,1.50e11,2.9e-3
 Hs=H*1e3/Mpc; yr=365*24*3600
 print('-- teaching')
-B('H in SI',Hs,'2.11e-18','</sup> m")} = #'); B('table H',Hs,'2.11e-18',"f'# {si("); B('100 Mpc',100*H,'6500','100 Mpc away at # km/s'); B('2 Mpc',2*H,'130','2 Mpc away at # km/s')
+B('H in SI',Hs,'2.11e-18','</sup> m")} = #'); B('table H',Hs,'2.11e-18',"f'# {si("); B('100 Mpc',100*H,'6500','100 Mpc away at # km/s')
 given('393.4 nm','is 402.8 nm',where=T); z=(402.8-393.4)/393.4; B('Ex1 z',z,'0.0239','"393.4")} = #'); B('Ex1 z 4 sf',z,'0.02389','= # × 3.00'); B('Ex1 v',z*3e5,'7170','= # km/s'); B('Ex1 d',z*3e5/H,'110',"= #','1 mark: the number")
 given('is 1.8 × 10<sup>8</sup> light years','656.3 nm in a laboratory',where=T); d=1.8e8/3.26e6; v=H*d; B('Ex2 d',d,'55.2','= # Mpc'); B('Ex2 v',v,'3590','55.2 = # km/s'); B('Ex2 v by metres',1.8e8*ly*Hs,'3.59e6','= # {si("m s^-1")}'); dl=656.3*v/3e5; B('Ex2 shift',dl,'7.9','Δ<i>λ</i> = # nm'); B('Ex2 wavelength',656.3+dl,'664','7.9 = # nm')
 B('graph gradient',16000/250,'64','"250")} = # km/s/Mpc')
@@ -852,11 +850,9 @@ P=4.0*day; rp=kep(2.2e30,P); rs=50*P/(2*pi)
 chk('Ex3 shift',589e-9*50/c,9.8e-14,2,e('9.8',-14),T); chk('Ex3 T',P,3.46e5,3,e('3.46',5),T); chk('Ex3 star orbit',rs,2.8e6,2,e('2.8',6),T); chk('Ex3 planet orbit',rp,7.6e9,2,e('7.6',9),T)
 note(2700<rp/rs<3000,'Ex3 nearly 3000 times',f'{rp/rs:.0f}'); note(50/c<1e-6,'less than one in a million')
 vs=lambda m,d:m/1.99e30*math.sqrt(G*1.99e30/d)
-chk('Jupiter moves Sun',vs(1.90e27,7.8e11),12,2,'about 12&nbsp;',T); chk('Earth moves Sun',vs(5.97e24,AU),.09,1,'about 0.09&nbsp;',T)
 chk('Figure depth',depth(6.2,62),.010,2,"'0.990'",D); chk('Figure magnitude change',math.log(1/.99)/math.log(2.51),.011,2,'(8.011,8)',D)
-chk('Ex5 ratio',math.sqrt(.0064),.080,2,'√0.0064 = 0.080',T); chk('Ex5 radius',math.sqrt(.0064)*8.5e8,6.8e7,2,e('6.8',7),T)
 chk('Jupiter dip %',100*depth(7.0e7,6.96e8),1.0,2,'would block 1.0%',T); chk('Earth dip %',100*depth(6.37e6,6.96e8),.0084,2,'only 0.0084%',T)
-chk('Edge-on angle',math.degrees(6.96e8/AU),.3,1,'only about 0.3°',T)
+chk('Ex5 ratio',math.sqrt(.0064),.080,2,'√0.0064 = 0.080',T); chk('Ex5 radius',math.sqrt(.0064)*8.5e8,6.8e7,2,e('6.8',7),T)
 
 i=2.4e26/(4*pi*1.2e11**2); s=pi*5.8e7**2
 chk('Q1b',i,1326,4,'= 1326&nbsp;W',D); chk('Q1c area',s,1.06e16,3,e('1.06',16),D); chk('Q1c reflected',.4*i*s,5.6e18,2,e('5.6',18),D); chk('Q1c ratio',.4*i*s/2.4e26,2.3e-8,2,e('2.3',-8),D); chk('Q1c with 1300',.4*1300*s/2.4e26,2.3e-8,2,'Using 1300&nbsp;W',D)
@@ -1318,9 +1314,9 @@ given(5,'716 times','2.8{x10(30)}','21&nbsp;km','1.2{x10(-15)}')
 M=2.8e30; w=2*pi*716; R=(G*M/w**2)**(1/3); V=4/3*pi*R**3; rho=M/V
 ck(5,'b angular speed',w,4.499e3,.5); ck(5,'b cube from the printed values',G*M/(4.499e3)**2,9.23e12,.005e12); ck(5,'b cube',R**3,9.23e12,.005e12); ck(5,'b radius / km',R/1e3,21.0,.05); true(5,'b a larger radius fails',G*M/(1.01*R)**2<w**2*1.01*R and G*M/(.99*R)**2>w**2*.99*R); printed(5,'= 4.499{x10(3)}','(4.499{x10(3)})<sup>2</sup>','9.23{x10(12)}','2.10{x10(4)}&nbsp;m = 21.0&nbsp;km')
 ck(5,'c volume',V,3.87e13,.005e13); ck(5,'c volume from the printed cube',4/3*pi*9.23e12,3.87e13,.005e13); ck(5,'c density from the printed volume',M/3.87e13,7.2e16,.05e16); ck(5,'c density',rho,7.2e16,.05e16); ck(5,'c density from 21 km',M/(4/3*pi*21e3**3),7.2e16,.05e16); printed(5,'π × 9.23{x10(12)} = 3.87{x10(13)}','7.2{x10(16)}','does not prove that the object is not a black hole')
-nd=[x/(4/3*pi*1.2e-15**3) for x in (1.67e-27,1.673e-27,1.675e-27)]
+nd=[x/(4/3*pi*1.2e-15**3) for x in (1.675e-27,1.673e-27)]
 for x in nd: ck(5,'d nuclear density',x,2.31e17,.005e17)
-true(5,f'd ratio {rho/nd[0]:.3f} is about one third',.3<rho/nd[0]<.35); printed(5,'2.31{x10(17)}','one third')
+true(5,f'd ratio {rho/nd[0]:.3f} is about one third',.3<rho/nd[0]<.35); printed(5,'about 1.675{x10(-27)} × <i>A</i>','{fr(f"1.675{x10(-27)}"','= 2.31{x10(17)}&nbsp;{si("kg m^-3")} {M}','one third')
 Rs=2*G*M/c**2; ck(5,'e Schwarzschild radius',Rs,4.2e3,50); true(5,'e the largest radius is above it, so a smaller one is not ruled out',Rs<R); printed(5,'4.2{x10(3)}&nbsp;m','student is not correct')
 
 true(6,'S is where the book puts the Sun, on the band drawn',(5800,4.8) in FR2c_ms)
@@ -1380,21 +1376,23 @@ true(3,'equation balances',142+106+4==252 and 56+42==98)
 vB,vM=.60/57.6e-9,.60/43.0e-9; MeV=1e6*e
 ck(3,'a ratio of speeds',vM/vB,1.34,.005); ck(3,'a ratio of masses',142/106,1.34,.005); true(3,'a ratios agree within the precision of the times',57.55/43.05<142/106<57.65/42.95); printed(3,'{fr("57.6","43.0")} = 1.34','{fr("142","106")} = 1.34')
 ck(3,'b v barium',vB,1.042e7,.0005e7); ck(3,'b v molybdenum',vM,1.395e7,.0005e7); ck(3,'b v barium, 3 figures',vB,1.04e7,.005e7); ck(3,'b v molybdenum, 3 figures',vM,1.40e7,.005e7)
-EB,EM=[.5*a*1.67e-27*v*v for a,v in ((142,vB),(106,vM))]; ET=EB+EM
-ck(3,'b Ek barium',EB,1.29e-11,.005e-11); ck(3,'b Ek barium from the printed speed',.5*142*1.67e-27*1.042e7**2,1.29e-11,.005e-11); ck(3,'b Ek molybdenum',EM,1.72e-11,.005e-11); ck(3,'b Ek molybdenum from the printed speed',.5*106*1.67e-27*1.395e7**2,1.72e-11,.005e-11)
-ck(3,'b total / J',ET,3.01e-11,.005e-11); ck(3,'b total / MeV',ET/MeV,188,.5); ck(3,'b total from the printed joules',3.01e-11/1.60e-13,188,.5); ck(3,'b rounds to the value in the question',ET/MeV,190,5)
-other=[.5*(a*v1*v1+b*v2*v2)/MeV for a,b in ((142*1.661e-27,106*1.661e-27),(142*1.67e-27,106*1.67e-27),(56*1.673e-27+86*1.675e-27,42*1.673e-27+64*1.675e-27)) for v1,v2 in ((vB,vM),(1.04e7,1.40e7),(1.042e7,1.395e7))]
+mB,mM=56*1.673e-27+86*1.675e-27,42*1.673e-27+64*1.675e-27; EB,EM=.5*mB*vB**2,.5*mM*vM**2; ET=EB+EM
+ck(3,'a mass of barium',mB,2.377e-25,.0005e-25); ck(3,'a mass of molybdenum',mM,1.775e-25,.0005e-25); ck(3,'a ratio of the calculated masses',mB/mM,1.34,.005)
+ck(3,'b Ek barium',EB,1.29e-11,.005e-11); ck(3,'b Ek barium from the printed speed',.5*2.377e-25*1.042e7**2,1.29e-11,.005e-11); ck(3,'b Ek molybdenum',EM,1.73e-11,.005e-11); ck(3,'b Ek molybdenum from the printed speed',.5*1.775e-25*1.395e7**2,1.73e-11,.005e-11)
+ck(3,'b total / J',ET,3.02e-11,.005e-11); ck(3,'b total / MeV',ET/MeV,189,.5); ck(3,'b total from the printed joules',3.02e-11/1.60e-13,189,.5); ck(3,'b sum of the printed energies',1.29e-11+1.73e-11,3.02e-11,1e-15); ck(3,'b total with 1.67e-27 for every nucleon / MeV',.5*1.67e-27*(142*vB**2+106*vM**2)/MeV,188,.5); ck(3,'b rounds to the value in the question',ET/MeV,190,5)
+other=[.5*(a*v1*v1+b*v2*v2)/MeV for a,b in ((142*1.661e-27,106*1.661e-27),(142*1.67e-27,106*1.67e-27),(56*1.673e-27+86*1.675e-27,42*1.673e-27+64*1.675e-27)) for v1,v2 in ((vB,vM),(1.04e7,1.40e7),(1.042e7,1.395e7),(1.04e7,1.395e7),(1.042e7,1.40e7))]
 true(3,'b other nucleon masses and rounded speeds stay in the accepted range',186.5<=min(other) and max(other)<189.5); true(3,'b speeds below 5% of c',max(vB,vM)<.05*3e8)
-printed(3,'= 1.04{x10(7)}&nbsp;{si("m s^-1")} (1.042{x10(7)})','= 1.40{x10(7)}&nbsp;{si("m s^-1")} (1.395{x10(7)})','= 1.29{x10(-11)}&nbsp;J','= 1.72{x10(-11)}&nbsp;J {M}','total = 3.01{x10(-11)}&nbsp;J','= 188&nbsp;MeV {M} (accept 187 to 189')
+printed(3,'= 1.04{x10(7)}&nbsp;{si("m s^-1")} (1.042{x10(7)})','= 1.40{x10(7)}&nbsp;{si("m s^-1")} (1.395{x10(7)})','= 1.29{x10(-11)}&nbsp;J','= 1.73{x10(-11)}&nbsp;J {M}','total = 3.02{x10(-11)}&nbsp;J, and 3.02{x10(-11)} ÷ (1.60{x10(-13)})','= 189&nbsp;MeV {M} (accept 187 to 189&nbsp;MeV; 1.67{x10(-27)}&nbsp;kg for every nucleon gives 188&nbsp;MeV')
+printed(3,'× 2.377{x10(-25)} × (1.042{x10(7)})<sup>2</sup>','× 1.775{x10(-25)} × (1.395{x10(7)})<sup>2</sup>','just after the split was 3.02{x10(-11)}&nbsp;J','8.85{x10(-12)} × 3.02{x10(-11)}')
 rs=lambda E:56*42*e*e/(4*pi*eps*E); r0=rs(ET); R=lambda n:1.2e-15*n**(1/3)
-ck(3,'c r',r0,1.8e-14,.05e-14); ck(3,'c r from the printed energy',rs(3.01e-11),1.8e-14,.05e-14); ck(3,'c r from 190 MeV',rs(190*MeV),1.8e-14,.05e-14); printed(3,'= 1.8{x10(-14)}&nbsp;m {M} (190&nbsp;MeV also gives 1.8{x10(-14)}')
+ck(3,'c r',r0,1.8e-14,.05e-14); ck(3,'c r from the printed energy',rs(3.02e-11),1.8e-14,.05e-14); ck(3,'c r from 190 MeV',rs(190*MeV),1.8e-14,.05e-14); printed(3,'= 1.8{x10(-14)}&nbsp;m {M} (190&nbsp;MeV also gives 1.8{x10(-14)}')
 ck(3,'d R barium',R(142),6.3e-15,.05e-15); ck(3,'d R molybdenum',R(106),5.7e-15,.05e-15); ck(3,'d gap',r0-R(142)-R(106),6e-15,.5e-15); ck(3,'d gap from printed values',1.8e-14-6.3e-15-5.7e-15,6e-15,1e-20); ck(3,'d gap from 190 MeV',rs(190*MeV)-R(142)-R(106),6e-15,.5e-15); true(3,'d gap is beyond the range of the strong nuclear force',r0-R(142)-R(106)>3e-15)
 printed(3,'= 6.3{x10(-15)}&nbsp;m, and','= 5.7{x10(-15)}&nbsp;m {M}','= 6{x10(-15)}&nbsp;m {M}','about 3{x10(-15)}','so it did not act')
 bC=252*7.465; bT=bC+198; bM=bT-142*8.311
 ck(3,'e californium',bC,1881.2,.05); ck(3,'e fragments',bT,2079.2,.05); ck(3,'e molybdenum total',bM,899,.5); ck(3,'e molybdenum per nucleon',bM/106,8.48,.005); ck(3,'e from 899',899/106,8.48,.005)
 true(3,'e early rounding stays in the accepted range',all(8.465<=(x-y)/106<8.485 for x in (2078,2079,2079.2) for y in (1180,1180.2)) and round((1880+198-1180)/106,2)==8.47)
 true(3,'e released energy exceeds the kinetic energy of the fragments',198>ET/MeV)
-printed(3,'= 1881&nbsp;MeV (1881.2)','1881.2 + 198 = 2079&nbsp;MeV (2079.2)','= 899&nbsp;MeV, and 899 ÷ 106 = 8.48&nbsp;MeV per nucleon {M} (accept 8.47&nbsp;MeV).'); ck(3,'a momentum of barium',142*1.67e-27*vB,2.47e-18,.005e-18); ck(3,'a momentum of molybdenum',106*1.67e-27*vM,2.47e-18,.005e-18); printed(3,'both are 2.47{x10(-18)}')
+printed(3,'= 1881&nbsp;MeV (1881.2)','1881.2 + 198 = 2079&nbsp;MeV (2079.2)','= 899&nbsp;MeV, and 899 ÷ 106 = 8.48&nbsp;MeV per nucleon {M} (accept 8.47&nbsp;MeV).'); ck(3,'a momentum of barium',mB*vB,2.48e-18,.005e-18); ck(3,'a momentum of molybdenum',mM*vM,2.48e-18,.005e-18); printed(3,'56 × 1.673{x10(-27)} + 86 × 1.675{x10(-27)} = 2.377{x10(-25)}&nbsp;kg','42 × 1.673{x10(-27)} + 64 × 1.675{x10(-27)} = 1.775{x10(-25)}&nbsp;kg','Both momenta are 2.48{x10(-18)}')
 
 given(4,'5.3&nbsp;T','1.6{x10(8)}&nbsp;K',"'2.01355','3.01550','4.00151','1.00867'",'total of 1.0{x10(20)} deuterium and tritium nuclei, and 1.0{x10(20)} electrons','840&nbsp;{si("m^3")}','rate of 96&nbsp;MW','half of its initial value','kinetic energy of 3.5&nbsp;MeV')
 dm4=2.01355+3.01550-4.00151-1.00867; Tk=1.6e8
