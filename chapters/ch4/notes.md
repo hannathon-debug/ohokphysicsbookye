@@ -3,12 +3,12 @@
 Three parts, each ready to paste: the chapter notes, lines for other chapters, and the promises Chapter 4 makes to the student.
 
 ## Chapter 4 notes
-239 pages, 180 questions, 1165 marks (96 A*, 84 E), 69 worked examples. Thirteen sections (4.1 Scalars and vectors, 4.2 Moments, 4.3 Motion graphs, 4.4 Uniform acceleration and free fall, 4.5 Projectile motion, 4.6 Newton's laws of motion, 4.7 Friction, drag and terminal speed, 4.8 Momentum, 4.9 Work, energy and power, 4.10 Conservation of energy, 4.11 Density, springs and elastic strain energy, 4.12 Stress, strain and how materials behave, 4.13 The Young modulus) and a mixed exercise of 15. `python chapters/ch4/verify.py` recalculates every answer.
+238 pages (239 before the trim pass of 25 December), 180 questions, 1165 marks (96 A*, 84 E), 69 worked examples. Thirteen sections (4.1 Scalars and vectors, 4.2 Moments, 4.3 Motion graphs, 4.4 Uniform acceleration and free fall, 4.5 Projectile motion, 4.6 Newton's laws of motion, 4.7 Friction, drag and terminal speed, 4.8 Momentum, 4.9 Work, energy and power, 4.10 Conservation of energy, 4.11 Density, springs and elastic strain energy, 4.12 Stress, strain and how materials behave, 4.13 The Young modulus) and a mixed exercise of 15. `python chapters/ch4/verify.py` recalculates every answer.
 
 Main points:
 - Checked by blind solving of every question in two stages (section by section, then the mixed exercise), a re-check of every fix by the same checker, a fact check of all 92 Mark scheme and Examiner report boxes, the data sheet claims, the checklist, the tables and the practicals, and a check of closeness to the June 2019 to June 2025 papers. No wrong final answer was left; the commonest fault was a printed line of working that did not give its printed result.
-- The closeness check led to a round of rewrites (listed under Uncertain points). Everything rewritten was then solved blind by two new checkers and read again by the fact-checker, in three rounds. The last round found nothing. Nothing was changed after the last independent check.
-- `python chapters/ch4/verify.py` also checks that every past paper question in `papers.md` is in exactly one table row.
+- The closeness check led to a round of rewrites (listed under Uncertain points). Everything rewritten was then solved blind by two new checkers and read again by the fact-checker, in three rounds. The last round found nothing. Nothing was changed after the last independent check of the writing. The trim pass of 25 December came later and had its own checks: see "Trim pass (25 December)" at the end of this file.
+- `python chapters/ch4/verify.py` also checks that every past paper question in `papers.md` is in exactly one table row. Three groups of its checks looked for teaching text that the trim pass cut, and were removed with that text (listed in the trim section).
 
 Decisions made while writing:
 - Thirteen sections for ten spec sections. 3.4.1.3 is split into motion graphs (4.3) and uniform acceleration with required practical 3 (4.4). 3.4.1.4 is split into projectiles (4.5) and friction, drag and terminal speed (4.7, placed after Newton's laws because it needs them). 3.4.2.1 is split into density, springs and strain energy (4.11) and stress, strain and material behaviour (4.12). Each part carries general skills or a practical and enough past paper questions for its own exercise.
@@ -26,7 +26,7 @@ Decisions made while writing:
 - The handbook's sample data for the two practicals is not used. `papers.md` says why under "Cautions about the handbook's sample data".
 - The line above the answers has one more sentence than Chapter 1's: a correct method that is not shown earns the same marks. A blind checker asked for it.
 - Boxes labelled Mark scheme and Examiner report name the paper, year and question, and say what earned or lost the mark. After the fact check they were held to a stricter rule than Chapter 1 states: a box about a paper from 2019 onwards does not give that question's setting, its data, a word quoted from it or its options.
-- Length: 184 pages are teaching and exercises, 9 the mixed exercise, 12 the summary, checklist and tables, and 33 the answers.
+- Length, after the trim: 184 pages are teaching and exercises (pages 1 to 184), 9 the mixed exercise (185 to 193), 12 the summary, checklist and tables (194 to 205), and 33 the answers (206 to 238).
 
 Uncertain points:
 - AQA has not published examiner reports for June 2024 or June 2025, so no box quotes one. The 2020 and 2021 reports are for autumn sittings, so no percentage from them is quoted.
@@ -49,15 +49,55 @@ Uncertain points:
 - **Chapter 8:** section 4.8 says Chapter 8 uses "the largest fraction of kinetic energy is transferred between particles of similar mass" to choose a material that slows down neutrons. Chapter 8's lead has confirmed that section 8.9 keeps this promise and that the three Paper 2 multiple-choice questions on power from mass–energy (June 2020 Q31, June 2021 Q30, June 2023 Q31) are in Chapter 8's table.
 
 ## Promises Chapter 4 makes to the student about later chapters
-The closing table "Skills you will use again" (page 206) and the text make these promises. A later chapter must keep each one, or Chapter 4's page must change.
+The closing table "Skills you will use again" (page 205) and the text make these promises. A later chapter must keep each one, or Chapter 4's page must change.
 
 | Promise | Where Chapter 4 makes it | Chapter that must keep it |
 |---|---|---|
-| Reading a micrometer comes back | page 206 | 5 |
-| Efficiency of a motor from potential difference and current; "Chapter 5" explains input power = VI | section 4.9 and page 206 | 5 |
-| Building circuits from circuit diagrams has "more in Chapter 5" | checklist, page 200 | 5 |
-| Drawing a curve of best fit and extending it comes back | page 206 | 5 and 6 |
-| Gradient of a curve from a tangent and area under a curve come back | page 206 | 6 and 7 |
-| Gravitational potential energy when g is not constant | section 4.10 and page 206 | 7 |
-| Elastic collisions between particles of similar mass (slowing neutrons) | section 4.8 and page 206 | 8 |
-| The other-chapters table tells the student which chapter to finish before each of 108 question parts (Chapters 1, 2, 3, 5, 6, 7 and 8) | pages 205 and 206 | each chapter named |
+| Reading a micrometer comes back | page 205 | 5 |
+| Efficiency of a motor from potential difference and current; "Chapter 5" explains input power = VI | section 4.9 and page 205 | 5 |
+| Building circuits from circuit diagrams has "more in Chapter 5" | checklist, page 199 | 5 |
+| Drawing a curve of best fit and extending it comes back | page 205 | 5 and 6 |
+| Gradient of a curve from a tangent and area under a curve come back | page 205 | 6 and 7 |
+| Gravitational potential energy when g is not constant | section 4.10 and page 205 | 7 |
+| Elastic collisions between particles of similar mass (slowing neutrons) | section 4.8 and page 205 | 8 |
+| The other-chapters table tells the student which chapter to finish before each of 108 question parts (Chapters 1, 2, 3, 5, 6, 7 and 8) | pages 204 and 205 | each chapter named |
+
+## Trim pass (25 December)
+The owner asked for explanations that are not really needed to be taken out, and said that no question should be dropped. This pass cut teaching prose only. Every question, answer, mark, worked example, key point, side box, practical block and section heading is as it was.
+
+**Size.** 239 pages before, 238 after. 180 questions, 1165 marks and 69 worked examples, all unchanged. The plain prose between the fixed parts is 7.7% shorter (82,408 characters before, 76,041 after). Plain prose fills only about a ninth of the pages, so one page was saved. No page target was chased.
+
+**What went, by kind.** The commit that holds this pass shows every changed sentence in `build.py`.
+- Sentences that only introduced a section: opening sentences of 4.1, 4.2, 4.3, 4.6, 4.7, 4.9 and 4.11, and part of the openings of 4.12 and 4.13.
+- A reason or a derivation that a key point, a caption or a worked example next to it already gives. 4.1: why the angle of the slope appears again at the block (one sentence is left). 4.2: the working for the moment of a couple (one line is left) and why three lines of action meet at a point. 4.4: how v² = u² + 2as follows from the other equations. 4.5: most of "What do the roots mean?" (two sentences are left) and the case of no real roots. 4.6: six short reasons and asides that a key point, the table or the worked example beside them repeats, among them the name "apparent weight", which no question uses. 4.8: how conservation of momentum follows from Newton's laws, and two sentences that repeat a key point. 4.10: sentences on why energy methods suit a curved track (one is left), on a curved kinetic energy line, and on where the rest of the energy from food goes. 4.11: why strain energy is an area, merged into one sentence, and a second reason for the lower unloading curve of rubber. 4.12: the two-wire argument for using stress and strain, and two sentences on why a wire necks. Single sentences of the same kind went from 4.3, 4.4, 4.7 and 4.13.
+- Checks of the book's own numbers: the table of tension against angle in 4.1, "Check the numbers" in 4.3 and "Check what happened to the energy" in 4.10.
+- General remarks about the exam that carry no marking point, such as "Multiple-choice questions often need only these" (4.4, 4.5, 4.13) and "Some questions ask you to suggest a change to a design" (4.2).
+- Everyday examples that no question needs: the knees bullet in 4.8, the cyclist and crane in 4.9, the rubber band and tyre in 4.11, the list of brittle materials in 4.12, the charged particle between plates named before Example 25 in 4.5 (the example itself is that case).
+- Toppling of a tilted block in 4.2, with its two figures. The specification does not list it and no past paper question in `papers.md` asks it. "On the point of tipping" (tipping about a support, Paper 1 June 2021 Q21 and 4B question 5) stays in full.
+
+**Moved, with no change of wording.**
+- 4.1: the opening paragraph carried the anchor that the chapter opener links to. The anchor is now in the section heading.
+- 4.3: the Data sheet box now sits beside the paragraph after the table of definitions, and the opener's anchor is on that table.
+- 4.11, "Rubber": the paragraph about the areas under the two curves now sits beside the graph.
+
+**Kept on purpose.**
+- The passages that this chapter teaches for the whole book: reading a micrometer and a vernier scale (4.13), the gradient of a curve from a tangent and the area under a curve (4.3), drawing a curve of best fit and extending it (4.4). Nothing was cut from them.
+- The only cover for a past paper demand that no exercise question asks: the component that changes at constant tension in 4.1 (Paper 1 June 2022 3.3); the "Reaction time" paragraph in 4.4 (June 2020 4.2 and 4.4); "To describe a motion graph well" and "Throwing an object vertically upwards" in 4.7 (June 2021 5.5, page 87); the impulse graph with no force scale in 4.8 (June 2025 6.2); "Choosing a safe size" in 4.12 (June 2021 4.4); and the passages for the other weak rows listed under Uncertain points above.
+- Ethical transport design: the table and the paragraph after it in 4.8, and "Energy and safe transport" with the paragraph after Example 61 in 4.12. They hold everything the answers to 4H question 13e and 4L question 9e credit.
+- Sentences a checker thought could still go, kept because a question or another chapter rests on them. The main ones: "After it leaves the plates no force acts on it" in 4.5 (Chapter 7 relies on it); the sentences on a heavier object's terminal speed (mixed exercise question 8e) and the parachute warning in 4.7; "Kinetic energy is a scalar, so it can't be resolved" and "Work out the value of one square" in 4.8; "Elastic does not mean the same as obeys Hooke's law" in 4.11; "Strain is a length divided by a length, so it has no unit" in 4.12; the typical values of the Young modulus and "A digital display isn't automatically more accurate" in 4.13; "A negative acceleration doesn't always mean slowing down" in 4.3; the two free-fall sentences on a heavier object in 4.4.
+- The reason for thin strips and the derivation of P = Fv in 4.9. They sit beside a box, so cutting them saves no height.
+
+**Checks.**
+- One trimmer for each section. The lead read every changed line. The guard script reports no protected item changed in any of the 13 sections.
+- Four independent checkers then read every cut against the original, the questions of the section, the mixed exercise, the checklist and the summary. They asked for one sentence back: in 4.5, "From rest, there is no initial velocity in another direction, so the velocity is always along the resultant force" (the reason behind Paper 2 June 2018 2.4). One checker also said that 4.4 read less clearly without the two sentences that take the area under the graph to s = ut + ½at². Both were restored. The checkers asked for nothing else back.
+- Eight more sentences that the checkers listed as safe to lose were then cut (in 4.5, 4.9, 4.11, 4.12 and 4.13). A fifth checker read those eight cuts, the two restores, the moved paragraph in 4.11 and the removed checks, and passed all of them.
+- Changed after the last independent check: nothing in the chapter. The PDF was built once more from the same files and its text is identical to the one that was checked.
+- The build prints no `OVER` and no `FONT MISSING`. `tools/check_marks.py` gives 180 questions and 1165 marks, as before. `verify.py` gives total differences 0.
+- Checks removed from `verify.py`, because the text they looked for was cut: the four rows of the tension table in 4.1; the gradient, the area and the "64 m" line of "Check the numbers" in 4.3; the six checks on the kinetic energy before and after and the percentage lost in "Check what happened to the energy" in 4.10. The trimmer and an independent checker judged each of these three passages safe to lose before its checks were removed, and the fifth checker confirmed that no other check went. The checks on the clay pellet example and on the three-graph figure are still there.
+
+**Uncertain, or for the owner to know.**
+- Page 70 (Exercise 4E, questions 11 and 12) is now about 37% full; it was about 76%. The questions before it moved up, and question 13 with its table and graph will not fit under question 12. Page 66 went from 66% full to 93%, and the page that was 39% full before the trim (old page 147) has gone. Page 29 (the opening of 4.3) is 62% full; it was 69%.
+- Paper 1 June 2025 6.2: the teaching in 4.8 tells the student how to find the height of one square in newtons when the force axis has no scale. It does not say how to choose a round interval and label the grid lines, which is that question's last mark. The finished axis is shown only in the answer figure to 4H question 14b. This was so before the trim. Nothing was added, because this pass was not allowed to add teaching.
+- Mixed exercise question 14g (the effect of the mass of a real spring) has no teaching that leads straight to it. This was also so before the trim.
+- The figure function for the toppling block is still in the chapter's code and is no longer used.
+- The cuts were judged against the questions, the past paper list and the other chapters by reading and by keyword search, so a use worded very differently could have been missed.
