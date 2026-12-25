@@ -1001,5 +1001,413 @@ true('141 rows in papers.md',len(want)==141==len(set(want))); true('each past pa
 print('differences in this section:', bad); total += bad
 
 
+# ===================== Review exercise 2
+print('\n===== Review exercise 2')
+_whole = (HERE / 'build.py').read_text(encoding='utf-8')
+_review = _whole[_whole.index('# ================= review exercise'):_whole.index('# ================= end of review exercise')]
+_cut = _review.index('B.append(\'<div class="blk brk rv"></div>\')')
+def src(name):
+    return _review[:_cut] if name.startswith('defs_') else _review[_cut:]
+import ast, math, re
+pi=math.pi; bad=0; QS={}; AS={}; NUM={}
+def load(name,pick=None):
+    s=src(name); i=s.find("cur='Review'")
+    if i>=0: s=s[s.rfind('\n',0,i)+1:]
+    calls=[n.value for n in ast.parse(s).body if isinstance(n,ast.Expr) and isinstance(n.value,ast.Call) and getattr(n.value.func,'id','')=='q']
+    QS.clear(); AS.clear(); NUM.clear()
+    for k,j in enumerate(pick or range(1,len(calls)+1),1):
+        c=calls[j-1]; QS[k]=ast.get_source_segment(s,c.args[0]); AS[k]=ast.get_source_segment(s,c.args[1]); NUM[k]=j
+def defs(prefix):
+    s=src('defs_R2.py'); out=[]
+    for n in ast.parse(s).body:
+        name=n.name if isinstance(n,ast.FunctionDef) else getattr(n.targets[0],'id','') if isinstance(n,ast.Assign) else ''
+        if name.lower().startswith(prefix): out.append(ast.get_source_segment(s,n))
+    return '\n'.join(out)
+def ck(n,name,got,book,tol):
+    global bad; ok=abs(got-book)<=tol*(1+1e-9); bad+=not ok
+    print(f'{"ok  " if ok else "DIFF"} Q{NUM[n]} {name}: {got:.6g} | book {book:g}')
+def true(n,name,cond):
+    global bad; bad+=not cond; print(f'{"ok  " if cond else "DIFF"} Q{NUM[n]} {name}')
+def given(n,*strs):
+    global bad
+    for t in strs:
+        ok=t in QS[n]; bad+=not ok
+        if not ok: print(f'DIFF Q{NUM[n]}: the question does not contain {t!r}')
+def printed(n,*strs):
+    global bad
+    for t in strs:
+        ok=t in AS[n]; bad+=not ok
+        if not ok: print(f'DIFF Q{NUM[n]}: the answer does not contain {t!r}')
+def key(n,opts,right):
+    global bad; hits=[k for k,v in opts.items() if v==right]
+    m=re.match(r"\s*f?['\"]{1,3}\(Chapters? [^)]*\) <b>([A-D])</b>",AS[n]); book=m[1] if m else None
+    ok=len(hits)==1 and hits[0]==book and len(set(map(str,opts.values())))==4; bad+=not ok
+    print(f'{"ok  " if ok else "DIFF"} Q{NUM[n]} options {opts} | correct {hits} | book {book}')
+
+exec(defs('fr2a'))
+load('body_R2.py',[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 17, 22, 15])
+s2=lambda v:float(f'{v:.2g}')
+g=9.81; e=1.60e-19; c=3.00e8; h=6.63e-34; kB=1.38e-23; R=8.31; mn=1.675e-27; dT=273
+given(1,'1.5 times the weight',"['41°','49°','60°','76°']")
+def ratio1(th,m=.2,r=.7): return (m*g+m*2*g*r*(1-math.cos(th))/r)/(m*g)
+lo,hi=0,pi/2
+for k in range(60):
+    mid=(lo+hi)/2
+    if ratio1(mid)<1.5: lo=mid
+    else: hi=mid
+deg=lambda x:round(math.degrees(x))
+o={'A':deg(math.acos(.75)),'B':deg(math.asin(.75)),'C':deg(math.acos(1-.50)),'D':deg(math.acos(1-1.5/2))}
+key(1,o,deg(lo)); true(1,'options as printed',list(o.values())==[41,49,60,76])
+ck(1,'v squared over gr at the limit',2*(1-math.cos(lo)),.50,.0005); ck(1,'1 - cos',1-math.cos(lo),.25,.0005); ck(1,'angle / degrees',math.degrees(lo),41,.5); ck(1,'tension over weight at 41.4 degrees',ratio1(math.radians(41.41)),1.5,.0005)
+printed(1,'= 0.50<i>gr</i>','= 0.25','= 0.75','= 41°')
+given(2,"['1.0','1.4','2.0','2.8']")
+radius=lambda m,Qv,Qf:m*math.sqrt(2*Qv/m)/Qf
+key(2,{'A':s2(radius(4,1,2)/radius(1,1,1)),'B':s2(radius(4,2,2)/radius(1,1,1)),'C':s2(4/2),'D':s2(radius(4,2,1)/radius(1,1,1))},s2(math.sqrt(4/2)))
+true(2,'options as printed',[s2(radius(4,a,b)/radius(1,1,1)) for a,b in ((1,2),(2,2),(2,1))]==[1.0,1.4,2.8])
+ck(2,'speed ratio',math.sqrt(2/4),.71,.005); printed(2,'= 0.71 of','4 × 0.71 ÷ 2 = 1.4')
+given(3,"['1.4<i>t</i>','2.0<i>t</i>','2.8<i>t</i>','4.0<i>t</i>']",'halved','doubled')
+def cross(V,d): return math.sqrt(2*d/(e*V/(9.11e-31*d)))
+key(3,{'A':s2(2*math.sqrt(.5)),'B':s2(math.sqrt(1/.25)),'C':s2(math.sqrt(2/.25)),'D':s2(2*2)},s2(cross(50,.02)/cross(100,.01)))
+true(3,'options as printed',[s2(2*math.sqrt(.5)),2.0,s2(math.sqrt(8)),4.0]==[1.4,2.0,2.8,4.0]); printed(3,'√8 = 2.8')
+given(4,'470&nbsp;μF','2.2&nbsp;kΩ','5.5&nbsp;mA',"['4.7&nbsp;mJ','13&nbsp;mJ','22&nbsp;mJ','30&nbsp;mJ']")
+V0=5.5e-3*2200; E0=.5*470e-6*V0**2*1e3; RC=2200*470e-6; n=200000
+heat=sum((5.5e-3*math.exp(-(i+.5)/n))**2*2200*RC/n for i in range(n))*1e3
+o={'A':s2(E0*math.exp(-2)),'B':s2(E0*math.exp(-1)),'C':s2(E0*(1-math.exp(-1))),'D':s2(E0*(1-math.exp(-2)))}
+key(4,o,s2(heat)); true(4,'options as printed',list(o.values())==[4.7,13,22,30])
+ck(4,'pd / V',V0,12.1,.05); ck(4,'stored / mJ',E0,34.4,.05); ck(4,'left / mJ',E0*math.exp(-2),4.7,.05); ck(4,'e^-2',math.exp(-2),.1353,.00005); ck(4,'left, from the printed values / mJ',.1353*34.4,4.7,.05)
+printed(4,'12.1&nbsp;V','34.4&nbsp;mJ','4.7&nbsp;mJ','= 0.1353 of','34.4 − 4.7 = 30&nbsp;mJ')
+given(5,'period 3<i>T</i>',"['0.73<i>R</i>','2<i>R</i>','3<i>R</i>','8<i>R</i>']")
+hp=lambda ratio,law:round(ratio**(2/law)-1,2)
+key(5,{'A':round(math.sqrt(3)-1,2),'B':hp(3,2),'C':hp(3,2)+1,'D':hp(3,1)},round(math.sqrt(1/(1/3)**2)-1,2))
+true(5,'options as printed',[round(math.sqrt(3)-1,2),hp(3,2),hp(3,2)+1,hp(3,1)]==[.73,2,3,8]); ck(5,'A from the centre',math.sqrt(3),1.73,.005)
+printed(5,'1/9','3<i>R</i> from the centre','1.73<i>R</i> from the centre','9<i>R</i> from the centre')
+given(6,'nuc(137,55,"Cs")','above the stability band',"['<b>A</b>','β<sup>−</sup>','d → u','W<sup>−</sup>'],['<b>B</b>','β<sup>−</sup>','d → u','W<sup>+</sup>'],['<b>C</b>','β<sup>−</sup>','u → d','W<sup>−</sup>'],['<b>D</b>','β<sup>+</sup>','u → d','W<sup>+</sup>']")
+Qq={'u':2,'d':-1}; dq=Qq['u']-Qq['d']
+key(6,{'A':('b-','d>u','W-'),'B':('b-','d>u','W+'),'C':('b-','u>d','W-'),'D':('b+','u>d','W+')},('b-','d>u','W-' if dq==3 else 'W+'))
+true(6,'neutron-rich: more neutrons per proton than stable barium-137 (Z = 56)',(137-55)/55>(137-56)/56)
+given(7,'90&nbsp;°C','450&nbsp;°C',"['0.45<i>λ</i>','0.50<i>λ</i>','0.71<i>λ</i>','1.4<i>λ</i>']")
+lam7=lambda T:h/math.sqrt(2*mn*1.5*kB*T)
+o={'A':s2(math.sqrt(90/450)),'B':s2((90+dT)/(450+dT)),'C':s2(math.sqrt((90+dT)/(450+dT))),'D':s2(math.sqrt((450+dT)/(90+dT)))}
+key(7,o,s2(lam7(450+dT)/lam7(90+dT))); true(7,'options as printed',list(o.values())==[.45,.50,.71,1.4])
+ck(7,'ratio from the printed temperatures',math.sqrt(363/723),.71,.005); ck(7,'ratio',lam7(723)/lam7(363),.71,.005)
+printed(7,'90 + 273 = 363&nbsp;K','450 + 273 = 723&nbsp;K','√(363 ÷ 723) = 0.71')
+given(8,'diameter 50&nbsp;m','12&nbsp;GHz','3.8{x10(8)}&nbsp;m',"['3.3&nbsp;km','190&nbsp;km','380&nbsp;km','11&nbsp;000&nbsp;km']")
+lam=c/12e9; th=lam/50; d=3.8e8
+o={'A':s2(d*math.radians(th)/1e3),'B':s2(d*th/1e3),'C':s2(d*lam/25/1e3),'D':s2(d*math.degrees(th)/1e3)}
+key(8,o,s2(3.8e8*3.00e8/(12e9*50)/1e3)); true(8,'options as printed',list(o.values())==[3.3,190,380,11000])
+ck(8,'wavelength / m',lam,.025,.0005); ck(8,'angle / rad',th,5.0e-4,.05e-4); ck(8,'separation / m',d*th,1.9e5,.05e5); ck(8,'separation from the printed values / m',3.8e8*5.0e-4,1.9e5,1)
+printed(8,'= 0.025&nbsp;m','0.025 ÷ 50 = 5.0{x10(-4)}&nbsp;rad','× 5.0{x10(-4)} = 1.9{x10(5)}&nbsp;m')
+given(9,'230&nbsp;Mpc','300 lines per millimetre','656.3&nbsp;nm',"['10.8°','11.4°','11.9°','23.9°']")
+vg=65*230*1e3; z=vg/c; dgr=1e-3/300; ang=lambda lam:math.degrees(math.asin(lam/dgr)); s3=lambda v:float(f'{v:.3g}')
+o={'A':s3(ang(656.3e-9*(1-z))),'B':s3(ang(656.3e-9)),'C':s3(ang(656.3e-9*(1+z))),'D':s3(2*ang(656.3e-9*(1+z)))}
+key(9,o,s3(ang(656.3e-9*(1+z)))); true(9,'options as printed',list(o.values())==[10.8,11.4,11.9,23.9])
+ck(9,'speed / km s-1',vg/1e3,1.495e4,.5); ck(9,'fractional change',z,.0498,.00005); ck(9,'wavelength / nm',656.3*(1+z),689.0,.05); ck(9,'wavelength from the printed factor / nm',656.3*1.0498,689.0,.05); ck(9,'spacing / m',dgr,3.333e-6,.0005e-6); ck(9,'sine',656.3e-9*(1+z)/dgr,.2067,.00005); ck(9,'sine from the printed values',689.0e-9/3.333e-6,.2067,.00005)
+ck(9,'angle / degrees',ang(656.3e-9*(1+z)),11.93,.005); ck(9,'D from the printed angle',2*11.93,23.9,.05); printed(9,'(11.93°)','2 × 11.93° = 23.9°','= 1.495{x10(4)}&nbsp;','= 0.0498','= 689.0&nbsp;nm','= 3.333{x10(-6)}&nbsp;m','= 0.2067','= 11.9°')
+given(10,'48&nbsp;Ω','340&nbsp;V','1.5&nbsp;kg','18&nbsp;°C to 78&nbsp;°C','4200&nbsp;',"['160&nbsp;s','310&nbsp;s','630&nbsp;s','1700&nbsp;s']")
+Q=1.5*4200*(78-18); Pm=(340/math.sqrt(2))**2/48
+o={'A':s2(Q/(340**2/48)),'B':s2(Q/Pm),'C':s2(Q/((340/2)**2/48)),'D':s2(1.5*4200*(60+273)/Pm)}
+key(10,o,s2(Q/(.5*340**2/48))); true(10,'options as printed',list(o.values())==[160,310,630,1700])
+ck(10,'rms pd / V',340/math.sqrt(2),240.4,.05); ck(10,'power from the printed pd / W',240.4**2/48,1204,.5); ck(10,'time from the printed values / s',3.78e5/1204,314,.5); ck(10,'power / W',Pm,1204,.5); ck(10,'energy / J',Q,3.78e5,500)
+printed(10,'= 240.4&nbsp;V','240.4<sup>2</sup> ÷ 48 = 1204&nbsp;W','= 3.78{x10(5)}&nbsp;J','÷ 1204 = 314&nbsp;s, which is 310&nbsp;s')
+given(11,'1.40&nbsp;kg','38.0&nbsp;','18.5&nbsp;m','17.9&nbsp;m','0.40&nbsp;mm','2.1{x10(11)}&nbsp;Pa','1.5&nbsp;m above','about 110&nbsp;N')
+T=1.40*38.0**2/18.5; A=math.pi*(.40e-3)**2/4; S=T/2/A; x=S/2.1e11*17.9
+ck(11,'b tension / N',T,109,.5); ck(11,'b tension / N (5 figures)',T,109.28,.005); true(11,'b rounds to 110',s2(T)==110)
+ck(11,'c one line / N',T/2,54.64,.005); ck(11,'c stress from the printed tension / 1e8 Pa',54.64/(pi*(.20e-3)**2)/1e8,4.35,.005); ck(11,'c stress / 1e8 Pa',S/1e8,4.35,.005); ck(11,'c extension / m',x,.037,.0005)
+true(11,'c 37 mm from a tension of 110 N',s2(55/A/2.1e11*17.9)==.037)
+true(11,'c stress well below the breaking stress of a steel wire (above 1e9 Pa)',S<1e9)
+t=math.sqrt(2*1.5/g); s=38.0*t; D=math.hypot(18.5,s)
+ck(11,'d time / s',t,.553,.0005); ck(11,'d along tangent / m',s,21.0,.05); ck(11,'d distance / m',D,28.0,.05); ck(11,'d distance from the printed values / m',math.hypot(18.5,21.0),28.0,.05); true(11,'d 28 m',s2(D)==28 and s2(math.hypot(18.5,38*.55))==28)
+printed(11,'= 109&nbsp;N (109.28)','109.28 ÷ 2 = 54.64&nbsp;N {M}; stress = 54.64 ÷','= 4.35{x10(8)}&nbsp;Pa','= 0.037&nbsp;m (37&nbsp;mm)','0.553&nbsp;s','= 21.0&nbsp;m','= 28&nbsp;m (28.0)')
+given(12,'1.2&nbsp;mm','1.0{x10(-9)}&nbsp;{si("m^2")}','2330&nbsp;','49&nbsp;{si("N m^-1")}','about 21&nbsp;kHz','2.0&nbsp;μm','1.0120 times','about 1.2{x10(-8)}&nbsp;m','8000 times','0.80&nbsp;mA','falls by 0.30%','into the page','sinusoidal')
+l=1.2e-3; k=49; mb=2330*1.0e-9*l; f=math.sqrt(k/mb)/2/pi
+force_y=lambda ix,bz:-ix*bz
+true(12,'a current to the right and field into the page: force up the page, away from the plate below',force_y(1,-1)>0 and force_y(-1,-1)<0)
+ck(12,'b mass / 1e-9 kg',mb/1e-9,2.80,.005); ck(12,'b f / 1e4 Hz',f/1e4,2.11,.005); ck(12,'b f from the printed mass / 1e4 Hz',math.sqrt(49/2.80e-9)/2/pi/1e4,2.11,.005); true(12,'b rounds to 21 kHz',s2(f)==21000)
+lo,hi=0,1e-6
+for _ in range(80):
+    A=(lo+hi)/2; lo,hi=(A,hi) if (2.0e-6+A)/(2.0e-6-A)<1.0120 else (lo,A)
+ck(12,'c amplitude / 1e-8 m',A/1e-8,1.19,.005); ck(12,'c printed working / 1e-8 m',2.0e-6*.0120/2.0120/1e-8,1.19,.005); ck(12,'c accepted route / 1e-8 m',.0120*2.0e-6/2/1e-8,1.20,.0005); true(12,'c rounds to 1.2e-8',s2(A)==1.2e-8)
+F0=k*A/8000; I0=.80e-3*math.sqrt(2); Bf=F0/(I0*l)
+ck(12,'d constant-force displacement / 1e-12 m',A/8000/1e-12,1.49,.005); ck(12,'d the same from the printed amplitude / 1e-12 m',1.19e-8/8000/1e-12,1.49,.005); ck(12,'d force / 1e-11 N',F0/1e-11,7.3,.05); ck(12,'d force from the printed displacement / 1e-11 N',49*1.49e-12/1e-11,7.3,.05); ck(12,'d peak current / mA',I0/1e-3,1.13,.005)
+ck(12,'d flux density / 1e-5 T',Bf/1e-5,5.4,.05); ck(12,'d flux density from the printed values / 1e-5 T',7.3e-11/(1.13e-3*1.2e-3)/1e-5,5.4,.05)
+for a in (1.19e-8,1.2e-8,1.20e-8,A):
+    for i in (1.1e-3,1.13e-3,I0): true(12,f'd accept 5.3 to 5.6 holds {49*a/8000/(i*l)/1e-5:.2f}',5.3<=round(49*a/8000/(i*l)/1e-5,1)<=5.6)
+true(12,'d the rms current gives a value outside the accepted range',F0/(.80e-3*l)>5.65e-5)
+fw=math.sqrt(k*(1-.0030)/mb)/2/pi
+ck(12,'e root of 0.9970',math.sqrt(.9970),.9985,.00005); ck(12,'e fall / %',100*(1-fw/f),.15,.005); ck(12,'e fall / Hz',f-fw,32,.5); ck(12,'e fall from the printed values / Hz',.0015*21.1e3,32,.5); ck(12,'e fall from 21 kHz / Hz',.0015*21e3,31.5,.05)
+resp=lambda r:1/math.sqrt((1-r*r)**2+(r/8000)**2)
+ck(12,'e a driven mass on a spring this lightly damped has 8000 times the displacement at resonance',resp(1),8000,.5); true(12,f'e amplitude after warming is {resp(f/fw)/resp(1):.3f} of the amplitude at resonance',resp(f/fw)/resp(1)<.1)
+true(12,'the bar stays rigid: its own lowest bending frequency (ends supported, 40 um wide) is above 3 times f',pi/2/l**2*40e-6/math.sqrt(12)*math.sqrt(1.6e11/2330)>3*f)
+printed(12,'(Chapters 4, 6 and 7)','towards the top of the page, away from the fixed plate','= 2.80{x10(-9)}&nbsp;kg','√(49 ÷ 2.80{x10(-9)}) = 2.11{x10(4)}&nbsp;Hz (21.1&nbsp;kHz)','2.0{x10(-6)} × 0.0120 ÷ 2.0120 = 1.19{x10(-8)}&nbsp;m','accept 1.20{x10(-8)}&nbsp;m','1.19{x10(-8)} ÷ 8000 = 1.49{x10(-12)}&nbsp;m','49 × 1.49{x10(-12)} = 7.3{x10(-11)}&nbsp;N','0.80 × √2 = 1.13&nbsp;mA','7.3{x10(-11)} ÷ (1.13{x10(-3)} × 1.2{x10(-3)}) = 5.4{x10(-5)}&nbsp;T','accept 5.3{x10(-5)} to 5.6{x10(-5)}&nbsp;T','√0.9970 = 0.9985','0.15% of 21.1&nbsp;kHz, which is 32&nbsp;Hz','accept 30 to 32&nbsp;Hz')
+given(13,'2400&nbsp;kg','85%','obeys Hooke’s law')
+ts=[i/1000 for i in range(4001)]; vm=max(map(FR2A_V,ts)); up0=[i/1000 for i in range(3999) if FR2A_V(ts[i])<=1e-12<FR2A_V(ts[i+1])]
+Tp=(up0[-1]-up0[0])/(len(up0)-1); w=2*pi/Tp; Am=vm/w
+ck(13,'a maximum speed from the curve',vm,.36,.005); ck(13,'a period from the curve',Tp,1.6,.05); ck(13,'a omega',w,3.927,.0005); ck(13,'a amplitude from the printed omega / m',.36/3.927,.0917,.00005); ck(13,'b from the printed values',3.927**2*.0917,1.4,.05); true(13,'c accepted k covers a period read as 1.575 s to 1.625 s',3.55e4<4*pi**2*2400/1.625**2 and 4*pi**2*2400/1.575**2<3.85e4); ck(13,'a amplitude / m',Am,.092,.0005); ck(13,'b amplitude used',Am,.0917,.00005)
+lo,hi=.35*1.58/2/pi,.37*1.62/2/pi; true(13,f'a accept 0.088 to 0.095 against readings {lo:.4f} to {hi:.4f}',s2(lo)==.088 and s2(hi)==.095)
+ck(13,'b acceleration',w*w*Am,1.4,.05); lo,hi=.35*2*pi/1.62,.37*2*pi/1.58; true(13,f'b accept 1.3 to 1.5 holds {lo:.2f} to {hi:.2f}',1.3<=lo and hi<=1.5)
+slope=lambda t:(FR2A_V(t+1e-5)-FR2A_V(t-1e-5))/2e-5
+for t in (.8,2.4,4.0): true(13,f'b steepest downwards at {t}',abs(slope(t)+w*vm)<1e-4)
+E=.5*2400*vm**2; Et=E-.5*2400*(.85*vm)**2
+kk=4*pi*pi*2400/1.6**2; ck(13,'c spring constant',kk,3.70e4,50); ck(13,'c change in length / m',2400*9.81/kk,.64,.005); ck(13,'c change in length from the printed k',2400*9.81/3.70e4,.64,.005)
+lo,hi=[2400*9.81/(4*pi*pi*2400/t**2) for t in (1.58,1.62)]; true(13,f'c accept 0.62 to 0.65 holds {lo:.3f} to {hi:.3f}',.62<=lo and hi<=.655)
+ck(13,'d first energy / J',E,156,.5); ck(13,'d transferred / J',Et,43,.5); ck(13,'d fraction',.85**2,.7225,.00005); ck(13,'d from the printed values',(1-.7225)*156,43,.5)
+lo,hi=[(1-.7225)*.5*2400*u*u for u in (.35,.37)]; true(13,f'd accept 40 to 46 holds {lo:.1f} to {hi:.1f}',40<=lo and hi<=46); printed(13,'0.85<sup>2</sup> = 0.7225','(1 − 0.7225) × 156 = 43&nbsp;J','accept 40 to 46&nbsp;J')
+printed(13,'= 3.927&nbsp;','0.36 ÷ 3.927 = 0.092&nbsp;m (0.0917)','3.927<sup>2</sup> × 0.0917','accept 0.088 to 0.095&nbsp;m','= 1.4&nbsp;','accept 1.3 to 1.5','0.8&nbsp;s (or 2.4&nbsp;s or 4.0&nbsp;s)','= 3.7{x10(4)}&nbsp;','(3.70{x10(4)}; accept 3.6{x10(4)} to 3.8{x10(4)})','= 0.64&nbsp;m {M}','accept 0.62 to 0.65&nbsp;m','<b>d</b> Energy of the oscillation','= 156&nbsp;J','= 0.7225 of')
+given(14,'1900&nbsp;kg','1.01{x10(5)}&nbsp;Pa','12&nbsp;°C','0.029&nbsp;','0.0040&nbsp;','about 1.24&nbsp;')
+To=12+dT; nv=1.01e5/R/To; ro=nv*.029; rh=nv*.0040; Vh=1900/(ro-rh)
+ck(14,'a mol in 1 m3',nv,42.65,.005); ck(14,'a density from the printed moles',42.65*.029,1.237,.0005); ck(14,'a density',ro,1.237,.0005)
+ck(14,'b helium density',rh,.171,.0005); ck(14,'b helium density from the printed moles',42.65*.0040,.171,.0005); ck(14,'b difference',ro-rh,1.066,.0005); ck(14,'b difference from the printed values',1.237-.171,1.066,1e-9)
+ck(14,'b volume / m3',Vh,1.78e3,5); ck(14,'b volume from the printed values',1900/1.066,1.78e3,5); ck(14,'b without the helium',1900/1.237,1540,5)
+true(14,'b the weights balance at this volume',abs(1900+rh*Vh-ro*Vh)<1e-6)
+for w in (1900/(1.24-.17),1900/(1.24-.171),1900/(1.237-.17),Vh): true(14,f'b {w:.0f} is inside the accepted 1770 to 1790',1770<=w<=1790)
+true(14,'c equal numbers in equal volumes, so the densities are in the ratio of the molar masses',abs(rh/ro-.0040/.029)<1e-12)
+printed(14,'= 42.65&nbsp;mol','42.65 × 0.029 = 1.237&nbsp;','42.65 × 0.0040 = 0.171&nbsp;','1900 ÷ (1.237 − 0.171) = 1900 ÷ 1.066 = 1.78{x10(3)}','accept 1.77{x10(3)} to 1.79{x10(3)}','1900 ÷ 1.237 = 1540&nbsp;')
+
+load('body_R2.py',[21, 25, 12, 19, 26, 29])
+G,ME,RE,g,e=6.67e-11,5.97e24,6.37e6,9.81,1.60e-19
+
+given(1,'4.2{x10(5)}&nbsp;kg','410&nbsp;km above','30 days','falls by 2.0&nbsp;km','1600&nbsp;{si("m^2")}','about 7.7&nbsp;{si("km s^-1")}','thrust of 890&nbsp;N','speed of 3.0&nbsp;{si("km s^-1")} relative',"−{fr('<i>GMm</i>','2<i>r</i>')}")
+m,r1=4.2e5,RE+410e3; r2=r1-2.0e3
+v=math.sqrt(G*ME/r1); ck(1,'a r / m',r1,6.78e6,1); ck(1,'a speed',v,7.66e3,5); printed(1,'<i>v</i> = √(6.67{x10(-11)} × 5.97{x10(24)} ÷ 6.78{x10(6)}) = 7.66{x10(3)}')
+true(1,'a rounds to the quoted 7.7 km/s',round(v/1e3,1)==7.7)
+kin=lambda r:.5*m*(G*ME/r); pot=lambda r:-G*ME*m/r; tot=lambda r:kin(r)+pot(r)
+true(1,'the total energy given in the stem is right',abs(tot(r1)/(-G*ME*m/(2*r1))-1)<1e-12)
+ck(1,'b total energy before / J',tot(r1),-1.233360e13,5e6); ck(1,'b total energy after / J',tot(r2),-1.233724e13,5e6); printed(1,'−1.233360{x10(13)}&nbsp;J and −1.233724{x10(13)}&nbsp;J')
+ck(1,'b difference of the two printed energies / J',1.233724e13-1.233360e13,3.64e9,5e6)
+ck(1,'b lower radius / m',r2,6.778e6,1); printed(1,"'6.778'+x10(6)","'6.780'+x10(6)")
+lost=tot(r1)-tot(r2); T=30*24*3600; d=v*T; F=lost/d
+ck(1,'b energy lost / J',lost,3.64e9,5e6); printed(1,'= 3.64{x10(9)}&nbsp;J')
+ck(1,'b distance / m',d,1.99e10,5e7); ck(1,'b distance from the printed speed / m',7.66e3*T,1.99e10,5e7); printed(1,'= 1.99{x10(10)}&nbsp;m')
+ck(1,'b drag / N',F,.18,.005); ck(1,'b drag to 3 figures',F,.183,.0005); ck(1,'b drag from the printed values / N',3.64e9/1.99e10,.183,.0005); printed(1,'= 0.183&nbsp;N, which is 0.18&nbsp;N to 2 significant figures {M}','0.183 ÷ (1600')
+true(1,'b speed almost constant, so distance = vt',math.sqrt(G*ME/r2)/v-1<2e-4)
+rho=F/(1600*v**2); ck(1,'c density',rho,1.9e-12,.5e-13); printed(1,'= 1.9{x10(-12)}','accept 1.9 to 2.0{x10(-12)}&nbsp;{si("kg m^-3")}')
+true(1,'c early rounding stays in 1.9 to 2.0',all(1.85e-12<=a/(1600*b**2)<2.05e-12 for a in(.18,.183,.1832) for b in(7.66e3,7.7e3,v)))
+ck(1,'d work done each second / J',890*v,6.82e6,5e3); ck(1,'d time / s',lost/(890*v),534,.5); ck(1,'d time from the printed values / s',3.64e9/6.82e6,534,.5); ck(1,'d time in minutes',lost/(890*v)/60,9,.5)
+printed(1,'890 × 7.66{x10(3)} = 6.82{x10(6)}&nbsp;J','÷ (6.82{x10(6)}) = 534&nbsp;s, about 9 minutes','accept 520 to 540&nbsp;s','890<i>t</i> = 0.183 × 30 × 24 × 3600')
+true(1,'d early rounding and the drag route stay in 520 to 540',all(520<=x<=540 for x in [E/(890*u) for E in(3.6e9,3.64e9) for u in(7.66e3,7.7e3)]+[f*T/890 for f in(.18,.183)]))
+a=(r1+r2)/2; vis=lambda r:math.sqrt(G*ME*(2/r-1/a)); burn=m*((vis(r2)-math.sqrt(G*ME/r2))+(math.sqrt(G*ME/r1)-vis(r1)))/890
+ck(1,'d time from two short burns on a transfer orbit / s',burn,534,1); true(1,'d drag is negligible compared with 890 N',F/890<1e-3)
+rate=890/3.0e3; gas=rate*lost/(890*v); ck(1,'e rate / kg per s',rate,.2967,5e-5); ck(1,'e mass / kg',gas,158,.5); ck(1,'e mass to 2 figures',gas,160,5); ck(1,'e mass from the printed values / kg',.2967*534,158,.5)
+printed(1,'= 0.2967&nbsp;','0.2967 × 534 = 160&nbsp;kg (158)','accept 150 to 160&nbsp;kg'); true(1,'e early rounding stays in 150 to 160',all(145<=q*t<165 for q in(.30,.297,rate) for t in(520,530,534,540))); true(1,'e mass of the station almost constant',gas/m<1e-3)
+
+given(2,'difference of 45.0&nbsp;kV','ion = 1.993{x10(-26)}&nbsp;kg','ion = 2.325{x10(-26)}&nbsp;kg','carbon-14 = 5730&nbsp;years','0.600&nbsp;m from the slit','In 60&nbsp;s','2.4&nbsp;μA and 630 carbon-14 ions','1.2{x10(-12)} carbon-14 atoms for each','mass of 1.0&nbsp;mg','charge of +<i>e</i>')
+V,m12,m14,Dm=45.0e3,1.993e-26,2.325e-26,.600
+u12=1.661e-27*12; ck(2,'mass of carbon-12 from u / kg',u12,m12,1e-29); ck(2,'mass of carbon-14 (14.003 u) / kg',14.003*1.661e-27,m14,2e-29)
+v=math.sqrt(2*e*V/m12); B=m12*v/(e*Dm/2); ck(2,'a speed',v,8.50e5,500); ck(2,'a B / T',B,.353,.0005); ck(2,'a B from the printed speed / T',1.993e-26*8.50e5/(1.6e-19*.300),.353,.0005); ck(2,'a B if 0.600 m is the radius / T',B/2,.176,.0005)
+printed(2,'= 8.50{x10(5)}','= 0.353&nbsp;T','gives 0.176&nbsp;T')
+dia=lambda mm,b:2*math.sqrt(2*mm*V/e)/b
+gap=dia(m14,B)-dia(m12,B); ck(2,'b carbon-14 diameter / m',dia(m14,B),.648,.0005); ck(2,'b distance / m',gap,.048,.0005); printed(2,'= 0.648&nbsp;m','0.648 − 0.600 = 0.048&nbsp;m')
+true(2,'b using the rounded B gives the same',round(dia(m14,.353)-.600,3)==.048 and round(dia(m14,.35)-dia(m12,.35),3)==.048); ck(2,'b carbon-14 diameter with 0.35 T / m',dia(m14,.35),.653,.0005); ck(2,'b distance with 0.35 T / m',.653-.600,.053,1e-9); printed(2,'use 0.353&nbsp;T','the diameter is 0.653&nbsp;m, which gives 0.053&nbsp;m')
+ck(2,'b distance if r were proportional to m / m',Dm*(m14/m12-1),.100,.0005); printed(2,'would give 0.100&nbsp;m')
+n12=2.4e-6*60/e; now=630/n12; ck(2,'c carbon-12 ions',n12,9.0e14,5e12); ck(2,'c ratio now',now,7.0e-13,5e-15); L=math.log(1.2e-12/now); ck(2,'c ln',L,.539,.0005)
+age=L*5730/math.log(2); ck(2,'c age / years',age,4460,5); ck(2,'c age to 2 figures',age,4.5e3,50); ck(2,'c age from the printed ln / years',.539*5730/math.log(2),4460,5)
+printed(2,'= 9.0{x10(14)}','= 7.0{x10(-13)} {M}','= 0.539 =','= 4.5{x10(3)}&nbsp;years (4460) {M} (accept 4400 to 4500&nbsp;years)')
+true(2,'c early rounding stays in 4400 to 4500',all(4400<=round(x,-2)<=4500 for x in(.54*5730/math.log(2),.539/1.21e-4,.539/1.2e-4,.54/1.2e-4)))
+N12=1.0e-6/m12; N14=N12*now; lam=math.log(2)/(5730*365*24*3600); A=lam*N14
+ck(2,'d carbon-12 atoms',N12,5.02e19,5e16); ck(2,'d carbon-12 atoms from the molar mass',1.0e-3/12*6.02e23,5.02e19,1e17); ck(2,'d carbon-14 atoms',N14,3.51e7,5e4); ck(2,'d carbon-14 atoms from the printed values',5.02e19*7.0e-13,3.51e7,5e4)
+ck(2,'d decay constant',lam,3.84e-12,5e-15); ck(2,'d activity / Bq',A,1.35e-4,5e-7); ck(2,'d activity from the printed values / Bq',3.84e-12*3.51e7,1.35e-4,5e-7)
+printed(2,'= 5.02{x10(19)},','= 3.51{x10(7)}','= 3.84{x10(-12)}','= 1.35{x10(-4)}&nbsp;Bq {M} (accept 1.3 to 1.4{x10(-4)}&nbsp;Bq)')
+true(2,'d early rounding stays in 1.3e-4 to 1.4e-4',all(1.25e-4<=p*q<1.45e-4 for p in(3.8e-12,3.84e-12,lam) for q in(3.5e7,3.51e7,N14)))
+ck(2,'e decays in a day',A*86400,11.7,.1); ck(2,'e decays in a day from the printed activity',1.35e-4*86400,11.7,.05); ck(2,'e days for 630 decays',630/A/86400,54,.5); ck(2,'e days from the printed value',630/11.7,54,.5); ck(2,'e decays in 60 s',1.35e-4*60,.008,.0005); printed(2,'× 24 × 3600 = 11.7 decays','630 ÷ 11.7 = 54 days','× 60 = 0.008 decays')
+true(2,'speeds far below c',v<.01*3e8)
+
+given(3,'1.2&nbsp;F','15&nbsp;V','5.0&nbsp;mΩ','to fall to 5.0&nbsp;V','4.0&nbsp;mm','0.20&nbsp;mm thick','25% of the energy','at 20&nbsp;°C','8900&nbsp;','1455&nbsp;°C','440&nbsp;','2.98{x10(5)}')
+Cp,V0,R=1.2,15,5.0e-3
+ck(3,'a RC / s',R*Cp,6.0e-3,5e-5); ck(3,'a current / A',V0/R,3.0e3,50); printed(3,'= 6.0{x10(-3)}&nbsp;s','= 3.0{x10(3)}&nbsp;A')
+t=-R*Cp*math.log(5.0/V0); ck(3,'b time / s',t,6.6e-3,5e-5); printed(3,'= 6.6{x10(-3)}&nbsp;s')
+E=.5*Cp*V0**2; ck(3,'c stored / J',E,135,.5); ck(3,'c to nickel / J',.25*E,34,.5); printed(3,'= 135&nbsp;J','= 34&nbsp;J')
+mn=8900*pi*(4.0e-3/2)**2*2*.20e-3; ck(3,'c mass / kg',mn,4.5e-5,5e-7); ck(3,'c mass to 3 figures',mn,4.47e-5,5e-8); printed(3,'= 4.5{x10(-5)}&nbsp;kg','4.47{x10(-5)} ×')
+need=mn*440*(1455-20)+mn*2.98e5; ck(3,'c needed / J',need,42,.5); printed(3,'= 42&nbsp;J'); true(3,'c not enough',.25*E<need and 34<42)
+ck(3,'c without latent heat / J',mn*440*1435,28,.5); printed(3,'only 28&nbsp;J'); true(3,'c without latent heat the conclusion reverses',mn*440*1435<.25*E)
+
+given(4,'0.30&nbsp;T','0.12&nbsp;m long','2.4&nbsp;mΩ','0.50&nbsp;kg','1.5&nbsp;{si("m s^-1")}','1.28&nbsp;','0.012&nbsp;kg','900&nbsp;','about 0.05&nbsp;V')
+B,l,R,m,u=.30,.12,2.4e-3,.50,1.5
+em=B*l*u; ck(4,'a area per second',l*u,.18,1e-9); ck(4,'a emf / V',em,.054,1e-9); printed(4,'= 0.18&nbsp;','= 0.054&nbsp;V'); true(4,'a rounds to 0.05',round(em,2)==.05)
+cross=lambda a,b:(a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0])
+true(4,'b current up the page in a field into the page gives a force to the left',cross((0,1,0),(0,0,-1))==(-1,0,0)); printed(4,'gives a current up the page')
+I=em/R; F=B*I*l; ck(4,'c current / A',I,22.5,.05); ck(4,'c force / N',F,.81,.005); ck(4,'c deceleration',F/m,1.6,.05); printed(4,'= 22.5&nbsp;A','= 0.81&nbsp;N','= 1.6&nbsp;')
+ck(4,'c with 0.05 V',B*l*.05/R/m,1.5,.05); printed(4,'(Accept 1.5&nbsp;','<i>Blv</i> = 0.30 × 0.12 × 1.5 = 0.054&nbsp;V','anticlockwise in the diagram')
+x,s,dt=0,u,1e-5
+while x<.20: s-=B*B*l*l*s/(R*m)*dt; x+=s*dt
+ck(4,'speed when a loop 0.20 m long is inside',s,1.28,.005)
+dk=.5*m*(u**2-1.28**2); ck(4,'e energy / J',dk,.153,.0005); ck(4,'e temperature rise / K',dk/(.012*900),.014,.0005); printed(4,'= 0.153&nbsp;J','= 0.014&nbsp;K')
+ck(4,'mass of a loop 0.20 m by 0.12 m of this resistance (density 2700, resistivity 2.65e-8)',2700*2.65e-8*.64**2/R,.012,.0005)
+
+given(5,'speed of 45&nbsp;','is 48&nbsp;kN','efficiency of 85%','25.00&nbsp;kV rms','1.0{x10(-4)}&nbsp;{si("m^2")}','1.7{x10(-8)}','25.52&nbsp;kV rms','from 25&nbsp;kV to 1.5&nbsp;kV','about 100&nbsp;A')
+use=48e3*45; Pin=use/.85; I=Pin/25.00e3; ck(5,'a useful power / W',use,2.16e6,5e3); ck(5,'a input / W',Pin,2.54e6,5e3); ck(5,'a current / A',I,102,.5); ck(5,'a current from the printed power / A',2.54e6/25e3,102,.5)
+printed(5,'= 2.16{x10(6)}&nbsp;W','= 2.54{x10(6)}&nbsp;W','= 102&nbsp;A {M}'); true(5,'a rounds to 100 A',round(I,-1)==100)
+drop=25.52e3-25.00e3; R=drop/I; Lw=R*1.0e-4/1.7e-8; ck(5,'b pd along the wire / kV',drop/1e3,.52,1e-9); ck(5,'b R from the printed current / ohm',520/102,5.10,.005); ck(5,'b R unrounded / ohm',R,5.1,.05); ck(5,'b distance / m',Lw,3.0e4,500); ck(5,'b distance from the printed values / m',5.10*1.0e-4/1.7e-8,3.0e4,500)
+ck(5,'b distance with 100 A / km',520/100*1.0e-4/1.7e-8/1e3,31,.5); printed(5,'= 0.52&nbsp;kV','520 ÷ 102 = 5.10&nbsp;Ω','= 3.0{x10(4)}&nbsp;m, which is 30&nbsp;km {M} (accept 31&nbsp;km')
+Is=Pin/1.5e3; ck(5,'c secondary current / A',Is,1.7e3,50); ck(5,'c from the printed current / A',102*25/1.5,1.7e3,50); ck(5,'c with 100 A',100*25/1.5,1.7e3,50); printed(5,'102 × 25 ÷ 1.5 = 1.7{x10(3)}&nbsp;A')
+ck(5,'d ratio of the currents',Is/I,17,.5); ck(5,'d pd along the wire at 1.5 kV / kV',Is*R/1e3,9,.5); printed(5,'about 17 times smaller','about 9&nbsp;kV along the wire'); true(5,'d a 1.5 kV supply could not work',Is*R>1.5e3)
+
+given(6,'moves through equal distances','includes the resistance of the coil')
+om,A=2*pi,1.; xs=[A*math.cos(om*k/1000) for k in range(1001)]; emf=[(xs[k+1]-xs[k-1]) for k in range(1,1000)]; k=max(range(len(emf)),key=lambda i:abs(emf[i]))
+true(6,'emf is greatest at x = 0 when flux linkage is linear in x',abs(xs[k+1])<.01)
+
+load('body_R2.py',[24, 18, 14, 20, 23, 30])
+C='#000'; FR2R='#000'; D={}
+def fr2_g(xs,ys,xl,yl,u=7,n=10,**k): D.update(k,xs=xs,ys=ys,n=n); return ''
+exec(defs('fr2c'))
+G=6.67e-11; c=3.00e8; h=6.63e-34; NA=6.02e23; e=1.60e-19; Msun=1.99e30; AU=1.50e11
+small=lambda v,step:abs(v/step-round(v/step))<1e-6
+
+given(1,'0.220&nbsp;','6.29&nbsp;MeV','34&nbsp;eV','1.60{x10(-19)}&nbsp;C','12&nbsp;pF','10&nbsp;GΩ','3{x10(-14)}')
+fr2c_radon(); pts=D['pts']; m,b=D['lines'][0][:2]
+xm=sum(x for x,_ in pts)/len(pts); ym=sum(y for _,y in pts)/len(pts)
+bm=sum((x-xm)*(y-ym) for x,y in pts)/sum((x-xm)**2 for x,_ in pts); bb=ym-bm*xm
+ck(1,'drawn gradient is the least-squares gradient',bm,m,.00002); ck(1,'drawn intercept is the least-squares intercept',bb,b,.005)
+true(1,'points scatter about the line by less than 0.06',0<max(abs(y-m*x-b) for x,y in pts)<.06)
+ck(1,'line at 0',m*0+b,4.10,.005); ck(1,'line at 200',m*200+b,1.60,.006)
+pairs=6.29e6/34; Q=pairs*e
+ck(1,'a pairs',pairs,1.85e5,500); ck(1,'a charge',Q,2.96e-14,.005e-14); printed(1,'1.85{x10(5)}','2.96{x10(-14)}')
+I0=math.exp(bb)*1e-12; A0=I0/Q; lam=-bm; T=math.log(2)/lam
+ck(1,'b current / pA',I0*1e12,60,.5); ck(1,'b current, 3 figures',math.exp(4.10),60.3,.05); ck(1,'b activity',A0,2.0e3,50); printed(1,'60&nbsp;pA','60.3{x10(-12)}','2.0{x10(3)}&nbsp;Bq')
+acts=[math.exp(v)*1e-12/q for v in (4.05,4.10,4.15) for q in (Q,3e-14)]
+true(1,f'b range {min(acts):.0f} to {max(acts):.0f}',1.9e3<=min(acts) and max(acts)<2.15e3); printed(1,'accept 1.9{x10(3)} to 2.1{x10(3)}')
+ck(1,'c decay constant',lam,.0125,.00005); ck(1,'c half-life from the printed points',math.log(2)/((4.10-1.60)/200),55,.5)
+hs=[math.log(2)/((4.10+a-1.60-d)/200) for a in (-.05,0,.05) for d in (-.05,0,.05)]
+true(1,f'c range {min(hs):.1f} to {max(hs):.1f}',53<=min(hs) and max(hs)<=58); printed(1,'accept 53&nbsp;s to 58&nbsp;s','0.0125','55&nbsp;s')
+N=A0/lam; ck(1,'d activity, 3 figures',A0,2.04e3,5); ck(1,'d nuclei',N,1.63e5,500); ck(1,'d mass',N*.220/NA,6.0e-20,.05e-20); printed(1,'2.04{x10(3)}','1.63{x10(5)}','1.6{x10(5)}','6.0{x10(-20)}')
+ms=[a*t/math.log(2)*.220/NA for a in (1.9e3,2.1e3) for t in (53,58)]
+ck(1,'d lowest mass',min(ms),5.3e-20,.05e-20); true(1,f'd highest mass {max(ms):.3g} inside the accepted range',max(ms)<6.55e-20); printed(1,'accept 5.3{x10(-20)} to 6.5{x10(-20)}')
+ck(1,'e time constant',10e9*12e-12,.12,.0005); true(1,'e time constant is much shorter than the half-life',T/.12>100); printed(1,'0.12&nbsp;s')
+
+given(2,'diameter 1.8&nbsp;m','at least 1.1&nbsp;eV','5.5{x10(-7)}&nbsp;rad','wavelength 650&nbsp;nm','2.6{x10(4)} photons','in 120&nbsp;s','is 85%')
+E0=1.1*e; lm=h*c/E0; tm=lm/1.8; tf=650e-9/1.8
+ck(2,'a smallest photon energy',E0,1.76e-19,1e-24); ck(2,'a longest wavelength',lm,1.13e-6,.005e-6); ck(2,'a resolution at the longest wavelength',tm,6.3e-7,.05e-7); ck(2,'a resolution from the printed wavelength',1.13e-6/1.8,6.3e-7,.05e-7); ck(2,'a resolution from 1.1 μm',1.1e-6/1.8,6.1e-7,.05e-7)
+true(2,'a stars are not resolved at the longest wavelength, even with it rounded',5.5e-7<1.1e-6/1.8<tm); true(2,'a stars are resolved at shorter visible wavelengths',400e-9/1.8<5.5e-7)
+printed(2,'= 1.76{x10(-19)}&nbsp;J.','= 1.13{x10(-6)}&nbsp;m {M}','= 6.3{x10(-7)}&nbsp;rad {M}','accept 6.1{x10(-7)}&nbsp;rad','can’t resolve the stars at the longest wavelengths'); ck(2,'a longest wavelength resolved',5.5e-7*1.8,9.9e-7,.05e-7); true(2,'a it is shorter than the longest detected',5.5e-7*1.8<lm); printed(2,'= 9.9{x10(-7)}&nbsp;m, which is shorter')
+ck(2,'b first minimum',tf,3.6e-7,.05e-7); true(2,'b the centres are further apart than the first minimum',tf<5.5e-7); printed(2,'= 3.6{x10(-7)}&nbsp;rad {M}','By the Rayleigh criterion','so the telescope can resolve the stars {M}'); ck(2,'a with a factor of 1.22',1.22*lm/1.8,7.7e-7,.05e-7); ck(2,'a with a factor of 1.22 and 1.1 μm',1.22*1.1e-6/1.8,7.5e-7,.05e-7); ck(2,'b with a factor of 1.22',1.22*tf,4.4e-7,.05e-7); true(2,'the conclusions are the same with a factor of 1.22',1.22*tf<5.5e-7<1.22*1.1e-6/1.8); printed(2,'or 7.5{x10(-7)} to 7.7{x10(-7)}&nbsp;rad with a factor of 1.22','accept 4.4{x10(-7)}&nbsp;rad with a factor of 1.22','650&nbsp;nm is shorter than 9.9{x10(-7)}&nbsp;m')
+Ep=h*c/650e-9; na=2.6e4/.85; pw=na*Ep/120; ar=pi*.9**2; I2=pw/ar
+ck(2,'c photon energy',Ep,3.06e-19,.005e-19); ck(2,'c photons arriving',na,3.06e4,50); ck(2,'c power',pw,7.80e-17,.005e-17); ck(2,'c power from the printed values',3.06e4*3.06e-19/120,7.80e-17,.005e-17); ck(2,'c area',ar,2.54,.005); ck(2,'c intensity',I2,3.1e-17,.05e-17); ck(2,'c intensity from the printed values',7.80e-17/2.54,3.1e-17,.05e-17)
+ii=[p*n/(a*120) for p in (3.06e-19,3.1e-19,Ep) for n in (3.06e4,3.1e4,na) for a in (2.5,2.54,2.545,ar)]
+true(2,f'c range {min(ii):.3g} to {max(ii):.3g}',2.95e-17<=min(ii) and max(ii)<3.25e-17)
+printed(2,'= 3.06{x10(-19)}&nbsp;J {M}','= 3.06{x10(4)} {M}','= 7.80{x10(-17)}&nbsp;W {M}','= 2.54&nbsp;','= 3.1{x10(-17)}&nbsp;','accept 3.0{x10(-17)} to 3.2{x10(-17)}')
+
+given(3,'total mass 12&nbsp;kg','area 1200&nbsp;','1.10{x10(11)}&nbsp;m from','radiates 3.85{x10(26)}&nbsp;W','about 0.02&nbsp;N')
+rs=1.10e11; Ls=3.85e26; Is=Ls/(4*pi*rs**2); Pw=Is*1200; Fl=2*Pw/c; Fg=G*Msun*12/rs**2
+true(3,'a momentum change is 2E/c for any wavelength',all(abs(2*h/x-2*(h*c/x)/c)<1e-12*h/x for x in (4e-7,7e-7)))
+ck(3,'b intensity',Is,2532,.5); ck(3,'b energy each second',Pw,3.04e6,.005e6); ck(3,'b energy each second from the printed intensity',2532*1200,3.04e6,.005e6); ck(3,'b force',Fl,.0203,.00005); ck(3,'b force, 4 figures',Fl,.02026,.000005); ck(3,'b force from the printed values',2*2532*1200/3e8,.02026,.000005); printed(3,'{fr("2 × 2532 × 1200",f"3.00{x10(8)}")}'); ck(3,'b force, 1 figure',Fl,.02,.005)
+printed(3,'= 2532&nbsp;','= 3.04{x10(6)}&nbsp;J','= 0.0203&nbsp;N (0.02026). By Newton’s third law')
+ck(3,'c gravitational force',Fg,.13164,.000005); ck(3,'c ratio',Fl/Fg,.154,.0005); ck(3,'c ratio from the printed values',.02026/.13164,.154,.0005); ck(3,'c ratio with 0.02 N',.02/Fg,.15,.005)
+true(3,'c ratio is the same at other distances',all(abs(2*Ls*1200/(4*pi*x**2*c)/(G*Msun*12/x**2)-Fl/Fg)<1e-12 for x in (5e10,1.5e11,8e11))); printed(3,'= 0.132&nbsp;N (0.13164) {M}','= 0.154 {M} (accept 0.15)')
+per=lambda F:2*pi*math.sqrt(12*rs/F); day=86400; T3=per(Fg-Fl)
+ck(3,'d resultant',Fg-Fl,.1114,.00005); ck(3,'d resultant from the printed values',.13164-.02026,.1114,.00005); ck(3,'d period / s',T3,2.16e7,.005e7); ck(3,'d period / days',T3/day,250,.5); ck(3,'d period from the printed resultant / days',per(.1114)/day,250,.5); ck(3,'d period without a sail / days',per(Fg)/day,230,.5)
+ds=[per(a-b)/day for a in (.132,.1316,Fg) for b in (.02,.0203,Fl)]+[per(.11)/day]
+true(3,f'd range {min(ds):.2f} to {max(ds):.2f}',248.5<=min(ds) and max(ds)<252.5); printed(3,'= 0.1114&nbsp;N {M}','= 2.16{x10(7)}&nbsp;s = 250&nbsp;days {M} (accept 249 to 252&nbsp;days)','shorter, 230&nbsp;days')
+mA=Ls/(2*pi*c*G*Msun); ck(3,'e mass per unit area',mA,1.5e-3,.05e-3); ck(3,'e by the ratio',.154*12/1200,1.5e-3,.05e-3); ck(3,'e the two routes agree',Fl/Fg*12/1200,mA,1e-12); true(3,'e sunlight wins below the limit and loses above it',2*Is/c>.99*mA*G*Msun/rs**2 and 2*Is/c<1.01*mA*G*Msun/rs**2)
+printed(3,'0.154 × 0.010 = 1.5{x10(-3)}&nbsp;','= 0.010&nbsp;','= 1.5{x10(-3)}&nbsp;{si("kg m^-2")} {M}')
+
+given(4,'radiates 3.85{x10(26)}&nbsp;W','5800&nbsp;K','1.00728','0.00055','4.00151','1.45{x10(17)}','1.0&nbsp;')
+Ps=3.85e26; dm=Ps*1.45e17/c**2; lp=2.9e-3/5800; Ee=h*c/lp
+ck(4,'a peak wavelength',lp,5.0e-7,.05e-7); ck(4,'a photon energy / J',Ee,3.98e-19,.005e-19); ck(4,'a photon energy / eV',Ee/e,2.5,.05); ck(4,'a photon energy from the printed value / eV',3.98e-19/1.6e-19,2.5,.05); printed(4,'= 5.0{x10(-7)}&nbsp;m {M}','= 3.98{x10(-19)}&nbsp;J','= 2.5&nbsp;eV {M}')
+ck(4,'b mass lost',dm,6.2e26,.05e26); ck(4,'b percentage',100*dm/Msun,.031,.0005); ck(4,'b percentage from the printed mass',100*6.2e26/Msun,.031,.0005); printed(4,'f"3.85{x10(26)} × 1.45{x10(17)}"','= 6.2{x10(26)}&nbsp;kg {M}','= 0.031%')
+mb=4*1.00728+2*.00055; du=mb-4.00151; E=du*931.5
+ck(4,'c mass before',mb,4.03022,5e-6); ck(4,'c mass difference',du,.02871,5e-6); ck(4,'c energy',E,26.7,.05); ck(4,'c energy, 4 figures',E,26.74,.005); ck(4,'c energy from kg',du*1.661e-27*c**2/1.6e-13,26.8,.05); printed(4,'4.03022','0.02871','26.7&nbsp;MeV (26.74) {M}','accept 26.8&nbsp;MeV')
+true(4,'d lepton number',4*0+2*1==0+2*1 and 2!=0+2*-1)
+rate=Ps/(E*1.6e-13); fl=2*rate/(4*pi*AU**2)
+ck(4,'e nuclei each second',rate,9.00e37,.005e37); ck(4,'e neutrinos each second',2*rate,1.80e38,.005e38); ck(4,'e neutrinos through the area',fl,6.4e14,.05e14); ck(4,'e from the printed values',1.80e38/(4*pi*AU**2),6.4e14,.05e14); printed(4,'= 9.00{x10(37)} {M}','= 1.80{x10(38)} {M}','= 6.4{x10(14)} {M}')
+ff=[2*Ps/(q*1.6e-13)/(4*pi*AU**2) for q in (26.7,E,26.8,du*1.661e-27*c**2/1.6e-13,27)]; true(4,f'e range {min(ff):.4g} to {max(ff):.4g}',6.25e14<=min(ff) and max(ff)<6.45e14); printed(4,'accept 6.3{x10(14)}')
+
+given(5,'716 times','2.8{x10(30)}','21&nbsp;km','1.2{x10(-15)}')
+M=2.8e30; w=2*pi*716; R=(G*M/w**2)**(1/3); V=4/3*pi*R**3; rho=M/V
+ck(5,'b angular speed',w,4.499e3,.5); ck(5,'b cube from the printed values',G*M/(4.499e3)**2,9.23e12,.005e12); ck(5,'b cube',R**3,9.23e12,.005e12); ck(5,'b radius / km',R/1e3,21.0,.05); true(5,'b a larger radius fails',G*M/(1.01*R)**2<w**2*1.01*R and G*M/(.99*R)**2>w**2*.99*R); printed(5,'= 4.499{x10(3)}','(4.499{x10(3)})<sup>2</sup>','9.23{x10(12)}','2.10{x10(4)}&nbsp;m = 21.0&nbsp;km')
+ck(5,'c volume',V,3.87e13,.005e13); ck(5,'c volume from the printed cube',4/3*pi*9.23e12,3.87e13,.005e13); ck(5,'c density from the printed volume',M/3.87e13,7.2e16,.05e16); ck(5,'c density',rho,7.2e16,.05e16); ck(5,'c density from 21 km',M/(4/3*pi*21e3**3),7.2e16,.05e16); printed(5,'π × 9.23{x10(12)} = 3.87{x10(13)}','7.2{x10(16)}','does not prove that the object is not a black hole')
+nd=[x/(4/3*pi*1.2e-15**3) for x in (1.675e-27,1.673e-27)]
+for x in nd: ck(5,'d nuclear density',x,2.31e17,.005e17)
+true(5,f'd ratio {rho/nd[0]:.3f} is about one third',.3<rho/nd[0]<.35); printed(5,'about 1.675{x10(-27)} × <i>A</i>','{fr(f"1.675{x10(-27)}"','= 2.31{x10(17)}&nbsp;{si("kg m^-3")} {M}','one third')
+Rs=2*G*M/c**2; ck(5,'e Schwarzschild radius',Rs,4.2e3,50); true(5,'e the largest radius is above it, so a smaller one is not ruled out',Rs<R); printed(5,'4.2{x10(3)}&nbsp;m','student is not correct')
+
+true(6,'S is where the book puts the Sun, on the band drawn',(5800,4.8) in FR2c_ms)
+true(6,'red giant has a larger surface area, white dwarf a smaller one',2.51**(4.8+1.2)*(5800/3700)**4>100 and 2.51**(4.8-11.3)*(5800/18000)**4<.001)
+
+load('body_R2.py',[27, 28, 13, 16])
+D={n.targets[0].id:ast.literal_eval(n.value) for n in ast.parse(defs('fr2d').replace('-1/120',repr(-1/120)).replace('; FR2D_','\nFR2D_')).body if isinstance(n,ast.Assign)}
+def fit(p):
+    n=len(p); mx=sum(a for a,_ in p)/n; my=sum(b for _,b in p)/n
+    m=sum((a-mx)*(b-my) for a,b in p)/sum((a-mx)**2 for a,_ in p); return m,my-m*mx
+e=1.60e-19; eps=8.85e-12; k=1.38e-23; u=1.661e-27
+
+given(1,'1.00&nbsp;kg','<i>L</i> = 1.50&nbsp;m','20 oscillations','8.15&nbsp;s, 8.27&nbsp;s, 8.21&nbsp;s and 8.17&nbsp;s','0.41&nbsp;mm, 0.40&nbsp;mm, 0.39&nbsp;mm and 0.40&nbsp;mm','gradient is 4.0%','twice the diameter')
+ts=[8.15,8.27,8.21,8.17]; mt=sum(ts)/4; ht=(max(ts)-min(ts))/2; T=mt/20
+ck(1,'a mean time',mt,8.20,.005); ck(1,'a T',T,.410,.0005); ck(1,'a half range',ht,.06,.005); ck(1,'a % in T',ht/mt*100,.73,.005)
+printed(1,'8.20&nbsp;s','= 0.410&nbsp;s','0.06 ÷ 8.20 × 100 = 0.73%')
+F,m0,L0,A0,E0=9.81,1.0,1.5,1.2566e-7,2.8e9
+ck(1,'b formula against T from F/extension',2*pi*math.sqrt(m0/(F/(F*L0/(A0*E0)))),math.sqrt(4*pi**2*m0*L0/(E0*A0)),1e-9)
+P1=D['FR2D_N']; g1,c1=fit(P1); gl,cl=D['FR2D_NL']
+ck(1,'c T squared',T*T,.168,.0005); true(1,'c plotted point is T squared at 1.50 m',(1.5,.168) in P1); printed(1,'= 0.168&nbsp;')
+ck(1,'c drawn line gradient',g1,gl,1e-4); ck(1,'c drawn line intercept',c1,cl,1e-4)
+r=[y-gl*x-cl for x,y in P1]; true(1,'c points on both sides of the line',min(r)<0<max(r)); true(1,'c scatter below one small square',max(map(abs,r))<.005)
+ds=[.41,.40,.39,.40]; dm=sum(ds)/4; A=pi*(dm*1e-3/2)**2; pd=(max(ds)-min(ds))/2/dm*100
+ck(1,'d A',A,1.26e-7,.005e-7); ck(1,'d % diameter',pd,2.5,.05); ck(1,'d % A',2*pd,5.0,.05); printed(1,'= 1.26{x10(-7)}','2 × 2.5 = 5.0%')
+ck(1,'e line at 3.10 m',gl*3.1+cl,.347,.0005); ck(1,'e line at 0.90 m',gl*.9+cl,.102,.0005); ck(1,'e gradient from the printed readings',(.347-.102)/(3.10-.90),.111,.0005); true(1,'e readings are on the drawn line and are not plotted points',.89<=.90 and 3.10<=3.12 and all(x not in (.90,3.10) for x,y in P1)); true(1,'e gradient of the drawn line is accepted',.108<g1<.116)
+Ey=lambda g:4*pi**2*1.00/(g*A)
+ck(1,'e E',Ey(g1),2.8e9,.05e9); ck(1,'e E, low gradient',Ey(.108),2.9e9,.05e9); ck(1,'e E, high gradient',Ey(.116),2.7e9,.05e9); ck(1,'e E from printed values',4*pi**2/(.111*1.26e-7),2.8e9,.05e9)
+true(1,'e accepted gradients allow half a small square at each end',.108<g1-.005/2 and g1+.005/2<.116)
+printed(1,'(0.347 − 0.102) ÷ (3.10 − 0.90) = 0.111&nbsp;','0.111 × 1.26{x10(-7)}','accept 0.108 to 0.116','= 2.8{x10(9)}&nbsp;Pa (accept 2.7{x10(9)} to 2.9{x10(9)}')
+ck(1,'f % E',4.0+2*pd,9.0,.05); printed(1,'4.0 + 5.0 = 9.0%')
+p2=.01/(2*dm)*100; g2=4.0*(ht/(mt/2))/(ht/mt)
+ck(1,'g % diameter',p2,1.25,.005); ck(1,'g % A',2*p2,2.5,.05); ck(1,'g area ratio',(2*dm)**2/dm**2,4,1e-9); ck(1,'g time ratio',1/math.sqrt(4),.5,1e-9); ck(1,'g % gradient',g2,8.0,.05); ck(1,'g total',2*p2+g2,10.5,.05)
+true(1,'g no reduction',2*p2+g2>4.0+2*pd); printed(1,'= 1.25%','2.5 + 8.0 = 10.5%','would not reduce'); true(1,'stress is safe for nylon (below 400 MPa)',9.81/A<4e8)
+
+given(2,'(20.0 ± 0.5)&nbsp;mm','(0.090 ± 0.005)&nbsp;mm','470&nbsp;μF ± 5%','<i>L</i> = 0.80&nbsp;m','gradient is 3.0%','twice as wide')
+w,d,C=20.0e-3,.090e-3,470e-6; gv,cv=D['FR2D_V']; P2=D['FR2D_S']; gs,cs=D['FR2D_SL']; mg,mc=fit(P2)
+ck(2,'a line at 0',cv,1.79,.005); ck(2,'a line at 200 s',cv+200*gv,.12,.005); ck(2,'a drawn gradient',gv,-8.35e-3,.05e-3); ck(2,'a gradient from the printed readings',(.12-1.79)/200,-8.35e-3,.0005e-3); ck(2,'a RC from the printed gradient',1/8.35e-3,120,.5); ck(2,'a RC',-1/gv,120,.5); ck(2,'a R',-1/gv/C,2.6e5,.05e5)
+true(2,'a accepted gradients cover half a small square at each end',-8.7e-3<gv-.05/200 and gv+.05/200<-8.0e-3)
+true(2,'a accepted R',2.4e5<1/8.7e-3/C<1/8.0e-3/C<2.7e5); true(2,'a starts near 6 V',abs(math.exp(cv)-6)<.05)
+printed(2,'= −8.35{x10(-3)}','= 120&nbsp;s','= 2.6{x10(5)}&nbsp;Ω (accept 2.4{x10(5)} to 2.7{x10(5)}','−8.0{x10(-3)} to −8.7{x10(-3)}')
+ck(2,'a and right-hand graph agree at 0.80 m',math.log(2)*-1/gv,dict(P2)[.80],1)
+ck(2,'b ln 2',math.log(2),.69,.005)
+ck(2,'c drawn gradient',mg,gs,.005); ck(2,'c drawn intercept',mc,cs,.005); ck(2,'c line at 0.94 m',gs*.94+cs,96.4,.05); ck(2,'c gradient',mg,97,.5); ck(2,'c example triangle',(96.4-5.2)/.94,97,.5); true(2,'c reading is on the drawn line and is not at a plotted point',.94<=.95 and all(abs(x-.94)>1e-9 for x,y in D['FR2D_S']))
+rho=lambda g:g*w*d/(.69*C)
+ck(2,'c rho',rho(mg),.54,.005); ck(2,'c rho low',rho(94),.52,.005); ck(2,'c rho high',rho(100),.56,.005); ck(2,'c rho with ln 2',mg*w*d/(math.log(2)*C),.54,.005)
+printed(2,'(96.4 − 5.2) ÷ (0.94 − 0) = 97&nbsp;','accept 94 to 100','= 0.54&nbsp;Ω&nbsp;m (accept 0.52 to 0.56')
+pw,pt=.5/20*100,.005/.090*100
+ck(2,'d % w',pw,2.5,.05); ck(2,'d % d',pt,5.6,.05); ck(2,'d total',3+5+pw+pt,16,.5); true(2,'d thickness is largest',pt>max(3,5,pw)); printed(2,'= 5.6% {M}; total = 3.0 + 5.0 + 2.5 + 5.6 = 16%')
+true(2,'d eight layers: thickness no longer matters most',.005/(8*.090)*100<1)
+Rx=lambda c:c/(.69*C)
+ck(2,'e intercept',mc,5.2,.05); ck(2,'e extra R',Rx(mc),1.6e4,.05e4); ck(2,'e low',Rx(4),1.2e4,.05e4); ck(2,'e high',Rx(6),1.9e4,.05e4); printed(2,'Intercept = 5.2&nbsp;s (accept 4 to 6&nbsp;s)','= 1.6{x10(4)}&nbsp;Ω (accept 1.2{x10(4)} to 1.9{x10(4)}')
+ck(2,'total resistance at 0.80 m from the other graph',rho(mg)*.8/(w*d)+Rx(mc),-1/gv/C,.05e5)
+f=.69*C*(rho(mg)*.9/(2*w*d)+Rx(mc)); ck(2,'f line at 0.90 m',f,49,.5); true(2,'f accepted range',47<f<51); printed(2,'about 49&nbsp;s at <i>L</i> = 0.90&nbsp;m (accept 47 to 51&nbsp;s)')
+
+given(3,'nuc(252,98,"Cf")','nuc(142,56,"Ba")','nuc(106,42,"Mo")','" + 4 "+nuc(1,0,"n")','0.60&nbsp;m','barium fragment takes 57.6&nbsp;ns','molybdenum fragment takes 43.0&nbsp;ns','1.2{x10(-15)}','about 190&nbsp;MeV','198&nbsp;MeV','7.465&nbsp;MeV for californium-252','8.311&nbsp;MeV for barium-142')
+true(3,'equation balances',142+106+4==252 and 56+42==98)
+vB,vM=.60/57.6e-9,.60/43.0e-9; MeV=1e6*e
+ck(3,'a ratio of speeds',vM/vB,1.34,.005); ck(3,'a ratio of masses',142/106,1.34,.005); true(3,'a ratios agree within the precision of the times',57.55/43.05<142/106<57.65/42.95); printed(3,'{fr("57.6","43.0")} = 1.34','{fr("142","106")} = 1.34')
+ck(3,'b v barium',vB,1.042e7,.0005e7); ck(3,'b v molybdenum',vM,1.395e7,.0005e7); ck(3,'b v barium, 3 figures',vB,1.04e7,.005e7); ck(3,'b v molybdenum, 3 figures',vM,1.40e7,.005e7)
+mB,mM=56*1.673e-27+86*1.675e-27,42*1.673e-27+64*1.675e-27; EB,EM=.5*mB*vB**2,.5*mM*vM**2; ET=EB+EM
+ck(3,'a mass of barium',mB,2.377e-25,.0005e-25); ck(3,'a mass of molybdenum',mM,1.775e-25,.0005e-25); ck(3,'a ratio of the calculated masses',mB/mM,1.34,.005)
+ck(3,'b Ek barium',EB,1.29e-11,.005e-11); ck(3,'b Ek barium from the printed speed',.5*2.377e-25*1.042e7**2,1.29e-11,.005e-11); ck(3,'b Ek molybdenum',EM,1.73e-11,.005e-11); ck(3,'b Ek molybdenum from the printed speed',.5*1.775e-25*1.395e7**2,1.73e-11,.005e-11)
+ck(3,'b total / J',ET,3.02e-11,.005e-11); ck(3,'b total / MeV',ET/MeV,189,.5); ck(3,'b total from the printed joules',3.02e-11/1.60e-13,189,.5); ck(3,'b sum of the printed energies',1.29e-11+1.73e-11,3.02e-11,1e-15); ck(3,'b total with 1.67e-27 for every nucleon / MeV',.5*1.67e-27*(142*vB**2+106*vM**2)/MeV,188,.5); ck(3,'b rounds to the value in the question',ET/MeV,190,5)
+other=[.5*(a*v1*v1+b*v2*v2)/MeV for a,b in ((142*1.661e-27,106*1.661e-27),(142*1.67e-27,106*1.67e-27),(56*1.673e-27+86*1.675e-27,42*1.673e-27+64*1.675e-27)) for v1,v2 in ((vB,vM),(1.04e7,1.40e7),(1.042e7,1.395e7),(1.04e7,1.395e7),(1.042e7,1.40e7))]
+true(3,'b other nucleon masses and rounded speeds stay in the accepted range',186.5<=min(other) and max(other)<189.5); true(3,'b speeds below 5% of c',max(vB,vM)<.05*3e8)
+printed(3,'= 1.04{x10(7)}&nbsp;{si("m s^-1")} (1.042{x10(7)})','= 1.40{x10(7)}&nbsp;{si("m s^-1")} (1.395{x10(7)})','= 1.29{x10(-11)}&nbsp;J','= 1.73{x10(-11)}&nbsp;J {M}','total = 3.02{x10(-11)}&nbsp;J, and 3.02{x10(-11)} ÷ (1.60{x10(-13)})','= 189&nbsp;MeV {M} (accept 187 to 189&nbsp;MeV; 1.67{x10(-27)}&nbsp;kg for every nucleon gives 188&nbsp;MeV')
+printed(3,'× 2.377{x10(-25)} × (1.042{x10(7)})<sup>2</sup>','× 1.775{x10(-25)} × (1.395{x10(7)})<sup>2</sup>','just after the split was 3.02{x10(-11)}&nbsp;J','8.85{x10(-12)} × 3.02{x10(-11)}')
+rs=lambda E:56*42*e*e/(4*pi*eps*E); r0=rs(ET); R=lambda n:1.2e-15*n**(1/3)
+ck(3,'c r',r0,1.8e-14,.05e-14); ck(3,'c r from the printed energy',rs(3.02e-11),1.8e-14,.05e-14); ck(3,'c r from 190 MeV',rs(190*MeV),1.8e-14,.05e-14); printed(3,'= 1.8{x10(-14)}&nbsp;m {M} (190&nbsp;MeV also gives 1.8{x10(-14)}')
+ck(3,'d R barium',R(142),6.3e-15,.05e-15); ck(3,'d R molybdenum',R(106),5.7e-15,.05e-15); ck(3,'d gap',r0-R(142)-R(106),6e-15,.5e-15); ck(3,'d gap from printed values',1.8e-14-6.3e-15-5.7e-15,6e-15,1e-20); ck(3,'d gap from 190 MeV',rs(190*MeV)-R(142)-R(106),6e-15,.5e-15); true(3,'d gap is beyond the range of the strong nuclear force',r0-R(142)-R(106)>3e-15)
+printed(3,'= 6.3{x10(-15)}&nbsp;m, and','= 5.7{x10(-15)}&nbsp;m {M}','= 6{x10(-15)}&nbsp;m {M}','about 3{x10(-15)}','so it did not act')
+bC=252*7.465; bT=bC+198; bM=bT-142*8.311
+ck(3,'e californium',bC,1881.2,.05); ck(3,'e fragments',bT,2079.2,.05); ck(3,'e molybdenum total',bM,899,.5); ck(3,'e molybdenum per nucleon',bM/106,8.48,.005); ck(3,'e from 899',899/106,8.48,.005)
+true(3,'e early rounding stays in the accepted range',all(8.465<=(x-y)/106<8.485 for x in (2078,2079,2079.2) for y in (1180,1180.2)) and round((1880+198-1180)/106,2)==8.47)
+true(3,'e released energy exceeds the kinetic energy of the fragments',198>ET/MeV)
+printed(3,'= 1881&nbsp;MeV (1881.2)','1881.2 + 198 = 2079&nbsp;MeV (2079.2)','= 899&nbsp;MeV, and 899 ÷ 106 = 8.48&nbsp;MeV per nucleon {M} (accept 8.47&nbsp;MeV).'); ck(3,'a momentum of barium',mB*vB,2.48e-18,.005e-18); ck(3,'a momentum of molybdenum',mM*vM,2.48e-18,.005e-18); printed(3,'56 × 1.673{x10(-27)} + 86 × 1.675{x10(-27)} = 2.377{x10(-25)}&nbsp;kg','42 × 1.673{x10(-27)} + 64 × 1.675{x10(-27)} = 1.775{x10(-25)}&nbsp;kg','Both momenta are 2.48{x10(-18)}')
+
+given(4,'5.3&nbsp;T','1.6{x10(8)}&nbsp;K',"'2.01355','3.01550','4.00151','1.00867'",'total of 1.0{x10(20)} deuterium and tritium nuclei, and 1.0{x10(20)} electrons','840&nbsp;{si("m^3")}','rate of 96&nbsp;MW','half of its initial value','kinetic energy of 3.5&nbsp;MeV')
+dm4=2.01355+3.01550-4.00151-1.00867; Tk=1.6e8
+ck(4,'a mass difference',dm4,.01887,5e-6); ck(4,'a energy',dm4*931.5,17.6,.05); printed(4,'= 0.01887&nbsp;u','= 17.6&nbsp;MeV')
+ck(4,'b p',(1.0e20+1.0e20)*k*Tk,4.4e5,.05e5); printed(4,'= 2.0{x10(20)} {M}','= 4.4{x10(5)}&nbsp;Pa')
+N4=(1.0e20+1.0e20)*840; U4=N4*1.5*k*Tk
+ck(4,'c N',N4,1.68e23,.005e23); ck(4,'c internal energy',U4,5.6e8,.05e8); ck(4,'c internal energy, 3 figures',U4,5.56e8,.005e8); ck(4,'c energy lost',U4/2,2.78e8,.005e8); ck(4,'c time',U4/2/96e6,2.9,.05); ck(4,'c time from the printed energy',2.78e8/96e6,2.9,.05); ck(4,'c time from 5.6e8 J',5.6e8/2/96e6,2.9,.05); ck(4,'c time from the pressure in part b',1.5*4.4e5*840/2/96e6,2.9,.05); ck(4,'c internal energy from the pressure',1.5*4.4e5*840,5.5e8,.05e8); printed(4,'1.5 × 4.4{x10(5)} × 840 = 5.5{x10(8)}&nbsp;J')
+printed(4,'= 1.68{x10(23)} {M}','= 5.6{x10(8)}&nbsp;J (5.56{x10(8)})','{fr(f"2.78{x10(8)}",f"96{x10(6)}")} = 2.9&nbsp;s {M}')
+ck(4,'d energy of one helium nucleus',3.5e6*e,5.6e-13,.05e-13); ck(4,'d fusions each second',96e6/(3.5e6*e),1.7e20,.05e20); true(4,'d 3.5 MeV is the share that conserves momentum',abs(dm4*931.5*1.00867/(1.00867+4.00151)-3.5)<.05)
+printed(4,'= 5.6{x10(-13)}&nbsp;J {M}','= 1.7{x10(20)}&nbsp;{si("s^-1")} {M}')
+md=2.01355*u; vr=math.sqrt(3*k*Tk/md); rr=md*vr/(5.3*e)
+ck(4,'e mass',md,3.34e-27,.005e-27); ck(4,'e rms speed',vr,1.41e6,.005e6); ck(4,'e radius',rr,5.6e-3,.05e-3); ck(4,'e radius from printed values',3.34e-27*1.41e6/(5.3*e),5.6e-3,.05e-3); ck(4,'e radius with 1.4e6',3.34e-27*1.4e6/(5.3*e),5.5e-3,.05e-3); ck(4,'e radius with 3.3e-27 and 1.4e6',3.3e-27*1.4e6/(5.3*e),5.4e-3,.05e-3)
+printed(4,'= 3.34{x10(-27)}&nbsp;kg','= 1.41{x10(6)}','= 5.6{x10(-3)}&nbsp;m {M} (accept 5.4{x10(-3)} to 5.6{x10(-3)}')
+print('differences in this section:', bad); total += bad
+
+
 print('\ntotal differences:', total)
 raise SystemExit(1 if total else 0)
