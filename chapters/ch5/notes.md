@@ -18,7 +18,7 @@ Decisions made while writing:
 - The unit of a temperature coefficient is printed as °C⁻¹ where the question defines the temperature in °C and as K⁻¹ where it uses kelvin. A constant B in an exponent is in K.
 - "Lost volts" and "the energy transferred per coulomb in the internal resistance" are the wordings taught for *Ir*. A superconductor is said to have zero resistivity, never "very low".
 - These are taught because the specification names them, although no paper from the specimen to June 2025 has asked them: Ohm's law and "ohmic" by name, sketching a characteristic, the resistance-temperature graph of a thermistor, superconductors for strong magnetic fields, and designing a sensor circuit.
-- Contact resistance, typical resistivities and typical critical temperatures are general knowledge, not from an AQA document. The chapter says the student need not learn the values.
+- Contact resistance and typical resistivities are general knowledge, not from an AQA document. The chapter says the student need not learn the resistivity values. The table of typical critical temperatures was cut in the trim pass (see below); a question that needs a critical temperature gives it.
 - The vernier rule in 5.3 is stated for a vernier with 10 divisions on any main scale. Chapter 4 is where the micrometer and the vernier are first taught; 5.3 is a recap with a micrometer figure and a vernier figure to read.
 - Control variables are named in the method for each practical (required practical 5, the thermistor investigation, required practical 6), to keep Chapter 1's promise.
 
@@ -31,6 +31,45 @@ Uncertain points:
 - The method for required practical 6 reads the emf on open circuit only as a check on the graph, because the Paper 3A June 2020 3.2 mark scheme treats a direct reading as neutral.
 - Mixed exercise question 12 is marked by levels, so `tools/check_marks.py` prints one expected `CHECK` line for it.
 
+## Trim pass (25 December)
+The owner asked for explanations that are not strictly necessary to be taken out, with no question dropped. Only the teaching text of Sections 5.1 to 5.8 changed. Every question, answer, mark, worked example, key point, side box, figure and practical box is as it was, and so are the mixed exercise, summary, checklist and past paper tables. The figures in this section are for the chapter alone, without Review exercise 1.
+
+Result:
+- 154 pages before and 154 after. 110 questions and 794 marks, unchanged. `verify.py` still makes 1178 checks with no difference.
+- The teaching source is 2.9% shorter (125,483 to 121,872 characters). Plain paragraphs are about a sixth of that source, and they are 14% shorter. The rest is worked examples, key points, boxes, tables and figures, which the pass was not allowed to change.
+- No page was saved. The height saved adds up to less than one page, and a block is never split across pages, so it stays as white space.
+
+What went:
+- Opening sentences that say what the heading already says (5.3, 5.4, 5.5, 5.8).
+- Derivations whose result is a key point or a data sheet equation: the series and parallel resistance rules in 5.5 (replaced by one sentence that states what is the same and what adds) and *E* = *IVt* in 5.6.
+- Reasons and reminders that repeat a key point, a box or another section: why an ammeter goes in series and a voltmeter in parallel (5.1), "treat meters as ideal" (5.5, said in 5.1), a lamp connected straight across an ideal battery (5.5, said in 5.6), what a tangent means (5.2), "the pds are in the same ratio as the resistances" (5.7), the terminal pd falling as the current rises (5.8, said in the key point and table).
+- General knowledge that no question or mark scheme uses: LED turn-on pds by colour, the table of typical critical temperatures, scanners and accelerators as examples of strong fields, power companies using a high pd (5.6 teaches this in full), resistors being sold in fixed values.
+- Lead-in sentences ("Two situations are easy to confuse", "Decide what each reading tells you", "Check which one it is before you start").
+
+Kept on purpose, although each looks as if it could go:
+- 5.3: the micrometer recap and the vernier paragraph (promised to Chapter 4, and the only cover here for Paper 3A June 2025 4.1), and the table of typical resistivities (Example 15 asks whether a metal could be nichrome and its question does not give the value).
+- 5.4: "Drawing and extending the curve", which repeats 5.2 but is named in the checklist and in Chapter 1's promise; the sentence that an equation linking resistance and temperature is always given; all of the teaching on using such an equation (Paper 1 June 2024 6.2).
+- 5.5: the meter readings under the first circuit and the two sentences that split 0.75 A into 0.50 A and 0.25 A (`verify.py` checks both).
+- 5.2: the sentence on the photocell (an examiner report point recorded in `papers.md` for Paper 1 June 2020 2.3 and 2.4).
+- 5.6: "Choosing the right form" (Paper 1 June 2023 Q29), the power transmission table, the kilowatt-hour and working backwards from a rating.
+- 5.7: logarithmic scales and the sensor circuits.
+- 5.8: the explanation of cells in parallel (the only cover for Paper 1 June 2019 7.2 as an explanation), the "lost volts" wording and all of required practical 6.
+- Every practical box and every table of precautions, in all sections.
+- The wording that is safe in the eight places where AQA's documents disagree was not touched.
+
+Checks:
+- Three independent checkers read every changed sentence against the questions, `papers.md` and the specification, and one of them also worked through the mixed exercise and the checklist against the trimmed text. None found anything to restore.
+- Before those checks the lead restored three things the first pass had cut or reworded: the table of typical resistivities (5.3), the two sentences on why an LDR graph has logarithmic scales (5.7) and the 0.50 A and 0.25 A sentences (5.5).
+- Changed after those checks: the paragraph in 5.5 about lamp P connected straight across the battery was deleted (a checker had suggested it), and two lead-in paragraphs were marked to stay with the block after them (the lead-in to the four resistor networks in 5.5 and to the ratio table in 5.3). The two lead-ins are layout changes with no change of wording. A fourth checker checked all three changes and passed them.
+- Review exercise 1 was written against the text before the trim, so a fifth checker read its 30 questions and answers against the full list of cuts. No review question is affected: the fifteen that use Chapter 5 content need nothing that was removed.
+- Every page of the final PDF was looked at.
+
+Uncertain points:
+- Page 67 (Exercise 5E question 11) is now under half full, and page 72 is a little emptier than it was. Question 12 will not fit under question 11, so nothing can be done without moving questions.
+- The checkers read the source text and the sentence differences, not the built pages. The lead looked at the pages.
+- 5.2 keeps the sentence that warns against explaining a photocell's characteristic with *V* = *IR*. `papers.md` records it as an examiner report point, and no such warning was found in Chapter 2. If Chapter 2 does give it, the sentence here could go.
+- Two checklist rows were found slightly off and were left, because the pass could not change them: the first row says "first two key points" of 5.1, and potential difference is the third key point; the ratios row lists Example 25, which uses no ratio.
+
 ## For other chapters (found while writing Chapter 5)
 - **TODO.md, "Saved for later chapters", first line ("Chapter 5 or 7"):** Paper 2 June 2025 4.3 is a gravitational fields question (field strength from the gradient of a potential-distance graph), so it belongs to Chapter 7 only. Paper 3A Specimen 2.2 and 2.3 need only Chapter 5 physics: they are practised in 5A question 7 and listed in Chapter 5's table. The rest of that specimen question is the capacitor practical and stays with Chapter 7.
 - **Chapter 1:** page 65 tells the student to leave Paper 3A Specimen 2.2 until after Chapter 7; "after Chapter 5" is now true for 2.2 and 2.3. Chapter 1's table sends Paper 3A June 2023 2.1 (a rate found from readings logged at a stated sampling rate) to 1C questions 8 and 9, which use no sampling rate; Chapter 5 practises it in mixed exercise question 8f and lists it.
@@ -41,6 +80,6 @@ Uncertain points:
 - **Chapters 7 and 8:** see the promises below.
 
 ## Promises Chapter 5 makes to the student about other chapters
-- Past paper pages, small table under the required practicals table: testing a relationship and completing a table (Paper 3A June 2024 2.3, June 2025 3.3) are in Chapter 1; natural log graphs (Paper 3A June 2024 2.7) are taught in Chapter 7; log-log graphs (Paper 3A June 2025 3.4) in Chapters 7 and 8; the inverse-square law (Paper 3A June 2024 2.4) in Chapter 8. Chapter 8's lead replied that both of its questions are matched (the inverse-square law, and finding a power from a log-log graph that is already drawn) and that choosing the scales for a log-log graph rests on Chapter 7. Chapter 7 has not replied yet: it must match Paper 3A June 2024 2.7 and the log-log skill to exercise questions, or this table must change.
+- Past paper pages, small table under the required practicals table: testing a relationship and completing a table (Paper 3A June 2024 2.3, June 2025 3.3) are in Chapter 1; natural log graphs (Paper 3A June 2024 2.7) are taught in Chapter 7; log-log graphs (Paper 3A June 2025 3.4) in Chapters 7 and 8; the inverse-square law (Paper 3A June 2024 2.4) in Chapter 8. Chapter 8's lead replied that both of its questions are matched (the inverse-square law, and finding a power from a log-log graph that is already drawn) and that choosing the scales for a log-log graph rests on Chapter 7. Checked when Chapter 7 was finished: natural log graphs and log-log graphs are taught and practised in its sections 7.4, 7.10 and 7.11.
 - Past paper pages, "Questions from other topics that use electricity": 79 question parts are assigned to Chapters 1, 2, 4, 6 and 7, with the Chapter 5 question that practises the electricity in each. Each of those chapters should list the same question in its own table.
 - Section 5.3 calls its micrometer pages "a recap of Chapter 4", so Chapter 4 must teach the micrometer and the vernier scale first.
